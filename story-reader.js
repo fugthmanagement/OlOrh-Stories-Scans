@@ -1,6 +1,7 @@
-import{normalize,pageHeight,stories}from"./model.js?v=1.3";
-import{renderPage}from"./art.js?v=1.3";
-import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.3";
+import{normalize,pageHeight,stories}from"./model.js?v=1.4";
+import{letterPage}from"./lettering.js?v=1.4";
+import{renderPage}from"./art.js?v=1.4";
+import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.4";
 const $=x=>document.getElementById(x),base="./adaptation-long/",version=new URL(import.meta.url).searchParams.get('v')||"1.3";
 const storageKey='olorh-story-progress',MAX_CACHE=3,MAX_ART=7,frame=()=>new Promise(r=>requestAnimationFrame(r));
 function validFile(name){return typeof name==='string'&&/^chapter[0-9]+(?:\.[0-9]+)?(?:-part[0-9]+|-project)?\.json$/.test(name)}
@@ -45,7 +46,7 @@ export function initStoryReader({onEdit,png,download,loadDraft,onOpenDraft}){
  function leaveArt(i){const shell=shells[i-1];if(!shell||!rendered.has(i))return;shell._art.replaceChildren(el('span','story-art-loading','Page '+i));shell._art.classList.add('loading');shell.dataset.loaded='false';shell._source.replaceChildren(el('span','story-source-muted','Scroll here to load the illustration.'));rendered.delete(i)}
  async function renderArt(i,token){const shell=shells[i-1],c=chapter();if(!shell||!c)return;const inf=partFor(c,i);shell._art.classList.add('loading');
   try{const found=await loadPart(inf,c);if(token!==serial||!shown()||mode!=='comic')return;setPartHeights(found,inf);if(!wanted.has(i))return;
-   const p=found.project.pages[i-inf.firstPage];if(!p)throw Error('Page unavailable');const svg=renderPage(p);if(!svg)throw Error('No illustration data');
+   const p=found.project.pages[i-inf.firstPage];if(!p)throw Error('Page unavailable');const svg=renderPage(letterPage(p));if(!svg)throw Error('No illustration data');
    shell._art.innerHTML=svg;shell._art.classList.remove('loading');shell.dataset.loaded='true';shell._title.textContent=p.title;
    shell._source.replaceChildren(el('span','story-source-muted',p.panels.length+' panel'+(p.panels.length===1?'':'s')+(found.local?' · local draft':' · original storyboard')+(numeric(p.source?.paragraph)?' · passage '+(p.source.paragraph+1):'')));
    if(p.source?.text){const details=el('details','story-passage'),head=el('summary','', 'Original source passage');details.append(head,el('p','',p.source.text));shell._source.append(details)}
