@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Olorh" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#12131b</item>
+        <item name="android:statusBarColor">#12131b</item>
+        <item name="android:navigationBarColor">#12131b</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#70dc93</item>
+    </style>
+</resources>

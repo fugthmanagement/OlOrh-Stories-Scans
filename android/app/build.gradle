@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.olorh.studio'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.olorh.studio.preview'
+        minSdk 24
+        targetSdk 34
+        def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
+        versionCode 17000 + run
+        versionName "1.7.${run}-preview"
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/olorh-assets'))
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+
+tasks.register('bundleOfflineSite', Exec) {
+    workingDir rootDir.parentFile
+    commandLine 'node', 'android/tools/bundle-site.mjs',
+      layout.buildDirectory.dir('generated/olorh-assets').get().asFile.absolutePath
+    inputs.files(fileTree(rootDir.parentFile) {
+        include '*.js', '*.css', '*.html', '*.json', 'adaptation/**', 'adaptation-long/**',
+          'beginning/**', 'worlds_after/**', 'constellations_daily_life/**', 'android/tools/bundle-site.mjs'
+    })
+    outputs.dir layout.buildDirectory.dir('generated/olorh-assets')
+}
+tasks.named('preBuild') { dependsOn 'bundleOfflineSite' }

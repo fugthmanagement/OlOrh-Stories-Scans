@@ -10,5 +10,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node tools/content-manifest.mjs --check
       - run: npm test
       - run: node --check studio.js && node --check art.js
