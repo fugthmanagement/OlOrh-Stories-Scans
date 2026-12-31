@@ -5,6 +5,13 @@ export const heads=[
 ["front","Front",0,0],["quarter-left","Three-quarter left",-45,0],["quarter-right","Three-quarter right",45,0],["profile-left","Profile left",-90,0],["profile-right","Profile right",90,0],["back","Back",180,0],["up","Look up",0,28],["down","Look down",0,-28],["quarter-left-up","Three-quarter left / up",-45,28],["quarter-right-up","Three-quarter right / up",45,28],["quarter-left-down","Three-quarter left / down",-45,-28],["quarter-right-down","Three-quarter right / down",45,-28],["profile-left-up","Profile left / up",-90,25],["profile-right-up","Profile right / up",90,25],["profile-left-down","Profile left / down",-90,-25],["profile-right-down","Profile right / down",90,-25]];
 const shapeData=[["angular","Angular jaw","sharp","defined jaw"],["soft","Soft oval","gentle","rounded jaw"],["square","Square jaw","strong","broad jaw"],["slender","Slender face","elegant","narrow chin"],["round","Round face","youthful","full cheeks"]];
 const hairData=[
+["two-block","Korean two-block",["modern","korean"],"Parted top over clipped sides."],
+["comma","Comma hair",["modern","korean"],"Comma-shaped fringe."],
+["curtain","Curtain bangs",["modern","korean","fantasy"],"Centre part framing the eyes."],
+["wolf-cut","Wolf cut",["modern","futuristic","korean"],"Shaggy layers with a longer nape."],
+["murim-half","Murim half-up knot",["ancient","fantasy","medieval","murim"],"Half tied, long back."],
+["murim-long","Flowing long hair",["ancient","fantasy","medieval","murim"],"Centre-parted long fall."],
+["warrior-tail","High warrior tail",["ancient","fantasy","medieval","modern","murim"],"High tail for action."],
 ["swept","Side-swept layers",["modern","fantasy"],"Loose asymmetric fringe."],
 ["long","Long layered hair",["medieval","fantasy","ancient"],"Long fall with swept front."],
 ["topknot","High topknot",["ancient","medieval","fantasy"],"High tied bun; loose side strands."],
