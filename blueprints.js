@@ -1,3 +1,4 @@
+import{setPieces,formations,inferStage}from"./stage.js?v=1.3";
 import{anatomyParts,bodyPresets}from"./anatomy-study.js?v=1.3";
 // Tagged original artistic blueprints. All entries contain editable model patches, not external images.
 const bp=(category,id,label,tags,note,patch)=>({category,id,label,tags:[...new Set([category,...tags])],note,patch,features:Object.entries(patch).map(([key,value])=>({key,value}))});
@@ -107,9 +108,11 @@ export const blueprints=[
 ...propData.map(([id,label,tags,note])=>bp("prop",id,label,[id,...tags],note,{propStyle:id})),
 ...sceneData.map(([id,label,tags,note,tint])=>bp("scene",id,label,[id,...tags,...(settingGenres[id]||[])],note,{background:id,tint})),
 ...anatomyParts.map(b=>bp("part",b.id,b.label,["all",...b.tags],b.note,{partStyle:b.id,render:"line"})),
+...setPieces.map(b=>bp("set",b.id,b.label,b.tags,b.note,{setStyle:b.id})),
+...formations.map(b=>bp("formation",b.id,b.label,b.tags,b.note,{formationId:b.id})),
 ...bodyPresets.map(b=>bp("body",b.id,b.label,["all",...b.tags],"Uncolored, clothed human proportion preset.",{...b.patch,render:"line",styleProfile:"figure-study",outfitStyle:"study",skin:"#e8e5e2",hair:"#67656d",eyes:"#4b4b56",outfit:"#dedce1",accent:"#9c9ca5",shot:"full"}))
 ];
-export const categories=[["head","Head direction"],["face","Face shape"],["hair","Hair by era"],["eyes","Eyes"],["mouth","Mouth"],["outfit","Costumes"],["pose","Body poses"],["prop","Illustration props"],["scene","Settings"],["body","Uncolored people"],["part","Body part studies"]];
+export const categories=[["head","Head direction"],["face","Face shape"],["hair","Hair by era"],["eyes","Eyes"],["mouth","Mouth"],["outfit","Costumes"],["pose","Body poses"],["prop","Illustration props"],["scene","Settings"],["body","Uncolored people"],["part","Body part studies"],["set","Overlay set pieces"],["formation","Multi-character formations"]];
 export const entries=c=>blueprints.filter(b=>b.category===c);
 export const byId=(c,id)=>blueprints.find(b=>b.category===c&&b.id===id);
 export const chooseOptions=c=>entries(c).map(b=>[b.id,b.label]);
@@ -152,7 +155,7 @@ const request=interpretPrompt(prompt,options),wanted=request.desired,goals=["era
 const actions=[
 {fact:"era",name:`Set era: ${request.era}`,requires:[],cost:1},
 {fact:"role",name:`Resolve role: ${request.role}`,requires:["era"],cost:1},
-...categories.filter(([category])=>category!=="part").flatMap(([category])=>{const deps={body:["role"],head:["body"],face:["head"],hair:["era","head"],eyes:["face"],mouth:["face"],outfit:["era","role","body"],pose:["role","outfit","body"],prop:["pose","outfit"],scene:["era","role"]};const eraBound=["hair","outfit","prop","scene"].includes(category),locked=!!request.explicit[category]||category==="head"||category==="body";const candidates=entries(category).filter(b=>b.id===wanted[category]||(!locked&&(!eraBound||b.tags.includes(request.era)||b.tags.includes("all"))&&(category!=="scene"||sceneAllowed(b.id,request.genre))));return candidates.map(blueprint=>({fact:category,name:`Select ${blueprint.label}`,requires:deps[category],cost:blueprint.id===wanted[category]?1:blueprint.tags.includes(request.role)?2:3,blueprint}))}),
+...categories.filter(([category])=>!["part","set","formation"].includes(category)).flatMap(([category])=>{const deps={body:["role"],head:["body"],face:["head"],hair:["era","head"],eyes:["face"],mouth:["face"],outfit:["era","role","body"],pose:["role","outfit","body"],prop:["pose","outfit"],scene:["era","role"]};const eraBound=["hair","outfit","prop","scene"].includes(category),locked=!!request.explicit[category]||category==="head"||category==="body";const candidates=entries(category).filter(b=>b.id===wanted[category]||(!locked&&(!eraBound||b.tags.includes(request.era)||b.tags.includes("all"))&&(category!=="scene"||sceneAllowed(b.id,request.genre))));return candidates.map(blueprint=>({fact:category,name:`Select ${blueprint.label}`,requires:deps[category],cost:blueprint.id===wanted[category]?1:blueprint.tags.includes(request.role)?2:3,blueprint}))}),
 {fact:"palette",name:`Set ${request.hairColorName} hair / ${request.eyeColorName} eyes`,requires:["hair","eyes"],cost:1},
 {fact:"compose",name:"Assemble editable scene layers",requires:goals.filter(x=>x!=="compose"),cost:1}];
 const bit=x=>1<<goals.indexOf(x),full=(1<<goals.length)-1,frontier=[{mask:0,cost:0,path:[]}],best=new Map([[0,0]]);
@@ -162,6 +165,6 @@ for(let a of result.path){if(a.blueprint){if(a.fact==="scene")Object.assign(scen
 // Pose presets default to full-body. An explicit close-up is retained and acknowledged.
 character.shot=request.shot;character.render=request.styleProfile==="figure-study"?"line":request.styleProfile==="webtoon-ink"?"mono":"color";character.styleProfile=request.styleProfile;character.propSide=/\b(hip|waist)\b/i.test(request.input)?"hip":request.desired.prop==="sheathed-sword"||request.desired.prop==="backpack"?"back":"hand";
 if(character.shot==="portrait"&&character.propStyle!=="none")request.notes.push("Portrait framing may crop the prop; change framing to full body to reveal it.");
-const resolved=categories.filter(([category])=>category!=="part").map(([category])=>result.path.find(a=>a.fact===category).blueprint);
-if(request.studyPart){scene.background="paper";scene.tint="#f9f6ef";resolved.push(byId("part",request.studyPart));steps.push({fact:"study-part",name:"Isolate "+byId("part",request.studyPart).label,requires:["head","body","compose"],cost:1});}return {request,character,scene,steps,resolved,tags:[request.era,request.styleProfile,...(request.genre!=="auto"?[request.genre]:[]),request.role,request.hairColorName+" hair",request.eyeColorName+" eyes",...resolved.map(b=>b.category+":"+b.id)],cost:result.cost,statesVisited:best.size,candidateActions:actions.length,notes:request.notes}
+const resolved=categories.filter(([category])=>!["part","set","formation"].includes(category)).map(([category])=>result.path.find(a=>a.fact===category).blueprint);
+const staging=request.studyPart?null:inferStage(prompt,request.genre);if(staging){steps.push({fact:"stage-group",name:"Arrange "+(staging.formation||"foreground")+" and "+(staging.kit||"chosen setting"),requires:["compose","pose","scene"],cost:1});if(staging.formation)resolved.push(byId("formation",staging.formation))}if(request.studyPart){scene.background="paper";scene.tint="#f9f6ef";resolved.push(byId("part",request.studyPart));steps.push({fact:"study-part",name:"Isolate "+byId("part",request.studyPart).label,requires:["head","body","compose"],cost:1});}return {request,character,scene,staging,steps,resolved,tags:[request.era,request.styleProfile,...(request.genre!=="auto"?[request.genre]:[]),request.role,request.hairColorName+" hair",request.eyeColorName+" eyes",...resolved.map(b=>b.category+":"+b.id)],cost:result.cost,statesVisited:best.size,candidateActions:actions.length,notes:request.notes}
 }
