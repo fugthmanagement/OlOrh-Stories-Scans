@@ -1,4 +1,4 @@
-import{eras,hairIds,poseIds,sceneIds,eyeIds,mouthIds,outfitIds,propIds,faceIds}from"./blueprints.js";
+import{eras,hairIds,poseIds,sceneIds,eyeIds,mouthIds,outfitIds,propIds,faceIds}from"./blueprints.js?v=1.1";
 export const W=720, MAX_PAGES=60, MAX_PANELS=30, MAX_LAYERS=60;
 export const stories=[{id:"beginning",title:"Beginning",genres:["Action","System","Hunter"]},{id:"worlds_after",title:"The World's After",genres:["Apocalypse","Worldbuilding","Hunter"]},{id:"constellations_daily_life",title:"Constellations Daily Life",genres:["Constellation","Slice of Life","Fantasy"]}];
 export const bgTypes=sceneIds;

@@ -1,6 +1,6 @@
-import{renderFigure,useEnhanced}from"./figure.js";
-import{sceneArt}from"./settings-art.js";
-import{W,pageHeight}from'./model.js';
+import{renderFigure,useEnhanced}from"./figure.js?v=1.1";
+import{sceneArt}from"./settings-art.js?v=1.1";
+import{W,pageHeight}from'./model.js?v=1.1';
 export const esc=s=>String(s??"").replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[a]);
 const path=(d,f,s="#191721",w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const circle=(x,y,r,f,s="none",w=0)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;

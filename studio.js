@@ -1,6 +1,6 @@
-import{W,MAX_LAYERS,MAX_PANELS,MAX_PAGES,stories,bgTypes,hairTypes,expressions,poses,shots,hands,cast,uid,clamp,layer,panel,scenePreset,freshProject,normalize,pageHeight}from'./model.js';
-import{esc,renderPage}from'./art.js';
-import{blueprints,categories,eras,heads,byId,chooseOptions,searchBlueprints,planGoal}from'./blueprints.js';
+import{W,MAX_LAYERS,MAX_PANELS,MAX_PAGES,stories,bgTypes,hairTypes,expressions,poses,shots,hands,cast,uid,clamp,layer,panel,scenePreset,freshProject,normalize,pageHeight}from'./model.js?v=1.1';
+import{esc,renderPage}from'./art.js?v=1.1';
+import{blueprints,categories,eras,heads,byId,chooseOptions,searchBlueprints,planGoal}from'./blueprints.js?v=1.1';
 const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
 const option=(value,label=value)=>`<option value="${esc(value)}">${esc(label)}</option>`;
 let project=freshProject(),pageIndex=0,panelIndex=0,layerIndex=-1,zoom=0,readerMode="novel",history=[],future=[],timer,drag=null,busy=false,dbPromise=null,saveChain=Promise.resolve(),revision=0;
@@ -79,4 +79,4 @@ document.addEventListener("change",e=>{const t=e.target;propChanged(e);if(["blue
 window.addEventListener("resize",setZoom);window.addEventListener("beforeunload",e=>{if($("save-status").textContent==="Unsaved changes"){e.preventDefault();e.returnValue=""}});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save().catch(()=>{})}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!e.target.matches("input,textarea,select")){e.preventDefault();undo(e.shiftKey)}});
 $("story").innerHTML=stories.map(s=>option(s.id,s.title)).join("");$("chapter").innerHTML=Array.from({length:3},(_,i)=>option(i+1,"Chapter "+(i+1))).join("");$("arc").innerHTML=Array.from({length:7},(_,i)=>option(i+1,"Arc "+(i+1))).join("");$("stories").innerHTML=stories.map((s,i)=>`<article class="story-card"><div class="cover">0${i+1} / ${esc(s.title)}</div><h2>${esc(s.title)}</h2><span class="small">${esc(s.genres.join(" · "))}</span><p>Original story in development · 3 chapters / 7 arcs each.</p><button class="accent" data-open-story="${s.id}">Open studio</button></article>`).join("");
-(async()=>{try{let k=await get("$last");if(k){let found=await get(k);if(found)project=normalize(found)}$("save-status").textContent="Local draft";render()}catch(e){$("save-status").textContent="New draft";render();toast("Saved project unavailable. Starting a new draft.")}})();
+(async()=>{try{let k=await get("$last");if(k){let found=await get(k);if(found)project=normalize(found)}$("save-status").textContent="Local draft";render();if(new URLSearchParams(location.search).get("view")==="blueprints")view("blueprints")}catch(e){$("save-status").textContent="New draft";render();toast("Saved project unavailable. Starting a new draft.")}})();
