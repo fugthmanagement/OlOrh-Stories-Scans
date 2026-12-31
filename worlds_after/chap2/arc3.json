@@ -1,0 +1,15 @@
+{
+  "story_id": "worlds_after",
+  "story_title": "The World's After",
+  "chapter": 2,
+  "chapter_title": "Chapter 2",
+  "arc": 3,
+  "rank": 3,
+  "arc_title": "Arc 3",
+  "status": "waiting_for_story",
+  "summary": "",
+  "content": [
+    ""
+  ],
+  "notes": "Drop story text into content. Keep each paragraph as a separate string for better audio/highlight support."
+}

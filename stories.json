@@ -1,0 +1,38 @@
+[
+  {
+    "id": "beginning",
+    "title": "Beginning",
+    "folder": "beginning",
+    "description": "Story folder waiting for chapters.",
+    "genres": [
+      "Action",
+      "System",
+      "Hunter"
+    ],
+    "status": "Draft"
+  },
+  {
+    "id": "worlds_after",
+    "title": "The World's After",
+    "folder": "worlds_after",
+    "description": "Story folder waiting for chapters.",
+    "genres": [
+      "Apocalypse",
+      "Worldbuilding",
+      "Hunter"
+    ],
+    "status": "Draft"
+  },
+  {
+    "id": "constellations_daily_life",
+    "title": "Constellations Daily Life",
+    "folder": "constellations_daily_life",
+    "description": "Story folder waiting for chapters.",
+    "genres": [
+      "Constellation",
+      "Slice of Life",
+      "Fantasy"
+    ],
+    "status": "Draft"
+  }
+]

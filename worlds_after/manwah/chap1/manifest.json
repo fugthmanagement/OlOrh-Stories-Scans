@@ -1,0 +1,44 @@
+{
+  "story_id": "worlds_after",
+  "story_title": "The World's After",
+  "chapter": 1,
+  "chapter_title": "Chapter 1",
+  "parts": [
+    {
+      "arc": "Arc 1",
+      "title": "Arc 1",
+      "images": []
+    },
+    {
+      "arc": "Arc 2",
+      "title": "Arc 2",
+      "images": []
+    },
+    {
+      "arc": "Arc 3",
+      "title": "Arc 3",
+      "images": []
+    },
+    {
+      "arc": "Arc 4",
+      "title": "Arc 4",
+      "images": []
+    },
+    {
+      "arc": "Arc 5",
+      "title": "Arc 5",
+      "images": []
+    },
+    {
+      "arc": "Arc 6",
+      "title": "Arc 6",
+      "images": []
+    },
+    {
+      "arc": "Arc 7",
+      "title": "Arc 7",
+      "images": []
+    }
+  ],
+  "notes": "Drop image files in this folder and add them to the images arrays."
+}

@@ -1,0 +1,51 @@
+{
+  "story_id": "worlds_after",
+  "story_title": "The World's After",
+  "chapter": 2,
+  "chapter_title": "Chapter 2",
+  "folder": "chap2",
+  "arcs": [
+    {
+      "rank": 1,
+      "arc": 1,
+      "title": "Arc 1",
+      "file": "arc1.json"
+    },
+    {
+      "rank": 2,
+      "arc": 2,
+      "title": "Arc 2",
+      "file": "arc2.json"
+    },
+    {
+      "rank": 3,
+      "arc": 3,
+      "title": "Arc 3",
+      "file": "arc3.json"
+    },
+    {
+      "rank": 4,
+      "arc": 4,
+      "title": "Arc 4",
+      "file": "arc4.json"
+    },
+    {
+      "rank": 5,
+      "arc": 5,
+      "title": "Arc 5",
+      "file": "arc5.json"
+    },
+    {
+      "rank": 6,
+      "arc": 6,
+      "title": "Arc 6",
+      "file": "arc6.json"
+    },
+    {
+      "rank": 7,
+      "arc": 7,
+      "title": "Arc 7",
+      "file": "arc7.json"
+    }
+  ]
+}

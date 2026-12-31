@@ -1,0 +1,40 @@
+{
+  "story_id": "constellations_daily_life",
+  "title": "Constellations Daily Life",
+  "folder": "constellations_daily_life",
+  "description": "Story folder waiting for chapters.",
+  "genres": [
+    "Constellation",
+    "Slice of Life",
+    "Fantasy"
+  ],
+  "status": "Draft",
+  "chapter_count": 3,
+  "arc_count_per_chapter": 7,
+  "chapters": [
+    {
+      "rank": 1,
+      "chapter": 1,
+      "title": "Chapter 1",
+      "folder": "chap1",
+      "manifest": "chap1/manifest.json",
+      "chapter_file": "chap1/chapter.json"
+    },
+    {
+      "rank": 2,
+      "chapter": 2,
+      "title": "Chapter 2",
+      "folder": "chap2",
+      "manifest": "chap2/manifest.json",
+      "chapter_file": "chap2/chapter.json"
+    },
+    {
+      "rank": 3,
+      "chapter": 3,
+      "title": "Chapter 3",
+      "folder": "chap3",
+      "manifest": "chap3/manifest.json",
+      "chapter_file": "chap3/chapter.json"
+    }
+  ]
+}

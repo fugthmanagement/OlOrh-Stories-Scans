@@ -1,0 +1,18 @@
+{
+  "story_id": "worlds_after",
+  "story_title": "The World's After",
+  "chapter": 1,
+  "rank": 1,
+  "title": "Chapter 1",
+  "folder": "chap1",
+  "arc_count": 7,
+  "arcs": [
+    "arc1.json",
+    "arc2.json",
+    "arc3.json",
+    "arc4.json",
+    "arc5.json",
+    "arc6.json",
+    "arc7.json"
+  ]
+}

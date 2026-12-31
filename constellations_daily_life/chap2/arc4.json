@@ -1,0 +1,15 @@
+{
+  "story_id": "constellations_daily_life",
+  "story_title": "Constellations Daily Life",
+  "chapter": 2,
+  "chapter_title": "Chapter 2",
+  "arc": 4,
+  "rank": 4,
+  "arc_title": "Arc 4",
+  "status": "waiting_for_story",
+  "summary": "",
+  "content": [
+    ""
+  ],
+  "notes": "Drop story text into content. Keep each paragraph as a separate string for better audio/highlight support."
+}

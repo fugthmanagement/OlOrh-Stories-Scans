@@ -1,0 +1,18 @@
+{
+  "story_id": "constellations_daily_life",
+  "story_title": "Constellations Daily Life",
+  "chapter": 3,
+  "rank": 3,
+  "title": "Chapter 3",
+  "folder": "chap3",
+  "arc_count": 7,
+  "arcs": [
+    "arc1.json",
+    "arc2.json",
+    "arc3.json",
+    "arc4.json",
+    "arc5.json",
+    "arc6.json",
+    "arc7.json"
+  ]
+}

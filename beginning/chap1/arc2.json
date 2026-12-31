@@ -1,0 +1,15 @@
+{
+  "story_id": "beginning",
+  "story_title": "Beginning",
+  "chapter": 1,
+  "chapter_title": "Chapter 1",
+  "arc": 2,
+  "rank": 2,
+  "arc_title": "Arc 2",
+  "status": "waiting_for_story",
+  "summary": "",
+  "content": [
+    ""
+  ],
+  "notes": "Drop story text into content. Keep each paragraph as a separate string for better audio/highlight support."
+}
