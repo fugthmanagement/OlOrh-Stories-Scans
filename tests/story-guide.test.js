@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";import fs from "node:fs";
+const read=f=>JSON.parse(fs.readFileSync(new URL(f,import.meta.url),"utf8")),g=read("../story-guide.json"),m=read("../adaptation-long/manifest.json");
+const sources=new Map(m.chapters.map(c=>[String(c.chapter),read("../adaptation-long/"+c.novelFile)]));
+const order=m.chapters.map(c=>String(c.chapter));assert.deepEqual(g.chapterOrder,order);
+let refs=0;
+const anchor=a=>{const c=sources.get(a.chapterId);assert.ok(c,"unknown chapter "+a.chapterId);assert.ok(Number.isInteger(a.paragraph)&&a.paragraph>=0&&a.paragraph<c.content.length,"bad paragraph");const text=c.content[a.paragraph].replace(/\s+/g," ").trim();assert.equal(a.excerpt,text.slice(0,180),"excerpt not in exact source");assert.equal(Number(a.chapterId),a.chapter);refs++};
+const unique=new Set();for(const x of [...g.characters,...g.locations]){assert.ok(!unique.has(x.id),"duplicate guide ID");unique.add(x.id);x.sourceAnchors.forEach(anchor);assert.equal(x.firstChapter,Math.max(...x.sourceAnchors.map(a=>a.chapter)));assert.equal(x.firstChapterId,String(x.firstChapter));for(const u of x.updates){u.sourceAnchors.forEach(anchor);assert.equal(u.revealAt,Math.max(...u.sourceAnchors.map(a=>a.chapter)));assert.ok(u.revealAt>=x.firstChapter)}}
+for(const c of g.chapters){assert.equal(c.title,sources.get(c.chapterId).title);assert.equal(c.revealAt,Number(c.chapterId));for(const e of c.events){assert.ok(e.sourceAnchors.length);e.sourceAnchors.forEach(anchor);assert.ok(e.sourceAnchors.every(a=>a.chapter===c.revealAt),"future chapter spoiler")}}
+const visible=(readChapter)=>[...g.characters,...g.locations].filter(x=>x.firstChapter<=readChapter).map(x=>({...x,updates:x.updates.filter(u=>u.revealAt<=readChapter)}));
+assert.ok(visible(1).some(x=>x.id==="cheon"));assert.ok(!visible(1).some(x=>x.id==="constellation"));assert.ok(!visible(5).some(x=>x.id==="newborn"));assert.ok(visible(6).some(x=>x.id==="constellation"));assert.ok(!visible(6).some(x=>x.id==="martial-war"));assert.ok(visible(11).some(x=>x.id==="newborn"));
+assert.ok(!visible(1).find(x=>x.id==="mael").updates.some(u=>u.revealAt>1));
+console.log("PASS curated source guide",g.characters.length,"characters,",g.locations.length,"locations,",g.chapters.length,"chapters,",g.chapters.reduce((n,c)=>n+c.events.length,0),"events,",refs,"exact validated source anchors; spoiler gating and recovered chapter order verified");

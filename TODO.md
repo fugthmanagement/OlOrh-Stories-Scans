@@ -29,3 +29,11 @@ See `styles.js`. Each story names one; compiler and GOAP read it.
 
 ## Do not
 - Alter manuscript text or delete the 1.2 storyboard data / local saves.
+
+## 1.3 handoff — current status
+- [x] Ten incremental update sequence: art direction, hair, portraits, anatomy, GOAP, staging, taxonomy, compiler, reader/guide, source-backed release.
+- [x] Real source-backed long-page adaptation (first 3 chapters, 366 pages combined); retain prior 1.2 edition and local saves.
+- [ ] Creator review of source continuity from Chapter 2 onward and intentional page-by-page finish pass.
+- [ ] Additional anatomy angles, fingers/foot study sheet polish, perspective, environment and action art; do not claim a production-quality manhwa until artist review.
+- [ ] Compare the same characters, silhouettes and staging across chapters manually; iterate on reader/guide feedback.
+- [ ] Optional future offline raster model/provider integration only after licensing, author consent and clear generation provenance.
