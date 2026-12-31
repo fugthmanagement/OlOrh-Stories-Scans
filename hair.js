@@ -56,7 +56,7 @@ export function hairFront(style,fill,s=0){
  out+=p(d,fill,INK,2.2);
  for(let i=1;i<f.length-1;i++){const[rx,ry,tx,ty]=f[i];out+=p(`M${rx+dx+3} ${ry-14}Q${(rx+tx)/2+dx+7} ${ry-4} ${tx+dx+2} ${ty-7}`,"none",INK,.9)}
  // Manhwa crown shine.
- out+=p(`M-30 ${top+22}l7 -5l2 6l9 -9l3 6l10 -8l3 6l11 -5l2 6l10 -1`,"none","#ffffff",2.4,' opacity=".55"');
+ out+=p(`M-32 ${top+23}Q-17 ${top+10} -4 ${top+18}M4 ${top+17}Q21 ${top+7} 32 ${top+22}`,"none","#ffffff",1.45,' opacity=".36"');
  if(h.shaved)out+=p(`M-40 -70l2 16M-37 -72l2 14M40 -70l-2 16M37 -72l-2 14`,"none",INK,1.1);
  if(h.braid){const n=h.braid;for(let i=0;i<n;i++){const sd=i%2?1:-1,x=sd*(40+Math.floor(i/2)*9);out+=braid(x,-62+i*3,n>2?6:5,fill)}}
  if(h.beads)for(let i=0;i<5;i++)out+=`<circle cx="${-24+i*12+dx}" cy="${top+17+Math.abs(2-i)*3}" r="2.6" fill="#d9c48c" stroke="${INK}" stroke-width=".8"/>`;

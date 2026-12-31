@@ -1,3 +1,5 @@
+import{renderPortrait}from"./portrait.js?v=1.3";
+import{toneLayer}from"./tone.js?v=1.3";
 import{renderAnatomy}from"./anatomy.js?v=1.2";
 // Original 2D vector rig. This is an illustrative pose library, not a physical anatomical model.
 const ink="#211e29",p=(d,f="none",s=ink,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
@@ -103,5 +105,5 @@ case"roman":s+=p("M-57 36L-22 35L65 124L43 149L-61 66Z",accent,ink,2)+p("M-43 46
 case"medieval-tunic":s+=p("M-21 31L0 56L21 31L37 44L0 80L-37 44Z",accent,ink,1.8)+p("M-10 51L10 64M10 51L-10 64","none","#d4b17a",1.4);break;
 default:s+=p("M-27 12L0 51L27 12L56 40L13 112L-13 112L-56 40Z",accent,ink,2)}
 return s}
-export function renderFigure(l,id,hand){return renderAnatomy(l,id,hand,renderHead,prop)}
+export function renderFigure(l,id,hand){return renderAnatomy(toneLayer(l),id,hand,renderPortrait,prop)}
 export function useEnhanced(){return true}

@@ -15,3 +15,6 @@ export function toneLayer(l){
  const m=l.render;if(m!=="mono"&&m!=="line")return l;
  return {...l,skin:toneHex(l.skin,m,"skin"),hair:toneHex(l.hair,m,"hair"),eyes:toneHex(l.eyes,m,"eyes"),outfit:toneHex(l.outfit,m),accent:toneHex(l.accent,m),sleeve:l.sleeve&&toneHex(l.sleeve,m)};
 }
+
+// Tone actual SVG paints too, including costume hardware and effect highlights. No image assets are recolored.
+export function toneArtwork(svg,mode){if(mode!=="mono"&&mode!=="line")return svg;return svg.replace(/(fill|stroke|stop-color)="(#[0-9a-f]{6})([0-9a-f]{2})?"/gi,(_,attr,hex,alpha="")=>{let v=lum(hex),g=mode==="line"?(attr==="stroke"?grey(Math.min(85,v*.4+17)):v<70?grey(38):v<130?grey(174):v<200?grey(229):"#ffffff"):grey(v);return attr+'="'+g+alpha+'"'})}
