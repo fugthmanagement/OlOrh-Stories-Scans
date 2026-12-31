@@ -3,7 +3,7 @@
 const windows={school:[[457,.06,229,.35]],office:[[30,.06,320,.35],[370,.06,320,.35]],barracks:[[280,.08,160,.29]],
  street:[0,1,2,3,4].map(i=>[i*145+12,.32,110,.10]),village:[0,1,2,3,4].map(i=>[i*160-37,.28+(i%2)*.07,26,.07]),
  castle:[[55,.19,90,.18],[577,.19,90,.18]],hospital:[[50,.21,51,.13],[265,.21,51,.13],[480,.21,51,.13]]};
-const open=["street","village","city","palace","castle","garden","tavern","temple"],indoor=["school","office","library","hospital","barracks","spaceship","room"];
+const open=["street","village","city","palace","castle","garden","tavern","temple"],indoor=["school","office","library","hospital","barracks","spaceship"];
 export const actions=[
  {name:"passersby",needs:["public"],gives:"ground",cost:1,count:11,poses:["walk","talk"]},
  {name:"coworkers",needs:["indoor"],gives:"ground",cost:2,count:7,poses:["stand","talk"]},
@@ -23,9 +23,9 @@ function person(x,y,k,pose,rand){const pick=a=>a[Math.floor(rand()*a.length)],co
  const arm=pose==="point"?"M14 4L52 -16L55 -8L18 20Z":pose==="talk"?"M14 6L34 30L26 38L12 24Z":"M15 6L27 56L18 58L11 20Z";
  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(rand()<.5?-k:k).toFixed(2)} ${k.toFixed(2)})"><path d="${legs}" fill="#2b2a36" ${o}/><path d="M-17 2Q0 -8 17 2L15 62H-15Z" fill="${coat}" ${o}/><path d="${arm}" fill="${coat}" ${o}/><circle cy="-19" r="14" fill="${skin}" ${o}/><path d="M-15 -19Q-17 -38 2 -36Q18 -34 15 -16Q6 -29 -15 -19Z" fill="${hair}" ${o}/></g>`}
 export function renderCrowd(panel,id){const bg=panel.background,h=panel.height,text=String(panel.sourceText||"");
- if(!open.includes(bg)&&!indoor.includes(bg))return "";if(/\b(alone|empty|deserted|no one|nobody|private)\b/i.test(text))return "";
+ if(!open.includes(bg)&&!indoor.includes(bg))return "";if(/\b(alone|empty|deserted|no one|nobody|private|unoccupied|secret meeting)\b/i.test(text))return "";if(indoor.includes(bg)&&!windows[bg]&&!/\b(crowd|people|crew|workers|team|students|staff|guards|soldiers|patients)\b/i.test(text))return "";
  const facts=[open.includes(bg)?"public":"indoor"];if(windows[bg])facts.push("windows");if(/\b(alarm|scream|crowd|panic|gate|explo)/i.test(text))facts.push("alarm");
- const plan=planCrowd(facts),rand=rng(panel.id||bg),ground=plan.find(a=>a.gives==="ground");let s="";
+ const plan=planCrowd(facts),rand=rng([bg,panel.sourceAnchor,panel.sourceStart,panel.sourceText,panel.cameraNote].join("|")),ground=plan.find(a=>a.gives==="ground");let s="";
  if(plan.some(a=>a.name==="windowWatchers"))windows[bg].forEach(([x,y,w,hh],i)=>{const n=w>150?3:1,c=id+"win"+i;s+=`<clipPath id="${c}"><rect x="${x}" y="${h*y}" width="${w}" height="${h*hh}"/></clipPath><g clip-path="url(#${c})">`;
   const k=Math.min(1,h*hh/75,w/48);for(let j=0;j<n;j++)s+=person(x+w*(j+.5)/n,h*(y+hh)-22*k,k,"stand",rand);s+="</g>"});
  if(ground){const row=(n,base,k,op)=>{let r="";for(let i=0;i<n;i++)r+=person((i+.2+rand()*.6)*720/n,h*base+rand()*14-112*k,k,ground.poses[Math.floor(rand()*ground.poses.length)],rand);return `<g opacity="${op}">${r}</g>`};

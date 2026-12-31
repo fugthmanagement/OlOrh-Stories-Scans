@@ -1,5 +1,5 @@
 // Original manhwa-inspired draft head. The hair system and facial landmarks share the same head space.
-import{hairCatalog,hairBack,hairFront,hairFromBehind}from"./hair.js?v=1.5";
+import{hairCatalog,hairBack,hairFront,hairFromBehind}from"./hair.js?v=1.6";
 const ink="#27252d",p=(d,f="none",s=ink,w=1.25,extra="")=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`,e=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>e(x,y,r,r,f,s,w);
 const shade=(h,f)=>"#"+[1,3,5].map(i=>{let n=parseInt(h.slice(i,i+2),16);return Math.max(0,Math.min(255,Math.round(f<0?n*(1+f):n+(255-n)*f))).toString(16).padStart(2,"0")}).join("");
 const headShape={angular:{w:39,j:20},soft:{w:41,j:25},square:{w:43,j:30},slender:{w:35,j:16},round:{w:44,j:25}};

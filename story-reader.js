@@ -1,8 +1,8 @@
-import{normalize,pageHeight,stories}from"./model.js?v=1.5";
-import{letterPage}from"./lettering.js?v=1.5";
-import{renderPage}from"./art.js?v=1.5";
-import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.5";
-const $=x=>document.getElementById(x),base="./adaptation-long/",version=new URL(import.meta.url).searchParams.get('v')||"1.3";
+import{normalize,pageHeight,stories}from"./model.js?v=1.6";
+import{letterPage}from"./lettering.js?v=1.6";
+import{renderPage}from"./art.js?v=1.6";
+import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.6";
+const $=x=>document.getElementById(x),base="./adaptation-long/",version=new URL(import.meta.url).searchParams.get('v')||"1.6";
 const storageKey='olorh-story-progress',MAX_CACHE=3,MAX_ART=7,frame=()=>new Promise(r=>requestAnimationFrame(r));
 function validFile(name){return typeof name==='string'&&/^chapter[0-9]+(?:\.[0-9]+)?(?:-part[0-9]+|-project)?\.json$/.test(name)}
 async function readJSON(name){if(name!=='manifest.json'&&!validFile(name))throw Error('Invalid story data file');const r=await fetch(base+name+'?v='+encodeURIComponent(version));if(!r.ok)throw Error('Story data unavailable: '+r.status);return r.json()}
@@ -38,19 +38,27 @@ export function initStoryReader({onEdit,png,download,loadDraft,onOpenDraft}){
   const run=(async()=>{const raw=await readJSON(info.file);const template={...raw,draftKey:k,firstPage:info.firstPage,lastPage:info.lastPage};let local=null,draftWarning='';
    if(loadDraft){try{local=await loadDraft(k)}catch{}}
    if(local&&!validDraft(local,info,k)){draftWarning='Local draft has a different page count or older revision; open Panel Studio to review it. The published reader uses the original batch.';local=null}
-   const project=normalize(local||template);if(project.pages.length!==info.pageCount)throw Error('Incomplete storyboard batch');
-   const found={raw:template,project,local:!!local,draftWarning,info,key};cache.set(key,found);while(cache.size>MAX_CACHE)cache.delete(cache.keys().next().value);return found
+   const prepared=local||{...template,pages:template.pages.map(letterPage)};const project=normalize(prepared);if(project.pages.length!==info.pageCount)throw Error('Incomplete storyboard batch');
+   const found={raw:local?template:prepared,project,local:!!local,draftWarning,info,key};cache.set(key,found);while(cache.size>MAX_CACHE)cache.delete(cache.keys().next().value);return found
   })();
   pending.set(key,run);try{return await run}finally{if(pending.get(key)===run)pending.delete(key)}
+ }
+ // Lazy-art and source metadata change the height of rows above the reader.
+ // Keep the current visible shell at exactly the same screen position.
+ function holdViewport(fn){
+  const node=shown()&&mode==='comic'&&!restoring?shells[findNode(shells)]:null;
+  const top=node?.getBoundingClientRect().top;
+  fn();
+  if(node?.isConnected&&Number.isFinite(top)){const delta=node.getBoundingClientRect().top-top;if(Math.abs(delta)>.5)window.scrollBy({top:delta,behavior:'instant'})}
  }
  function leaveArt(i){const shell=shells[i-1];if(!shell||!rendered.has(i))return;shell._art.replaceChildren(el('span','story-art-loading','Page '+i));shell._art.classList.add('loading');shell.dataset.loaded='false';shell._source.replaceChildren(el('span','story-source-muted','Scroll here to load the illustration.'));rendered.delete(i)}
  async function renderArt(i,token){const shell=shells[i-1],c=chapter();if(!shell||!c)return;const inf=partFor(c,i);shell._art.classList.add('loading');
   try{const found=await loadPart(inf,c);if(token!==serial||!shown()||mode!=='comic')return;setPartHeights(found,inf);if(!wanted.has(i))return;
-   const p=found.project.pages[i-inf.firstPage];if(!p)throw Error('Page unavailable');const svg=renderPage(letterPage(p));if(!svg)throw Error('No illustration data');
-   shell._art.innerHTML=svg;shell._art.classList.remove('loading');shell.dataset.loaded='true';shell._title.textContent=p.title;
+   const p=found.project.pages[i-inf.firstPage];if(!p)throw Error('Page unavailable');const svg=renderPage(p);if(!svg)throw Error('No illustration data');
+   holdViewport(()=>{shell._art.innerHTML=svg;shell._art.classList.remove('loading');shell.dataset.loaded='true';shell._title.textContent=p.title;
    shell._source.replaceChildren(el('span','story-source-muted',p.panels.length+' panel'+(p.panels.length===1?'':'s')+(found.local?' · local draft':' · original storyboard')+(numeric(p.source?.paragraph)?' · passage '+(p.source.paragraph+1):'')));
-   if(p.source?.text){const details=el('details','story-passage'),head=el('summary','', 'Original source passage');details.append(head,el('p','',p.source.text));shell._source.append(details)}
-   if(found.draftWarning)shell._source.append(el('span','story-draft-warning',found.draftWarning));rendered.add(i);syncPage();
+   const sourceTexts=[...new Set((p.sourceSpans||[]).map(ref=>ref.text).filter(Boolean))];if(!sourceTexts.length&&p.source?.text)sourceTexts.push(p.source.text);if(sourceTexts.length){const details=el('details','story-passage');details.append(el('summary','', 'Original source passages'));for(const text of sourceTexts)details.append(el('p','',text));shell._source.append(details)}
+   if(found.draftWarning)shell._source.append(el('span','story-draft-warning',found.draftWarning));});rendered.add(i);syncPage();
   }catch(e){if(token!==serial||!shell.isConnected||!wanted.has(i))return;loadingErrors.add(i);shell._art.replaceChildren(el('p','story-art-error',e.message),btn('Retry page',()=>{loadingErrors.delete(i);loading();}));shell._art.classList.remove('loading');tell('Some pages could not load. Use the retry button.')}
  }
  function loading(){if(working||!shown()||mode!=='comic')return;working=true;let token=serial;
@@ -61,7 +69,7 @@ export function initStoryReader({onEdit,png,download,loadDraft,onOpenDraft}){
  }
  function schedule(){if(!shown()||restoring||raf)return;raf=requestAnimationFrame(()=>{raf=0;viewport()})}
  function viewport(){if(!shown()||restoring||!shells.length&&!novelNodes.length)return;const first=(mode==='comic'?shells:novelNodes)[0];if(first&&first.getBoundingClientRect().top>readLine()+70&&lastAnchor.index>(mode==='comic'?1:0))return;lastAnchor=getAnchor();
-  if(mode==='comic'){pageNumber=lastAnchor.index;const n=shells.length,from=Math.max(1,Math.min(findNode(shells,0)+1,pageNumber)-1),to=Math.min(n,Math.max(findNode(shells,innerHeight)+1,pageNumber)+2);let next=[];for(let i=from;i<=to;i++)next.push(i);next.sort((a,b)=>Math.abs(a-pageNumber)-Math.abs(b-pageNumber));wanted=new Set(next.slice(0,MAX_ART));for(const i of [...rendered])if(!wanted.has(i))leaveArt(i);loading();syncPage()}
+  if(mode==='comic'){pageNumber=lastAnchor.index;const n=shells.length,from=Math.max(1,Math.min(findNode(shells,0)+1,pageNumber)-1),to=Math.min(n,Math.max(findNode(shells,innerHeight)+1,pageNumber)+2);let next=[];for(let i=from;i<=to;i++)next.push(i);next.sort((a,b)=>Math.abs(a-pageNumber)-Math.abs(b-pageNumber));wanted=new Set(next.slice(0,MAX_ART));holdViewport(()=>{for(const i of [...rendered])if(!wanted.has(i))leaveArt(i)});loading();syncPage()}
   storeSoon();
  }
  function syncPage(){const c=chapter();if(!c)return;const input=$('story-page');if(document.activeElement!==input)input.value=pageNumber;
@@ -109,7 +117,7 @@ export function initStoryReader({onEdit,png,download,loadDraft,onOpenDraft}){
  $('story-chapter').addEventListener('change',()=>chapterTo(manifest.chapters.findIndex(c=>String(c.chapter)===$('story-chapter').value)));
  $('story-chapter-prev').addEventListener('click',()=>chapterTo(active-1));$('story-chapter-next').addEventListener('click',()=>chapterTo(active+1));
  $('story-prev').addEventListener('click',()=>pageTo(pageNumber-1));$('story-next').addEventListener('click',()=>pageTo(pageNumber+1));$('story-page').addEventListener('change',()=>pageTo($('story-page').value));$('story-page').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur();pageTo(e.currentTarget.value)}});$('story-novel').addEventListener('click',()=>switchMode('novel'));$('story-comic').addEventListener('click',()=>switchMode('comic'));
- $('story-edit-part').addEventListener('click',async()=>{if(busy||mode!=='comic')return;busy=true;try{capture();const{found,inf,n}=await readCurrent();await onEdit(found.raw,n-inf.firstPage)}catch(e){tell('Unable to open the batch: '+e.message)}finally{busy=false}});
+ $('story-edit-part').addEventListener('click',async()=>{if(busy||mode!=='comic')return;busy=true;try{capture();const{found,inf,n}=await readCurrent();restoring=true;clearTimeout(progressTimer);await onEdit(found.raw,n-inf.firstPage)}catch(e){tell('Unable to open the batch: '+e.message)}finally{restoring=false;busy=false}});
  $('story-png').addEventListener('click',async()=>{if(busy||mode!=='comic')return;busy=true;const b=$('story-png');b.disabled=true;b.textContent='Rendering…';try{const{c,n,p}=await readCurrent();download(await png(p),'mael-story-ch'+c.chapter+'-page-'+n+'.png');tell('Page PNG exported.')}catch(e){tell('Export failed: '+e.message)}finally{busy=false;b.disabled=false;b.textContent='Export page PNG'}});
  $('story-project-download').addEventListener('click',async()=>{const c=chapter();if(!c?.parts?.length||busy||mode!=='comic')return;busy=true;const b=$('story-project-download');b.disabled=true;
   try{let first=null,pages=[],local=0;for(const [i,part] of c.parts.entries()){b.textContent='Assembling '+(i+1)+'/'+c.parts.length;const found=await loadPart(part,c);if(!first)first=found.raw;pages.push(...(found.local?found.project.pages:found.raw.pages));if(found.local)local++}if(pages.length!==c.pageCount)throw Error('Chapter page count mismatch');let data={...first,title:c.title,pageCount:pages.length,firstPage:1,lastPage:pages.length,pages,draftKey:'',localEditedBatches:local,importNote:'Complete chapter archive; use Edit pages for bounded per-batch editing.'};download(new Blob([JSON.stringify(data)],{type:'application/json'}),'mael-story-ch'+c.chapter+'-complete-storyboard.json');tell('Complete chapter exported · '+local+' compatible local draft batches included.')}

@@ -1,12 +1,12 @@
-import{compileManuscript,parseManuscript}from"./compiler.js?v=1.5";
-import{storyStyles,storyStyleFor}from"./styles.js?v=1.5";
-import{formationActors,kitLayers,kits}from"./stage.js?v=1.5";
-import{W,MAX_LAYERS,MAX_PANELS,MAX_PAGES,stories,bgTypes,hairTypes,expressions,poses,shots,hands,cast,uid,clamp,layer,panel,scenePreset,freshProject,normalize,pageHeight}from'./model.js?v=1.5';
-import{esc,renderPage}from'./art.js?v=1.5';
-import{blueprints,categories,eras,genres,genreLabels,styleProfiles,heads,byId,chooseOptions,searchBlueprints,planGoal}from'./blueprints.js?v=1.5';
-import{motifIds}from'./motifs.js?v=1.5';
-import{initStoryGuide}from"./story-guide.js?v=1.5";
-import{initStoryReader}from'./story-reader.js?v=1.5';
+import{compileManuscript,parseManuscript}from"./compiler.js?v=1.6";
+import{storyStyles,storyStyleFor}from"./styles.js?v=1.6";
+import{formationActors,kitLayers,kits}from"./stage.js?v=1.6";
+import{W,MAX_LAYERS,MAX_PANELS,MAX_PAGES,stories,bgTypes,hairTypes,expressions,poses,shots,hands,cast,uid,clamp,layer,panel,scenePreset,freshProject,normalize,pageHeight}from'./model.js?v=1.6';
+import{esc,renderPage}from'./art.js?v=1.6';
+import{blueprints,categories,eras,genres,genreLabels,styleProfiles,heads,byId,chooseOptions,searchBlueprints,planGoal}from'./blueprints.js?v=1.6';
+import{motifIds}from'./motifs.js?v=1.6';
+import{initStoryGuide}from"./story-guide.js?v=1.6";
+import{initStoryReader}from'./story-reader.js?v=1.6';
 const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
 const option=(value,label=value)=>`<option value="${esc(value)}">${esc(label)}</option>`;
 let compiledIndex=[],compiledPreview=null;let project=freshProject(),pageIndex=0,panelIndex=0,layerIndex=-1,zoom=0,readerMode="novel",history=[],future=[],timer,drag=null,busy=false,dbPromise=null,saveChain=Promise.resolve(),revision=0;
@@ -23,7 +23,7 @@ function undo(redo=false){const from=redo?future:history,to=redo?history:future;
 function action(fn){snapshot();fn();validateSelection();changed();render()}
 function validateSelection(){pageIndex=Math.min(Math.max(0,pageIndex),project.pages.length-1);panelIndex=Math.min(Math.max(0,panelIndex),currPage().panels.length-1);layerIndex=Math.min(Math.max(-1,layerIndex),currPanel().layers.length-1)}
 function choose(p=pageIndex,pan=0,l=-1){pageIndex=p;panelIndex=pan;layerIndex=l;validateSelection();render()}
-async function catalogArc(story,chapter,arc){const r=await fetch(story==="maelstory"?`./adaptation/chapter${chapter}.json?v=1.5`:`./${story}/chap${chapter}/arc${arc}.json`).catch(()=>null);const a=r?.ok?await r.json():null;const p={...freshProject(),story,chapter,arc,title:a?.arc_title||a?.title||`Chapter ${chapter} · Arc ${arc}`,novel:Array.isArray(a?.content)?a.content.filter(x=>typeof x==="string").join("\n\n"):"",pages:[{id:uid(),title:"Page 1",gap:24,panels:[panel({background:"paper",title:"Opening panel"})]}]};return p}
+async function catalogArc(story,chapter,arc){const r=await fetch(story==="maelstory"?`./adaptation/chapter${chapter}.json?v=1.6`:`./${story}/chap${chapter}/arc${arc}.json`).catch(()=>null);const a=r?.ok?await r.json():null;const p={...freshProject(),story,chapter,arc,title:a?.arc_title||a?.title||`Chapter ${chapter} · Arc ${arc}`,novel:Array.isArray(a?.content)?a.content.filter(x=>typeof x==="string").join("\n\n"):"",pages:[{id:uid(),title:"Page 1",gap:24,panels:[panel({background:"paper",title:"Opening panel"})]}]};return p}
 async function openArc(story,chapter,arc){if(busy)return;busy=true;try{await save().catch(()=>null);let k=key({story,chapter,arc}),loaded=await get(k);project=loaded?normalize(loaded):await catalogArc(story,chapter,arc);pageIndex=panelIndex=0;layerIndex=-1;history=[];future=[];changed();render();toast("Opened chapter "+chapter+", arc "+arc)}catch(e){toast("Unable to open draft: "+e.message)}finally{busy=false}}
 function fields(obj,key,label,opts={}){let v=obj[key],body;if(opts.options){body=`<select data-prop="${key}" data-target="${opts.target||'layer'}">${opts.options.map(o=>Array.isArray(o)?option(...o):option(o)).join("")}</select>`}else if(opts.area){body=`<textarea rows="3" data-prop="${key}" data-target="${opts.target||'layer'}">${esc(v)}</textarea>`}else if(opts.type==="checkbox"){body=`<input type="checkbox" data-prop="${key}" data-target="${opts.target||'layer'}" ${v?"checked":""}>`}else body=`<input type="${opts.type||'text'}" data-prop="${key}" data-target="${opts.target||'layer'}" value="${esc(v)}" ${opts.min!==undefined?'min="'+opts.min+'"':""} ${opts.max!==undefined?'max="'+opts.max+'"':""} ${opts.step!==undefined?'step="'+opts.step+'"':""} maxlength="100">`;return `<label>${esc(label)}${body}</label>`}
 function row(kind,label,i,selected,showRemove=true){return `<div class="row ${selected?'selected':''}"><button class="select-row" data-row="${kind}" data-index="${i}">${esc(label)}</button><button title="Move up" data-row="${kind}-up" data-index="${i}" ${i===0?"disabled":""}>↑</button><button title="Move down" data-row="${kind}-down" data-index="${i}">↓</button>${showRemove?`<button title="Duplicate" data-row="${kind}-copy" data-index="${i}">⧉</button><button title="Delete" data-row="${kind}-delete" data-index="${i}">×</button>`:""}</div>`}
