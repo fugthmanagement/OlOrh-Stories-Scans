@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "story": "maelstory",
+  "title": "Mael Story / Cheon Ito Kabouke",
+  "source": {
+    "kind": "user story project",
+    "publishedChapter1": "https://github.com/fugthmanagement/FugthScans/blob/cb376c68575745a8c9dd7c2d3db3da0b54a406cd/maelstory/chap1.json",
+    "recoveredEarlierDraft": "Recovered prior reader-ready manuscript",
+    "recoveredContinuation": "Recovered prior reader-ready manuscript",
+    "note": "Chapter 1 is the newer repository revision. Chapters 2 onward are recovered complete earlier reader-ready manuscripts, with continuity review still needed against the newer Chapter 1. The older conflicting Chapter 1 draft is not included in this public edition."
+  },
+  "style": "Editable single-panel storyboard pages, not finished hand-painted manga art. Plot and dialogue are source-grounded; appearance, framing, and silent cutaways are original artistic interpretations.",
+  "characterFile": "character-blueprints.json",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "The Stable Age",
+      "source": {
+        "url": "https://github.com/fugthmanagement/FugthScans/blob/cb376c68575745a8c9dd7c2d3db3da0b54a406cd/maelstory/chap1.json",
+        "kind": "repository publication",
+        "revision": "Current FUGTH chapter; wording retained verbatim"
+      },
+      "novelFile": "chapter1.json",
+      "paragraphCount": 341,
+      "status": "source-grounded editable storyboard",
+      "parts": [
+        {
+          "file": "chapter1-part01.json",
+          "firstPage": 1,
+          "lastPage": 30,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part02.json",
+          "firstPage": 31,
+          "lastPage": 60,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part03.json",
+          "firstPage": 61,
+          "lastPage": 90,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part04.json",
+          "firstPage": 91,
+          "lastPage": 120,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part05.json",
+          "firstPage": 121,
+          "lastPage": 150,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part06.json",
+          "firstPage": 151,
+          "lastPage": 180,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part07.json",
+          "firstPage": 181,
+          "lastPage": 210,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part08.json",
+          "firstPage": 211,
+          "lastPage": 240,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part09.json",
+          "firstPage": 241,
+          "lastPage": 270,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part10.json",
+          "firstPage": 271,
+          "lastPage": 300,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part11.json",
+          "firstPage": 301,
+          "lastPage": 330,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter1-part12.json",
+          "firstPage": 331,
+          "lastPage": 341,
+          "pageCount": 11
+        }
+      ],
+      "pageCount": 341,
+      "panelCount": 341,
+      "sourcePassages": 341,
+      "cutawayCount": 0
+    },
+    {
+      "chapter": 2,
+      "title": "The Sword Humanity Chose",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter2.json",
+      "paragraphCount": 389,
+      "status": "source-grounded editable storyboard",
+      "parts": [
+        {
+          "file": "chapter2-part01.json",
+          "firstPage": 1,
+          "lastPage": 30,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part02.json",
+          "firstPage": 31,
+          "lastPage": 60,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part03.json",
+          "firstPage": 61,
+          "lastPage": 90,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part04.json",
+          "firstPage": 91,
+          "lastPage": 120,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part05.json",
+          "firstPage": 121,
+          "lastPage": 150,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part06.json",
+          "firstPage": 151,
+          "lastPage": 180,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part07.json",
+          "firstPage": 181,
+          "lastPage": 210,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part08.json",
+          "firstPage": 211,
+          "lastPage": 240,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part09.json",
+          "firstPage": 241,
+          "lastPage": 270,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part10.json",
+          "firstPage": 271,
+          "lastPage": 300,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part11.json",
+          "firstPage": 301,
+          "lastPage": 330,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part12.json",
+          "firstPage": 331,
+          "lastPage": 360,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter2-part13.json",
+          "firstPage": 361,
+          "lastPage": 389,
+          "pageCount": 29
+        }
+      ],
+      "pageCount": 389,
+      "panelCount": 389,
+      "sourcePassages": 389,
+      "cutawayCount": 0
+    },
+    {
+      "chapter": 3,
+      "title": "Haitian First Guild",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter3.json",
+      "paragraphCount": 194,
+      "status": "source-grounded editable storyboard",
+      "parts": [
+        {
+          "file": "chapter3-part01.json",
+          "firstPage": 1,
+          "lastPage": 30,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part02.json",
+          "firstPage": 31,
+          "lastPage": 60,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part03.json",
+          "firstPage": 61,
+          "lastPage": 90,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part04.json",
+          "firstPage": 91,
+          "lastPage": 120,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part05.json",
+          "firstPage": 121,
+          "lastPage": 150,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part06.json",
+          "firstPage": 151,
+          "lastPage": 180,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part07.json",
+          "firstPage": 181,
+          "lastPage": 210,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part08.json",
+          "firstPage": 211,
+          "lastPage": 240,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part09.json",
+          "firstPage": 241,
+          "lastPage": 270,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part10.json",
+          "firstPage": 271,
+          "lastPage": 300,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part11.json",
+          "firstPage": 301,
+          "lastPage": 330,
+          "pageCount": 30
+        },
+        {
+          "file": "chapter3-part12.json",
+          "firstPage": 331,
+          "lastPage": 352,
+          "pageCount": 22
+        }
+      ],
+      "pageCount": 352,
+      "panelCount": 352,
+      "sourcePassages": 194,
+      "cutawayCount": 158
+    },
+    {
+      "chapter": 4,
+      "title": "The Ten Stars",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter4.json",
+      "paragraphCount": 266,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 5,
+      "title": "The Unknown Door",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter5.json",
+      "paragraphCount": 287,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 6,
+      "title": "Less Than One Minute",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter6.json",
+      "paragraphCount": 324,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 6.5,
+      "title": "Three Hours Before the Door Opened",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter6.5.json",
+      "paragraphCount": 191,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 7,
+      "title": "Inside the Door",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter7.json",
+      "paragraphCount": 439,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 8,
+      "title": "The Day the Strongest Fell",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter8.json",
+      "paragraphCount": 119,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 9,
+      "title": "The White House Throne",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter9.json",
+      "paragraphCount": 239,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 10,
+      "title": "Conquered World",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter10.json",
+      "paragraphCount": 199,
+      "status": "novel manuscript only"
+    },
+    {
+      "chapter": 11,
+      "title": "Rain Over Another World",
+      "source": {
+        "kind": "recovered prior reader-ready draft",
+        "revision": "Earlier chat manuscript; not the current FUGTH publication"
+      },
+      "novelFile": "chapter11.json",
+      "paragraphCount": 225,
+      "status": "novel manuscript only"
+    }
+  ],
+  "downloadMode": "assemble-batches"
+}
