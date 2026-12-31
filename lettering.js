@@ -1,5 +1,5 @@
 // Manhwa lettering: speech goes in bubbles, prose attribution is dropped, long narration is left to Novel mode.
-import{W}from'./model.js?v=1.4';
+import{W}from'./model.js?v=1.5';
 const MAX_CAPTION=90,MAX_BUBBLE=80;
 const QUOTE=/“([^”]+)”?|"([^"\n]+)"|(?<![\p{L}\p{N}])‘(.+?)’(?![\p{L}\p{N}])/gu;
 export function spoken(text){return [...String(text).matchAll(QUOTE)].map(m=>(m[1]||m[2]||m[3]).trim().replace(/,$/,'…')).filter(Boolean)}
@@ -15,4 +15,4 @@ function letterPanel(panel){const bubbles=panel.layers.filter(l=>l.type==='bubbl
   else if(l.kind!=='caption')list.push({base:l,text:l.text,kind:'speech'});
   else if(!hasQuote&&(l.text.length<=MAX_CAPTION||/^\s*\[/.test(l.text)))list.push({base:l,text:l.text,kind:'caption'})}
  return {...panel,layers:[...panel.layers.filter(l=>l.type!=='bubble'),...place(list)]}}
-export const letterPage=page=>({...page,panels:page.panels.map(letterPanel)});
+export const letterPage=page=>({...page,panels:page.panels.map(p=>({...letterPanel(p),crowd:true}))});
