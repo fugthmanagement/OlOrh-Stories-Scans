@@ -74,12 +74,12 @@ function terrain(scene,h,r,era,id,preview=false){
 function pine(x,y,z,r){let out=`<g transform="translate(${x} ${y}) scale(${z})">`+path('M-10 0Q-1 -126 13 -204L23 -196Q3 -109 7 0Z','#514d42','#293535',2);for(let i=0;i<9;i++){let yy=-22-i*18,xx=(9-i)*7,sign=i%2?-1:1;out+=path(`M5 ${yy}q${sign*xx} -15 ${sign*(xx+23)} -26`,'none','#3d4540',4);for(let j=0;j<14;j++){let a=sign*(r()*xx+8),b=yy-r()*20;out+=path(`M${a-21} ${b}q9 -17 21 -8q16 -17 31 9q-22 13 -52 -1Z`,pick(r,['#274b47','#3a6255','#25433f','#536f5d']),'#243b39',.7)}}return out+'</g>'}
 function transport(era,x,y){let s=`<g transform="translate(${x} ${y})">`;if(era==='modern'||era==='future'){s+=path('M-105 0l14-30 42-8 25-32h61l40 35 26 10v25Z',era==='future'?'#727ea9':'#849498','#222d36',3)+path('M-28 -63h60l32 28h-110Z','#c4d7db','#394c59',2);for(const a of [-65,70])s+=ellipse(a,0,20,20,'#222b33')+ellipse(a,0,9,9,'#a6afb5')}else{s+=path('M-80 -30H55V4H-80Z','#887055','#302b28',3)+path('M-84 -30Q-70 -90 48 -75L58 -30Z','#c4b38d','#4e493d',3)+ellipse(-47,4,24,24,'#594a39','stroke="#d0ba8c" stroke-width="4"')+ellipse(31,4,24,24,'#594a39','stroke="#d0ba8c" stroke-width="4"')+path('M58 -10L92 -25 116 -42Q128 -89 151 -73L170 -54 154 -36 140 -43 132 -14 139 24 131 24 120 -8 107 28 99 27 105 -10 87 -9Z','#766354','#302b28',2)}return s+'</g>'}
 function face(a,r,look){
- const skin=hue(a.skin), hair=hue(a.hair), elder=a.face%4===1, lean=a.face%4===2, jaw=elder?27:lean?21:25, x=look?7:0;
+ const skin=hue(a.skin), hair=hue(a.hair), elder=a.face%8===1||a.face%8===5, lean=a.face%8===2||a.face%8===6, jaw=elder?27:lean?21:25-(a.face>=4?2:0), x=look?7:0;
  let s=path('M-19 -25L-21 13Q-13 26 0 27Q14 26 20 12L19 -24Z',skin,'#24262a',1.5);
  s+=path('M-22 -17Q-35 -27 -31 -7Q-28 7 -21 3M23 -17Q35 -26 30 -6Q27 6 23 3',skin,'#383237',1.3);
  s+=path(`M-25 -41Q-12 -56 12 -52Q34 -42 29 -12L${jaw} 9Q14 21 4 27L-5 27Q-18 19 -${jaw} 6Z`,skin,'#22242b',1.7);
  s+=path('M4 -48Q22 -43 26 -27Q26 -16 22 -5Q19 9 16 14Q9 23 4 26Q4 19 1 14Q5 7 7 2Z','#795f58','none',0,'opacity=".55"')+path('M-24 -19L-14 -10 -8 -3 -16 7 -24 -2Z','#8d6e60','none',0,'opacity=".27"');
- for(let i of [-1,1]){let xx=i*12+x*.35;const eyeScale=look&&i===1?.74:1;const lift=lean?2:0;
+ for(let i of [-1,1]){let xx=i*(a.face>=4?11:12)+x*.35;const eyeScale=look&&i===1?.74:1;const lift=lean?2:0;
  s+=`<g transform="translate(${xx*(1-eyeScale)} 0) scale(${eyeScale} 1)">`+path(`M${xx-9} ${-17+lift}q7 -3.8 15 -1.2l2 2q-7 -2.6 -17 .4Z`,hair,'#242630',.45);
  s+=path(`M${xx-9} -9q6 -5 10 -4q4 0 6 3q-7 4 -16 1Z`,'#eee3d6','#282b31',1.1)+ellipse(xx,-10,2.35,2.7,'#676251')+ellipse(xx,-10,1.2,2.1,'#151b24')+ellipse(xx+.6,-11,.55,.6,'#fff');
  s+=path(`M${xx-8} -6q6 3 13 0`,'none','#795e55',.7);
@@ -96,7 +96,7 @@ function face(a,r,look){
  for(let i=0;i<26;i++){let t=i/25,xx=-28+56*t;s+=path(`M${xx*.67} ${-48-7*Math.sin(t*Math.PI)}Q${xx*.95+4*Math.sin(t*3)} ${-48+9*Math.sin(t*5)} ${xx+t*4} ${-29+9*Math.sin(t*8)}`,'none',elder?'#a5abb0':'#5c6572',.29,'opacity=".68"')}
  s+=path('M-22 -41Q-13 -52 0 -52Q-11 -47 -12 -40Q-18 -38 -22 -41ZM10 -47Q21 -42 25 -32L23 -28Q20 -39 10 -47Z',elder?'#f5f4f0':'#747c87','none',0,'opacity=".28"');
  if(a.hairStyle!=='short'){for(let i=0;i<21;i++){let z=i/20;s+=path(`M${-23-z*9} -39Q${-36-z*10} -7 ${-27-z*13} ${15+z*20}`,'none',elder?'#b9bec4':'#59626c',.33,'opacity=".55"');s+=path(`M${19+z*10} -43Q${36+z*7} -15 ${31+z*16} ${16+z*23}`,'none',elder?'#b9bec4':'#59626c',.34,'opacity=".55"')}}
- if(a.face%4===3)s+=path('M15 -6l-9 14','none','#81564c',1.2);
+ if(a.face%8===3||a.face%8===7)s+=path(a.face%8===7?'M-15 -6l8 14':'M15 -6l-9 14','none','#81564c',1.2);
  return s;
 }
 const limbs={
@@ -164,6 +164,6 @@ export function renderScene(scene,{preview=false}={}){
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}" role="img" aria-label="${E(scene.title||scene.background)}"><defs><linearGradient id="${id}sky" x2=".1" y2="1"><stop stop-color="${era.sky[0]}"/><stop offset="1" stop-color="${era.sky[1]}"/></linearGradient><radialGradient id="${id}fog"><stop stop-color="#eef5ef" stop-opacity=".9"/><stop offset="1" stop-color="#d5e3e0" stop-opacity="0"/></radialGradient><radialGradient id="${id}vignette"><stop offset=".48" stop-color="#101a2a" stop-opacity="0"/><stop offset="1" stop-color="#101a2a" stop-opacity=".45"/></radialGradient><filter id="${id}grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".66" numOctaves="3" seed="${(+scene.seed||1)%100}" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter></defs>${art}</svg>`;
 }
 export function makeActor(preset=0,props={}){return {...CAST[preset%CAST.length],id:'a'+Math.random().toString(36).slice(2),pose:'Stand',x:360,y:410,scale:1.9,shot:'full',facing:'right',weapon:'sheathed',...props}}
-export function groupActor(a,count=4){return Array.from({length:Math.max(2,Math.min(8,count))},(_,i)=>({...a,id:a.id+'-'+i,name:a.name+' '+(i+1),face:(a.face+i)%4,x:360+(i-(count-1)/2)*(510/Math.max(count-1,1)),y:a.y+(i%2)*18,scale:a.scale*Math.min(.8,3/count),tags:[...a.tags,'formation']}))}
+export function groupActor(a,count=4){return Array.from({length:Math.max(2,Math.min(8,count))},(_,i)=>({...a,id:a.id+'-'+i,groupId:'group-'+a.id,name:a.name+' '+(i+1),face:(a.face+i)%8,x:360+(i-(count-1)/2)*(510/Math.max(count-1,1)),y:a.y+(i%2)*18,scale:a.scale*Math.min(.8,3/count),tags:[...a.tags,'formation']}))}
 export function makeScene(values={}){return {title:'New panel',background:'Mountain pass',era:'ancient',height:740,seed:Date.now()%100000,actors:[],text:'',lettering:'caption',prop:'none',effect:'none',...values}}
 export function changeEra(project,era){if(!ERAS[era])throw Error('Unknown era');project.era=era;for(const p of project.pages)for(const s of p.scenes){s.era=era;for(const a of s.actors){a.outfit=ERAS[era].outfit;a.equipment=ERAS[era].weapon} s.technology=ERAS[era].travel;s.architecture=ERAS[era].architecture}return project}

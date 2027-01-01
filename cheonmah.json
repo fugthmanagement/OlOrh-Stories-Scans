@@ -43,7 +43,7 @@
                 "martial artist",
                 "young adult"
               ],
-              "id": "an8gqiil1jdj",
+              "id": "audgzce17i8n",
               "pose": "Walk",
               "x": 352,
               "y": 395,
@@ -96,7 +96,7 @@
                 "martial artist",
                 "young adult"
               ],
-              "id": "ahdk10t09z6j",
+              "id": "a1zwye502ony",
               "pose": "Look back",
               "x": 355,
               "y": 610,
@@ -141,7 +141,7 @@
                 "guard",
                 "formation"
               ],
-              "id": "as9jr73sb7f-0",
+              "id": "aw49x7izhgmc-0",
               "pose": "Guard",
               "x": 105,
               "y": 490,
@@ -149,6 +149,7 @@
               "shot": "full",
               "facing": "right",
               "weapon": "sheathed",
+              "groupId": "group-aw49x7izhgmc",
               "outfit": "wrapped robes",
               "equipment": "jian sword"
             },
@@ -166,7 +167,7 @@
                 "guard",
                 "formation"
               ],
-              "id": "as9jr73sb7f-1",
+              "id": "aw49x7izhgmc-1",
               "pose": "Guard",
               "x": 275,
               "y": 508,
@@ -174,6 +175,7 @@
               "shot": "full",
               "facing": "right",
               "weapon": "sheathed",
+              "groupId": "group-aw49x7izhgmc",
               "outfit": "wrapped robes",
               "equipment": "jian sword"
             },
@@ -183,7 +185,7 @@
               "hair": "#28282b",
               "cloth": "#4a5355",
               "trim": "#a45547",
-              "face": 0,
+              "face": 4,
               "hairStyle": "short",
               "tags": [
                 "sect",
@@ -191,7 +193,7 @@
                 "guard",
                 "formation"
               ],
-              "id": "as9jr73sb7f-2",
+              "id": "aw49x7izhgmc-2",
               "pose": "Guard",
               "x": 445,
               "y": 490,
@@ -199,6 +201,7 @@
               "shot": "full",
               "facing": "right",
               "weapon": "sheathed",
+              "groupId": "group-aw49x7izhgmc",
               "outfit": "wrapped robes",
               "equipment": "jian sword"
             },
@@ -208,7 +211,7 @@
               "hair": "#28282b",
               "cloth": "#4a5355",
               "trim": "#a45547",
-              "face": 1,
+              "face": 5,
               "hairStyle": "short",
               "tags": [
                 "sect",
@@ -216,7 +219,7 @@
                 "guard",
                 "formation"
               ],
-              "id": "as9jr73sb7f-3",
+              "id": "aw49x7izhgmc-3",
               "pose": "Guard",
               "x": 615,
               "y": 508,
@@ -224,6 +227,7 @@
               "shot": "full",
               "facing": "right",
               "weapon": "sheathed",
+              "groupId": "group-aw49x7izhgmc",
               "outfit": "wrapped robes",
               "equipment": "jian sword"
             }
@@ -255,7 +259,7 @@
                 "martial artist",
                 "young adult"
               ],
-              "id": "aa9x84etm5lb",
+              "id": "afa35s8l4ljb",
               "pose": "Stand",
               "x": 191,
               "y": 432,
@@ -279,7 +283,7 @@
                 "uniform",
                 "guard"
               ],
-              "id": "anz1uzbn7zes",
+              "id": "abqjt0wpy73",
               "pose": "Draw",
               "x": 525,
               "y": 426,
@@ -318,7 +322,7 @@
                 "uniform",
                 "guard"
               ],
-              "id": "ai193pit039",
+              "id": "a0mptnihfku8",
               "pose": "Walk",
               "x": 170,
               "y": 350,
@@ -357,7 +361,7 @@
                 "uniform",
                 "guard"
               ],
-              "id": "aww04n7a3txo",
+              "id": "af4o0swofv36",
               "pose": "Draw",
               "x": 345,
               "y": 590,
@@ -401,7 +405,7 @@
                 "uniform",
                 "guard"
               ],
-              "id": "adipzv2vv3yw",
+              "id": "asnx0plh3ach",
               "pose": "Slash",
               "x": 490,
               "y": 475,
@@ -425,7 +429,7 @@
                 "martial artist",
                 "young adult"
               ],
-              "id": "aec5voayelsp",
+              "id": "a14sgctc5eov",
               "pose": "Guard",
               "x": 215,
               "y": 500,
@@ -464,7 +468,7 @@
                 "martial artist",
                 "young adult"
               ],
-              "id": "azfu24apz91c",
+              "id": "ab3qat2x806g",
               "pose": "Slash",
               "x": 252,
               "y": 473,
@@ -488,7 +492,7 @@
                 "uniform",
                 "guard"
               ],
-              "id": "avv6kys57a49",
+              "id": "al2ovrjydym",
               "pose": "Guard",
               "x": 493,
               "y": 475,
@@ -527,7 +531,7 @@
                 "martial artist",
                 "young adult"
               ],
-              "id": "a2tx1l1qawqb",
+              "id": "agcdvlh4s0pf",
               "pose": "Stand",
               "x": 250,
               "y": 477,
@@ -551,7 +555,7 @@
                 "uniform",
                 "guard"
               ],
-              "id": "a2ewit5vb457",
+              "id": "auzirmy4122c",
               "pose": "Kneel",
               "x": 520,
               "y": 492,
@@ -590,7 +594,7 @@
                 "teacher",
                 "white hair"
               ],
-              "id": "ajkc8gq6r7o",
+              "id": "a9bsj0qcxqhc",
               "pose": "Stand",
               "x": 365,
               "y": 605,
@@ -611,5 +615,6 @@
         }
       ]
     }
-  ]
+  ],
+  "id": "project-1798835318622-qab72"
 }
