@@ -9,7 +9,7 @@ android {
         targetSdk 34
         def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
         versionCode 20000 + run
-        versionName "2.0.${run}-preview"
+        versionName "2.1.${run}-preview"
     }
     // The existing preview package uses the runner debug key by default. The owner
     // can supply a persistent private preview key via repository secrets for

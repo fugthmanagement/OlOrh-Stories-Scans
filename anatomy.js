@@ -1,9 +1,9 @@
-import{contactPoses,carriedPropAnchor,figureFit,figureOrigin}from"./pose-choreography.js?v=1.16";
+import{contactPoses,carriedPropAnchor,figureFit,figureOrigin}from"./pose-choreography.js?v=1.17";
 // Beginner-manwha illustration rig: 7-head adult proportions and connected, tapered limbs.
 // Coordinates are local to the neck. The older compact figure remains readable from saved data.
-const INK="#24232e",p=(d,f="none",s=INK,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
+const INK="#211d27",p=(d,f="none",s=INK,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
 const tint=(h,f)=>"#"+[1,3,5].map(i=>{let n=parseInt(h.slice(i,i+2),16);return Math.max(0,Math.min(255,Math.round(f<0?n*(1+f):n+(255-n)*f))).toString(16).padStart(2,"0")}).join("");
-const grad=(id,col)=>`<linearGradient id="${id}" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="${tint(col,.38)}"/><stop offset=".38" stop-color="${col}"/><stop offset=".78" stop-color="${tint(col,-.13)}"/><stop offset="1" stop-color="${tint(col,-.36)}"/></linearGradient>`;
+const grad=(id,col)=>`<linearGradient id="${id}" x1="1" y1="0" x2="0" y2="1"><stop stop-color="${tint(col,.38)}"/><stop offset=".38" stop-color="${col}"/><stop offset=".78" stop-color="${tint(col,-.13)}"/><stop offset="1" stop-color="${tint(col,-.36)}"/></linearGradient>`;
 const url=id=>`url(#${id})`,fmt=a=>a.map(x=>Math.round(x*10)/10).join(" "),add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>a.map(v=>v*k),unit=a=>mul(a,1/(Math.hypot(...a)||1)),normal=a=>[-a[1],a[0]],mid=(a,b,k=.5)=>add(a,mul(sub(b,a),k));
 const line=(a,b,col,w)=>p(`M${fmt(a)}L${fmt(b)}`,"none",col,w);
 const rig={
@@ -130,4 +130,17 @@ export function renderAnatomy(l,id,hand,renderHead,prop){
  // Render head at ~110px tall against ~620px neck-to-sole, approximately 6.8–7 head heights.
  s+=headAt(renderHead({...l,hairLayer:"front"},id))+"</g>";
  return s;
+}
+
+// Same coordinate transforms as renderAnatomy; motion marks remain attached when an actor is reframed.
+export function figureMotionAnchors(l){
+ const base={...rig.standing,...rig[l.pose],...contactPoses[l.pose]},yaw=Math.max(-60,Math.min(60,Number(l.bodyYaw)||0)),turnW=1-Math.abs(yaw)/60*.24,bodyW={slender:.87,athletic:1,broad:1.13,soft:1.06}[l.bodyBuild]||1;
+ const bodyFlip=yaw<0&&(base.oriented||['walking','walking-side','running','combat','pointing','dancing','jump'].includes(l.pose))?-1:1,lean=(base.lean||0)*(base.oriented?1:bodyFlip)*Math.PI/180;
+ const fit=figureFit(l),oy=figureOrigin(l),sc=Number(l.scale)||1,flip=l.flip?-1:1,rot=(Number(l.rotation)||0)*Math.PI/180;
+ const transform=([x,y])=>{x*=fit*sc*flip;y=(oy+y*fit)*sc;return{x:(Number(l.x)||0)+x*Math.cos(rot)-y*Math.sin(rot),y:(Number(l.y)||0)+x*Math.sin(rot)+y*Math.cos(rot)}};
+ const bodyPoint=([x,y])=>transform([bodyFlip*(x*Math.cos(lean)-(y-200)*Math.sin(lean)),200+x*Math.sin(lean)+(y-200)*Math.cos(lean)]);
+ const age=l.ageGroup||'adult',headScale=age==='child'?.77:age==='teen'?.68:.62;
+ const head=transform([bodyFlip*200*Math.sin(lean),200*(1-Math.cos(lean))-57*1.45*headScale]);
+ head.r=50*1.45*headScale*sc*fit;
+ return {head,feet:[base.legs[2],base.legs[5]].map(([x,y])=>bodyPoint([x*bodyW*turnW,y+23])),direction:flip*((Number(l.headYaw)||yaw||1)<0?-1:1)};
 }

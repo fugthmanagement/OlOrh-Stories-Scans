@@ -1,4 +1,5 @@
-import{inferInteraction,pairedActors}from"./pose-choreography.js?v=1.16";
+import{applyDrawingDirection,buildDrawingNotes,validateDrawingNotes}from './drawing-notes.js?v=1.17';
+import{inferInteraction,pairedActors}from"./pose-choreography.js?v=1.17";
 /**
  * OlOrh reusable manuscript-to-editable-vertical-storyboard compiler.
  * No external services, hardcoded chapter count, copyrighted references or generated plot.
@@ -250,6 +251,7 @@ export function compileManuscript(input,opts={}){
  const blocked=new Set(["The","A","An","It","He","She","They","Then","Nobody","Everyone","Someone","No One","The Moon","The Door","The Alarm","The Gate","The Screen","The Sun","The Sky","The Child","The Woman","The Man","World","Morning","Outside","Inside"]);
  const knownNames=Object.keys(ctx.presets);
  for(const sp of spans){let names=[directSpeaker(sp.text,knownNames),...Array.from(sp.text.matchAll(actorPattern),m=>m[1])];for(let n of names){if(!legalName(n)||blocked.has(n)||/^The\s/.test(n)||/^(In|At|On|By|After|Before|Then|When|While)\b/.test(n))continue;if(knownNames.some(k=>k===n||k.split(/\s+/)[0]===n))continue;if(!ctx.presets[n]&&Object.keys(ctx.presets).length<60)ctx.presets[n]=figureDefaults(n,ctx.era,hash(n),sp.text)}}
+ const drawingNotes=opts.drawingNotes?validateDrawingNotes(opts.drawingNotes,spans):opts.visualScript===true?buildDrawingNotes(spans):null,directionByAnchor=new Map((drawingNotes?.notes||[]).map(n=>[n.paragraph,n]));
  const art=sourceMap(opts.artDirection),panels=[];let prevScene=null,cutaways=0,priorPanels=0,generatedPanels=0;
  for(const span of spans){
   const prior=(art.get(span.paragraph)||[]).filter(x=>x.sourceText===span.text),primary=prior.find(x=>x.kind!=="silent visual cutaway"&&!String(x.kind).includes("cutaway"));
@@ -259,7 +261,7 @@ export function compileManuscript(input,opts={}){
    let p;
    if(primary&&n===0){p=adaptPriorPanel(primary.panel,pid,seg,ctx,"source passage",segments.length===1);const a=p.layers.find(l=>l.type==="character");if(a?.name){ctx.lastActor=a.name;ctx.presets[a.name]??=clone(a)}priorPanels++}
    else {p=imageOrFigure(pid,seg,sc,ctx,"source passage");generatedPanels++}
-   panels.push(p);n++;
+   if(directionByAnchor.has(seg.paragraph))p=applyDrawingDirection(p,directionByAnchor.get(seg.paragraph),{preservePose:!!primary||!!inferInteraction(seg.text)});panels.push(p);n++;
    if(!prior.length&&opts.addMeaningfulCutaways!==false){const c=meaningCutaway(seg,ctx,p,n);if(c){panels.push(c);cutaways++}}
   }
   for(const q of prior.filter(x=>String(x.kind).includes("cutaway"))){
@@ -268,7 +270,7 @@ export function compileManuscript(input,opts={}){
   }
  }
  const pages=planPages(panels,ctx,min,max,gap),outline=buildOutlines(parsed,panels);
- const project={version:1,compilerVersion:"1.3.0",id:id(parsed.story,parsed.chapter,"compiled"),story:parsed.story,storyTitle:parsed.storyTitle,chapter:parsed.chapter,arc:Number.isFinite(+parsed.arc)?+parsed.arc:1,arcTitle:typeof parsed.arc==="string"?parsed.arc:"",title:parsed.title,novel:parsed.novel,genre:parsed.genre,era:parsed.era,category:parsed.category,styleProfile,source:parsed.source||{kind:"imported manuscript"},outline,presets:Object.values(ctx.presets).slice(0,60),pages};
+ const project={version:1,compilerVersion:"1.3.0",id:id(parsed.story,parsed.chapter,"compiled"),story:parsed.story,storyTitle:parsed.storyTitle,chapter:parsed.chapter,arc:Number.isFinite(+parsed.arc)?+parsed.arc:1,arcTitle:typeof parsed.arc==="string"?parsed.arc:"",title:parsed.title,novel:parsed.novel,genre:parsed.genre,era:parsed.era,category:parsed.category,styleProfile,drawingNotesSignature:drawingNotes?.signature||"",source:parsed.source||{kind:"imported manuscript"},outline,presets:Object.values(ctx.presets).slice(0,60),pages};
  const parts=[];for(let i=0;i<pages.length;i+=partSize){const b=pages.slice(i,i+partSize);parts.push({...project,id:id(project.id,"part",Math.floor(i/partSize)+1),firstPage:i+1,lastPage:i+b.length,pageCount:b.length,panelCount:b.reduce((n,p)=>n+p.panels.length,0),totalPixelHeight:b.reduce((n,p)=>n+p.pixelHeight,0),pages:b,title:parsed.title+" · pages "+(i+1)+"–"+(i+b.length)})}
  const assertions=verifyCompilation(project,spans);
  return {project,parts,outline,diagnostics:{pageCount:pages.length,panelCount:panels.length,primaryPanelCount:panels.length-cutaways,cutawayCount:cutaways,sourceParagraphCount:spans.length,originalWordCount:words(parsed.novel).length,sourceTextCoverage:assertions.coverage,sourceSpanCount:assertions.spanCount,minPageHeight:Math.min(...pages.map(p=>p.pixelHeight)),maxPageHeight:Math.max(...pages.map(p=>p.pixelHeight)),totalPixelHeight:pages.reduce((n,p)=>n+p.pixelHeight,0),minPanelsPerPage:Math.min(...pages.map(p=>p.panels.length)),maxPanelsPerPage:Math.max(...pages.map(p=>p.panels.length)),shortChapter:panels.length<min,requestedMinimumPages:Number.isFinite(+opts.targetPages)?Math.max(1,Math.floor(+opts.targetPages)):null,targetMinimumMet:Number.isFinite(+opts.targetPages)?pages.length>=+opts.targetPages:null,priorPanels,generatedPanels,errors:assertions.errors,qualityNote:"Editable native vector storyboard, original illustrations and provisional character designs; no claim of hand-painted final art or arbitrary page inflation."}}

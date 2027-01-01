@@ -1,5 +1,5 @@
-import {drownedScene,harborScene,bansheeQueen,facelessPuppet,glassCreature,energySlash,queenAttack,keyFor,seeded} from "./cinematic-art.js?v=1.16";
-import{pairedActors}from"./pose-choreography.js?v=1.16";
+import {drownedScene,harborScene,bansheeQueen,facelessPuppet,glassCreature,energySlash,queenAttack,keyFor,seeded} from "./cinematic-art.js?v=1.17";
+import{pairedActors}from"./pose-choreography.js?v=1.17";
 // Original manuscript continuity director. Source anchors apply only to the original imported Mael story.
 // A saved/local project already normalized has different panel IDs; its editable choices are never redrawn.
 const inRange=(a,lo,hi)=>a>=lo&&a<=hi;
@@ -123,7 +123,7 @@ export function directStoryPanel(p,presets=[],story){
     hero(pair[0].x,pair[0].y,{...pair[0],outfitStyle:"long-coat",outfit:"#192334",accent:"#283745"});
     actor("Clinic doctor",pair[1].x,pair[1].y,{...pair[1],outfitStyle:"medic",outfit:"#677b82",accent:"#d1d5cd",expression:"calm"});
    }else if(a===176||a===180||a===181||a===182){hero(340,H*.44,{shot:"waist",scale:a===182?1.29:1.12,pose:"carry-infant-one-arm",bodyYaw:26,headYaw:35,headPitch:7,propStyle:"swaddled-infant",propSide:"hand"})}
-   else if(a===184){hero(370,H*.52,{shot:"full",pose:"walking-away",scale:1.12,headYaw:150,bodyYaw:60,propStyle:"sheathed-sword",propSide:"hip"})}
+   else if(a===184){hero(525,H*.42,{shot:"full",pose:"walking-away",scale:.65,headYaw:150,bodyYaw:60,propStyle:"sheathed-sword",propSide:"hip"});actor("Clinic doctor",238,H*.60,{shot:"waist",scale:1.18,pose:"cradle-infant",outfitStyle:"medic",outfit:"#677b82",accent:"#d1d5cd",headYaw:20,headPitch:12,bodyYaw:15,propStyle:"swaddled-infant",propSide:"hand"})}
    return result("nest-rescue","street");
   }
   if(inRange(a,191,388)){

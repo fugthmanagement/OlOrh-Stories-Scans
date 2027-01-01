@@ -1,4 +1,4 @@
-import {plazaArchitecture,seeded} from "./cinematic-art.js?v=1.16";
+import {plazaArchitecture,seeded} from "./cinematic-art.js?v=1.17";
 // Story scene: a giant screen mounted on a tower, with people on the pavement below watching it from behind.
 // What the screen shows comes from the page's own manuscript passage.
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);

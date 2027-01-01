@@ -1,6 +1,6 @@
-import{renderPortrait}from"./portrait.js?v=1.16";
-import{toneLayer}from"./tone.js?v=1.16";
-import{renderAnatomy}from"./anatomy.js?v=1.16";
+import{renderPortrait}from"./portrait.js?v=1.17";
+import{toneLayer}from"./tone.js?v=1.17";
+import{renderAnatomy}from"./anatomy.js?v=1.17";
 // Original 2D vector rig. This is an illustrative pose library, not a physical anatomical model.
 const ink="#211e29",p=(d,f="none",s=ink,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
 const shade=(h,f)=>"#"+[1,3,5].map(i=>{let n=parseInt(h.slice(i,i+2),16);return Math.max(0,Math.min(255,Math.round(f<0?n*(1+f):n+(255-n)*f))).toString(16).padStart(2,"0")}).join("");

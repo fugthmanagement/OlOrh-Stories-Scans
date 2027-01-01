@@ -1,4 +1,4 @@
-import{pairedActors,inferInteraction}from"./pose-choreography.js?v=1.16";
+import{pairedActors,inferInteraction}from"./pose-choreography.js?v=1.17";
 // Original overlayable set pieces and blocking formations; none of these are baked into a background.
 const part=(id,label,tags,note)=>({id,label,tags:["set","overlay",...tags],note});
 export const setPieces=[

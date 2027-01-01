@@ -1,8 +1,9 @@
-import{readStoryJSON}from"./content-store.js?v=1.16";
-import{normalize,pageHeight,stories}from"./model.js?v=1.16";
-import{letterPage}from"./lettering.js?v=1.16";
-import{renderPage}from"./art.js?v=1.16";
-import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.16";
+import{readingPassage,hasReadingEdition,presentPage}from './reading-edition.js?v=1.17';
+import{readStoryJSON}from"./content-store.js?v=1.17";
+import{normalize,pageHeight,stories}from"./model.js?v=1.17";
+import{letterPage}from"./lettering.js?v=1.17";
+import{renderPage}from"./art.js?v=1.17";
+import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.17";
 const $=x=>document.getElementById(x),base="./adaptation-long/",version=new URL(import.meta.url).searchParams.get('v')||"1.7";
 const storageKey='olorh-story-progress',MAX_CACHE=3,MAX_ART=7,frame=()=>new Promise(r=>requestAnimationFrame(r));
 function validFile(name){return typeof name==='string'&&/^chapter[0-9]+(?:\.[0-9]+)?(?:-part[0-9]+|-project)?\.json$/.test(name)}
@@ -41,7 +42,7 @@ export function initStoryReader({onEdit,png,download,loadDraft,onOpenDraft}){
   const epoch=cacheEpoch;const run=(async()=>{const raw=await readJSON(info.file);const template={...raw,draftKey:k,firstPage:info.firstPage,lastPage:info.lastPage};let local=null,draftWarning='';
    if(loadDraft){try{local=await loadDraft(k)}catch{}}
    if(local&&!validDraft(local,info,k)){draftWarning='Local draft has a different page count or older revision; open Panel Studio to review it. The published reader uses the original batch.';local=null}
-   const prepared=local||{...template,pages:template.pages.map(letterPage)};const project=normalize(prepared);if(project.pages.length!==info.pageCount)throw Error('Incomplete storyboard batch');
+   const prepared=local||{...template,pages:template.pages.map(p=>presentPage(p,c.chapter))};const project=normalize(prepared);if(project.pages.length!==info.pageCount)throw Error('Incomplete storyboard batch');
    const found={raw:local?template:prepared,project,local:!!local,draftWarning,info,key};if(epoch===cacheEpoch){cache.set(key,found);while(cache.size>MAX_CACHE)cache.delete(cache.keys().next().value)}return found
   })();
   pending.set(key,run);try{return await run}finally{if(pending.get(key)===run)pending.delete(key)}
@@ -93,7 +94,7 @@ export function initStoryReader({onEdit,png,download,loadDraft,onOpenDraft}){
   for(let n=1;n<=c.pageCount;n++){const shell=el('article','story-comic-frame'),header=el('div','story-comic-top'),page=el('span','', 'Chapter '+c.chapter+' · Page '+n+' of '+c.pageCount),title=el('strong','','Illustrated page'),art=el('div','story-comic-art loading'),source=el('div','story-page-source');shell.id='story-comic-page-'+n;shell.dataset.page=String(n);shell.dataset.loaded='false';header.append(page,title);art.style.aspectRatio=W+' / '+heights[n-1];art.append(el('span','story-art-loading','Page '+n));source.append(el('span','story-source-muted','Scroll here to load the illustration.'));shell.append(header,art,source);shell._art=art;shell._title=title;shell._source=source;shells.push(shell);frag.append(shell)}
   list.append(frag);out.replaceChildren(list,footer());
  }
- function buildNovel(c,raw){out.classList.remove('is-comic');const h=el('h2','',c.title),source=el('div','story-source-note',note(c.source)+(c.chapter===1?'':' · Earlier draft; continuity review pending.')),article=el('article','story-novel-text');novelNodes=[];for(const [i,v] of (raw.content||[]).entries()){const str=String(v),heading=/^#{1,3}\s+/.test(str),n=el(heading?'h3':'p','',heading?str.replace(/^#{1,3}\s+/,''):str);n.dataset.paragraph=String(i);article.append(n);novelNodes.push(n)}out.replaceChildren(h,source,article,footer());
+ function buildNovel(c,raw){out.classList.remove('is-comic');const h=el('h2','',c.title),source=el('div','story-source-note',hasReadingEdition(c.chapter)?'Revised reading edition · original manuscript preserved':note(c.source)+' · Earlier draft; continuity review pending.'),article=el('article','story-novel-text');novelNodes=[];for(const [i,v] of (raw.content||[]).entries()){const str=readingPassage(c.chapter,i,v),heading=/^#{1,3}\s+/.test(str),n=el(heading?'h3':'p','',heading?str.replace(/^#{1,3}\s+/,''):str);n.dataset.paragraph=String(i);article.append(n);novelNodes.push(n)}out.replaceChildren(h,source,article,footer());
  }
  function resetRender(){clearTimeout(resizeTimer);serial++;wanted.clear();rendered.clear();loadingErrors.clear();shells=[];novelNodes=[];knownSources={};heights=[];tell('');out.replaceChildren();return serial}
  async function render(anchor){const c=chapter();if(!c)return;const token=resetRender();restoring=true;if(!c.pageCount)mode='novel';pageNumber=mode==='comic'?pageNo(anchor?.index||1,c.pageCount):pageNo(pageNumber,c.pageCount);controls();out.textContent='Loading chapter…';
