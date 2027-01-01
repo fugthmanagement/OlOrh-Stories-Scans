@@ -1,5 +1,5 @@
 // Character tool: anatomy, poses, faces and first-person hands. Used by reader, editor and exports.
-const P=(d,fill='none',stroke='#0b0e16',w=1.4,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const P=(d,fill='none',stroke='#0b0e16',w=1.4,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${Math.round(w*62)/100}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
 const f=n=>Math.round(n*10)/10;
 const okColor=(c,d)=>/^#[a-f\d]{6}$/i.test(c||'')?c:d;
 export const mix=(c,to,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-t)+parseInt(to.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
@@ -39,8 +39,8 @@ function shape(a,b,wa,wb){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1
  return `M${pt(a,wa,1)}Q${pt(mid,mw,1)} ${pt(b,wb,1)}L${pt(b,wb,-1)}Q${pt(mid,mw,-1)} ${pt(a,wa,-1)}Z`}
 function limb(points,widths,fill,line){
  const parts=[];for(let i=0;i<points.length-1;i++)parts.push(shape(points[i],points[i+1],widths[i],widths[i+1]));
- const dots=(stroke)=>points.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${f(widths[i]/2*.96)}" fill="${stroke?line:fill}"${stroke?` stroke="${line}" stroke-width="3"`:''}/>`).join('');
- let out=parts.map(d=>P(d,line,line,3)).join('')+dots(true)+parts.map(d=>P(d,fill,'none',0)).join('')+dots(false);
+ const dots=(stroke)=>points.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${f(widths[i]/2*.96)}" fill="${stroke?line:fill}"${stroke?` stroke="${line}" stroke-width="2"`:''}/>`).join('');
+ let out=parts.map(d=>P(d,line,line,2)).join('')+dots(true)+parts.map(d=>P(d,fill,'none',0)).join('')+dots(false);
  const [a,b]=points.slice(-2);out+=P(shape(a,b,widths.at(-2)*.35,widths.at(-1)*.35),'#05070d','none',0,'opacity=".22"');
  return out}
 function hand(p,prev,skin,open){const ang=Math.atan2(p[1]-prev[1],p[0]-prev[0])*180/Math.PI;
@@ -143,7 +143,7 @@ export function figure(a,era,r){
  let out=`<g transform="translate(${+a.x||360} ${+a.y||380}) scale(${f(scale*turn*(a.shape==='female'?88:a.shape==='brute'?112:100))/100} ${scale})">`;
  if(a.art&&/^data:image\/png;base64,[\w+/=]+$/.test(a.art))return out+`<image href="${a.art}" x="-100" y="-110" width="200" height="290"/></g>`;
  const air=a.pose==='Jump'||a.pose==='Flying kick';
- if(a.shot!=='close')out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#03050a" opacity="${air?.25:.5}"/>`;
+ if(a.shot!=='close')out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#1a1c22" opacity="${air?.1:.16}"/>`+(air?'':`<ellipse cx="2" cy="163" rx="40" ry="5" fill="#101218" opacity=".3"/>`);
  const hipY=48+R.drop,lean=R.lean*Math.PI/180;
  // Upper body rotates about the hips; arm joints are authored relative to an upright torso.
  const up=p=>{const x=p[0],y=p[1]+R.drop-hipY;return[f(x*Math.cos(lean)-y*Math.sin(lean)),f(hipY+x*Math.sin(lean)+y*Math.cos(lean))]};
