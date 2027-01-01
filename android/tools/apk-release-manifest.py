@@ -23,10 +23,11 @@ def manifest(apk, badging, verified, commit):
     assert re.search(r"^Verifies\s*$", verified, re.MULTILINE), "APK did not verify"
     assert re.search(r"Number of signers: 1(?:\s|$)", verified), "Expected one APK signer"
     hashes = re.findall(
-        r"Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]{64})\s*$",
+        r"^(?:Signer #\d+ certificate|V[0-9.]+ Signer(?: #\d+)?: certificate) SHA-256 digest:[ \t]*([0-9a-fA-F]{64})[ \t]*$",
         verified,
         re.MULTILINE,
     )
+    hashes = sorted({digest.lower() for digest in hashes})
     assert len(hashes) == 1, "Missing unambiguous signing certificate digest"
     assert apk.name == f"OlOrh-Studio-Preview-{commit[:7]}.apk", "Wrong APK filename"
     size = apk.stat().st_size
