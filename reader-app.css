@@ -160,3 +160,11 @@ body.illustrated-mode.ra-reading #story-reader-view .story-end button.accent{bac
 #reader-app .ra-continue{display:flex;margin:8px 15px 20px;width:calc(100% - 30px)}
 
 .ra-strip{scroll-padding-inline:15px}
+
+/* Put reader navigation in its own top-level stacking context. The Downloads
+   workspace is a sibling of the reader shell, not a child, so newer mobile
+   Chromium hit testing must never target workspace controls above the dock. */
+body.illustrated-mode[data-reader-screen="downloads"] #reader-app{position:relative;z-index:70;overflow:visible}
+body.illustrated-mode[data-reader-screen="downloads"] main{position:relative;z-index:0;isolation:isolate}
+body.illustrated-mode[data-reader-screen="downloads"] #ra-nav{z-index:100;pointer-events:auto}
+body.illustrated-mode[data-reader-screen="downloads"] #downloads-view{padding-bottom:80px}
