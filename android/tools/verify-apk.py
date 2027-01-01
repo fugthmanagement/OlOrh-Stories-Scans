@@ -7,7 +7,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         assert len(b)==info['bytes'], f"Wrong bundled size: {rel}"
         assert hashlib.sha256(b).hexdigest()==info['sha256'], f"Wrong bundled hash: {rel}"
     assert inv['chapters']>=12 and inv['illustratedPages']>=366
-    for rel in ['index.html','apk-update.js','native-export.js','content-update.json','content-store.js','downloads-ui.js','adaptation-long/manifest.json']:
+    for rel in ['index.html','apk-update.js','native-export.js','workspace-update.json','workspace-update.js','content-update.json','content-store.js','downloads-ui.js','adaptation-long/manifest.json']:
         assert 'assets/'+rel in names, f"Missing offline entry {rel}"
     assert 'classes.dex' in names
     html=apk.read('assets/index.html').decode()

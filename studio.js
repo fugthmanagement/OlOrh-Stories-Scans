@@ -1,3 +1,4 @@
+import{addWorkspaceUpdateControls}from './workspace-update.js';
 import{initDrawingNotes}from './drawing-notes-ui.js?v=1.17';
 import{normalizeDrawingNote,CAMERAS,MOTIONS,SURFACES,LETTERING}from './drawing-notes.js?v=1.17';
 import {initReadingApp} from './reader-app.js?v=1.17';
@@ -52,14 +53,19 @@ function draw(){let pg=currPage();$("paper").innerHTML=renderPage(pg,{selectedPa
 function setZoom(){let viewport=$("viewport"),fit=Math.min(W,Math.max(230,viewport.clientWidth-50));$("paper").style.width=(zoom?W*zoom:fit)+"px";$("zoom-label").textContent=zoom?Math.round(zoom*100)+"%":"Fit"}
 const downloads=initDownloads({save});
 const workspaceIds=["library","studio","reader","blueprints","story-reader-view","compiler-view","guide-view","downloads-view"];
-let activeWorkspace="studio",readingApp;
+let activeWorkspace="studio",readingApp,consoleBack=[],returnReader=false,restoringConsole=false;
 function closeWorkspace(){storyReader.close();activeWorkspace="";for(const id of workspaceIds)$(id).hidden=true;document.querySelector("main").hidden=true}
 function view(which,options={}){const illustrated=options.illustrated===true;
- if(!illustrated)readingApp?.leave();
+ if(!illustrated){
+  const wasReader=document.body.classList.contains('illustrated-mode');
+  if(!restoringConsole&&wasReader){returnReader=true;consoleBack=[]}
+  if(!restoringConsole&&!wasReader&&activeWorkspace&&activeWorkspace!==which)consoleBack.push(activeWorkspace);
+  readingApp?.leave();
+ }
  activeWorkspace=which;document.querySelector("main").hidden=false;if(which!=="story")storyReader.close();
  for(let id of workspaceIds)$(id).hidden=id!==(which==="story"?"story-reader-view":which==="compiler"?"compiler-view":which==="guide"?"guide-view":which==="downloads"?"downloads-view":which);
  for(let b of document.querySelectorAll(".top nav [data-view]"))b.classList.toggle("active",b.dataset.view===which);
- if(which==="reader")renderReader();if(which==="blueprints")renderBlueprints();if(which==="story")return save().catch(()=>{}).then(()=>{if(activeWorkspace==="story")return storyReader.open(options.reader||{})});if(which==="guide")save().catch(()=>{}).then(()=>storyGuide.open());if(which==="compiler")refreshCompiledIndex();if(which==="downloads")return downloads.open();if(which==="library")renderLibrary();if(which==="studio")setTimeout(setZoom,10)
+ if(which==="reader")renderReader();if(which==="blueprints")renderBlueprints();if(which==="story")return save().catch(()=>{}).then(()=>{if(activeWorkspace==="story")return storyReader.open(options.reader||{})});if(which==="guide")save().catch(()=>{}).then(()=>storyGuide.open());if(which==="compiler")refreshCompiledIndex();if(which==="downloads"){addWorkspaceUpdateControls($("downloads-view"));return downloads.open()}if(which==="library")renderLibrary();if(which==="studio")setTimeout(setZoom,10)
 }
 function renderReader(){let story=stories.find(s=>s.id===project.story);$("reader-title").textContent=(story?.title||project.storyTitle||project.story)+" · "+project.title;$("reader-novel").classList.toggle("active",readerMode==="novel");$("reader-manhwa").classList.toggle("active",readerMode==="manhwa");if(readerMode==="novel"){$("reader-content").innerHTML="";let article=document.createElement("div");article.className="reader-novel";article.textContent=project.novel||"This arc is still a draft. Add your original manuscript in Panel Studio.";$("reader-content").append(article)}else $("reader-content").innerHTML=project.pages.map(p=>renderPage(p)).join("")}
 function switchReader(mode){readerMode=mode;renderReader()}
@@ -94,8 +100,12 @@ $("compile-era").innerHTML=eras.map(e=>option(e,e[0].toUpperCase()+e.slice(1))).
 $("compile-file-button").addEventListener("click",()=>$("compile-file").click());$("compile-file").addEventListener("change",async()=>{try{let f=$("compile-file").files[0];if(!f)return;if(f.size>2_000_000)throw Error("Choose a single chapter under 2 MB.");let raw=await f.text(),m=parseManuscript(raw);$("compile-text").value=raw;$("compile-story-title").value=m.storyTitle;$("compile-title").value=m.title;$("compile-chapter").value=m.chapter;$("compile-era").value=m.era;$("compile-genre").value=m.genre.join(", ");$("compile-summary").textContent="Manuscript loaded. Review details and create storyboard."}catch(e){toast(e.message)}finally{$("compile-file").value=""}});
 $("compile-run").addEventListener("click",compileNow);$("compile-save").addEventListener("click",saveCompiled);$("compile-export").addEventListener("click",async()=>{try{if(compiledPreview){await download(new Blob([JSON.stringify(compiledPreview.project)],{type:"application/json"}),compiledPreview.project.story+"-chapter-"+compiledPreview.project.chapter+"-complete.json");toast("Chapter exported")}}catch(e){toast("Export failed: "+e.message)}});$("compile-open").addEventListener("click",()=>openCompiledBatch($("compile-saved").value));
 const storyReader=initStoryReader({png,download,loadDraft:get,onOpenDraft:story=>openArc(story,1,1).then(()=>view("studio")),onEdit:async(raw,offset)=>{if(busy)return;busy=true;try{await save();let prior=await get(raw.draftKey);project=normalize(prior||raw);pageIndex=Math.max(0,Math.min(project.pages.length-1,offset));panelIndex=0;layerIndex=-1;history=[];future=[];changed();render();view("studio");toast("Storyboard batch opened as an editable local draft")}catch(e){toast("Could not open storyboard batch: "+e.message)}finally{busy=false}}});
-readingApp=initReadingApp({stories,compiled:()=>compiledIndex,loadDraft:get,openPublished:reader=>view("story",{illustrated:true,reader}),closePublished:()=>{if(activeWorkspace==="story")closeWorkspace()},openConsole:(which,story)=>{view(which);if(story&&stories.some(s=>s.id===story))openArc(story,1,1)},openDownloads:()=>view("downloads",{illustrated:true}),closeWorkspace});
-$("open-illustrated").addEventListener("click",()=>readingApp.start({deep:false}));
+readingApp=initReadingApp({stories,compiled:()=>compiledIndex,loadDraft:get,openPublished:reader=>view("story",{illustrated:true,reader}),closePublished:()=>{if(activeWorkspace==="story")closeWorkspace()},openConsole:(which,story)=>{returnReader=true;consoleBack=[];view(which);if(story&&stories.some(s=>s.id===story))openArc(story,1,1)},openDownloads:()=>view("downloads",{illustrated:true}),closeWorkspace});
+$("open-illustrated").addEventListener("click",()=>{consoleBack=[];returnReader=false;readingApp.start({deep:false})});
+window.olorhBack=()=>{if(document.body.classList.contains('illustrated-mode'))return window.olorhReaderBack?.()===true;
+ const previous=consoleBack.pop();if(previous){restoringConsole=true;try{view(previous)}finally{restoringConsole=false}return true}
+ if(returnReader){returnReader=false;readingApp.start({deep:false,restore:true});return true}
+ return false};
 const storyGuide=initStoryGuide({stories,compiled:()=>compiledIndex,project:()=>project,listLocal:async()=>{try{const d=await db();return await new Promise((res,rej)=>{const q=d.transaction("projects").objectStore("projects").getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch{return Object.keys(localStorage).filter(k=>k.startsWith("olorh:")).map(k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}})}}});
 let bpPage=0,currentPlan=null;
 const perPage=18;

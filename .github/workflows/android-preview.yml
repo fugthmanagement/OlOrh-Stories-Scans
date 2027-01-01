@@ -14,6 +14,11 @@ on:
       - 'beginning/**'
       - 'worlds_after/**'
       - 'constellations_daily_life/**'
+      - 'cheonmah/**'
+      - 'assets/**'
+      - '*.png'
+      - '*.webp'
+      - '*.svg'
       - 'tests/**'
       - 'tools/**'
   pull_request:
@@ -43,6 +48,7 @@ jobs:
       - name: Test studio models and local export bridge
         run: |
           node tools/content-manifest.mjs --check
+          node tools/workspace-manifest.mjs --check
           npm test
       - name: Verify illustrated reader in Chromium
         run: |
@@ -50,6 +56,7 @@ jobs:
           npx playwright install --with-deps chromium
           export CHROMIUM_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
           node tests/reader-app-browser.cjs
+          node tests/cheonmah-browser.cjs
           node tests/android-offline-browser.cjs
       - name: Build Android offline studio
         working-directory: android
@@ -117,7 +124,7 @@ jobs:
             exit 1
           fi
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Studio Offline Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt dist/apk-update.json <<'NOTES'
-          Standalone bundled Android preview. Open the studio, blueprint editor, story reader and novel compiler without an Internet connection. The Downloads tab checks optional story updates when online; downloads do not alter drafts or executable code. Settings can also check for a newer signed Android APK using the official GitHub release metadata. Import and export through Android's document picker.
+          Standalone bundled Android preview. Open the studio, blueprint editor, story reader and novel compiler without an Internet connection. The Downloads tab checks optional story updates when online; story downloads do not alter drafts or executable code. The separate Live workspace button verifies a complete GitHub Pages snapshot of the web drawing tools and stories, then activates it at the existing local origin with rollback. Settings can also check for a newer signed Android APK using the official GitHub release metadata. Import and export through Android's document picker.
 
           Package `com.olorh.studio.preview` has its own device storage, separate from your browser and other apps. Export project JSON backups before replacing any installation. This is a debug-signed preview, not a Play Store release. It is signed using the build runner's test key unless the owner configures a private persistent preview key; a later APK may require an explicit backup/restore when signatures differ. Do not uninstall an app containing important drafts before exporting them.
           NOTES

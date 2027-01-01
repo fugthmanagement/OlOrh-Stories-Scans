@@ -11,5 +11,6 @@ jobs:
         with:
           node-version: 22
       - run: node tools/content-manifest.mjs --check
+      - run: node tools/workspace-manifest.mjs --check
       - run: npm test
       - run: node --check studio.js && node --check art.js

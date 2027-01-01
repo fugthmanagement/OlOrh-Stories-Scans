@@ -84,7 +84,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
     await p.waitForFunction(()=>document.querySelector('#download-edition').textContent.startsWith('Content release'));
     await p.locator('#download-check').click();await p.waitForFunction(()=>!document.querySelector('#download-install').disabled);
     await p.locator('#download-install').click();await p.locator('#download-restart:not([hidden])').waitFor({timeout:60000});
-    assert.equal(remoteHits,157);
+    assert.equal(remoteHits,remote.files.length+1);
     offline=true;
     await c.route(origin+'/adaptation-long/**',r=>r.abort());
     await p.locator('#download-restart').click();
@@ -98,7 +98,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
     await p.waitForFunction(()=>document.querySelector('#save-status').textContent.includes('Saved'));
     const keys=await p.evaluate(()=>new Promise((res,rej)=>{let req=indexedDB.open('olorh-panel-studio',1);req.onsuccess=()=>{let d=req.result,q=d.transaction('projects').objectStore('projects').getAllKeys();q.onsuccess=()=>{res(q.result);d.close()};q.onerror=()=>rej(q.error)}}));
     assert.ok(keys.includes('adaptation:1:1:pack-'+revision.slice(0,24)),JSON.stringify(keys));
-    assert.equal(remoteHits,157);assert.deepEqual(errors,[]);
-    console.log('PASS bundled secure asset origin: full studio, local draft save/reopen, native-bridge export bytes, file import, all blueprints/GOAP, storyboard and novel, compiler, 156 verified content files downloaded, offline updated chapter read with bundled chapter requests blocked, revision-specific draft saved.');
+    assert.equal(remoteHits,remote.files.length+1);assert.deepEqual(errors,[]);
+    console.log('PASS bundled secure asset origin: full studio, local draft save/reopen, native-bridge export bytes, file import, all blueprints/GOAP, storyboard and novel, compiler, all verified content files downloaded, offline updated chapter read with bundled chapter requests blocked, revision-specific draft saved.');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

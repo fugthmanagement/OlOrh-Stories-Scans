@@ -74,3 +74,42 @@ The same responsive reading app is the first screen of the GitHub Pages site and
 Open Account → Interface mode to enter the complete existing Console Mode (Panel Studio, GOAP Blueprints, Import novel, Story Guide, exports). Use Illustrated Mode in the console header to return. A fresh visit starts in Illustrated Mode; explicit legacy `?view=...` links still open the named console workspace. `?mode=illustrated` forces the reader and `?story=maelstory&chapter=2` opens the story at its chapter. The APK's Back action first handles reader/detail/library navigation. Account → Check for APK update checks official GitHub version and signing metadata via the bundled native bridge; see android/APK_UPDATES.md. Story Downloads remains separate from APK updates, with offline edition verification and rollback. Account → Export reader memory backs up favorites, progress, notes and theme to a local JSON file; Restore reader memory imports that file separately from your story projects. Never uninstall a populated preview before exporting drafts and reader memory.
 
 Regression: `node tests/reader-app-browser.cjs` verifies actual mobile browsing, chapter availability, chapter jumping, reading modes, private memory, downloads, console navigation and Android back handler plus desktop overflow. Existing console and source-scene tests still run. Physical installation requires a handset.
+
+## OlOrh 2.2 — Cheon-Mah & Easy Create
+
+**Cheon-Mah**, Chapter 1, *The Bell Beyond the Pass*: three original long-scroll
+pages, twelve editable scene compositions (mountains, pines, gates, gate guards,
+medicine transport, bridge action and the elder). The original Mael Story stays
+unchanged. The new art is a deterministic ink/cel-shaded procedural style; it is
+not hand-painted commercial manhwa art and can be refined through the tools.
+
+Open Create from Discover or Account, or use `cheonmah.html#create`. Pick a
+story or illustration and era. Select background, character, pose, equipment,
+movement and text. Character controls support face, hair, colors, pose, camera,
+position and group duplication. A group keeps its uniform and varied faces.
+The drawing pad saves PNG artwork with names, kinds, era and tags. Local projects
+are preserved when switching; export JSON as a portable backup. The project and
+PNG exports use the same rendering tools as the published reader.
+
+**Production workflow for future artists and agents:** use the actual browser
+composer to stage pages. The reusable functions in `cheonmah-art.js` are exposed
+in the controls, and `cheonmah-pilot.js` supplies scene directions only. Select
+Open Cheon-Mah, inspect each panel, edit via the controls, export project JSON.
+Commit that exported JSON as `cheonmah.json` to publish it. If a pose, background,
+prop, costume or effect is missing, improve the reusable tool and test it in
+the composer before creating the panel. Do not insert finished hard-coded
+reader-only pages. Browser automation can drive the same buttons as a human
+(see `tests/cheonmah-browser.cjs`). Refresh both release manifests after content
+or tool changes:
+```sh
+node tools/content-manifest.mjs
+node tools/workspace-manifest.mjs
+npm test
+```
+
+On Android install the 2.2 native bridge once. Account → Workspace updates
+downloads the complete official GitHub Pages web workspace, verifies every
+listed file and keeps previous/bundled rollback editions. Web story and tool
+changes can then be installed without replacing the APK. Future native Android
+changes still require a compatible signed APK. Export private drafts and reader
+memory before replacing an older preview with a different signing certificate.

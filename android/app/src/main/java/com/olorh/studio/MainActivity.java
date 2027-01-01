@@ -40,8 +40,10 @@ public final class MainActivity extends Activity {
     static final int MAX_CHUNK_B64 = 262144;
     final ExecutorService io = Executors.newSingleThreadExecutor();
     final ExecutorService updates = Executors.newSingleThreadExecutor();
-    boolean checkingApkUpdate;
-    WebView web;
+    boolean checkingApkUpdate, checkingWorkspace;
+    volatile File workspace;
+    WebWorkspaceUpdate.Edition bundledWorkspace;
+        WebView web;
     ValueCallback<Uri[]> fileChooser;
     WebViewAssetLoader assets;
     Transfer transfer;
@@ -49,6 +51,10 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        try(InputStream in=getAssets().open(WebWorkspaceUpdate.MANIFEST)){
+            bundledWorkspace=WebWorkspaceUpdate.parse(WebWorkspaceUpdate.readBounded(in,WebWorkspaceUpdate.MAX_INDEX));
+        }catch(Exception ignored){}
+        workspace=locateWorkspace(getPreferences(MODE_PRIVATE).getString("workspace-active",""));
         assets = new WebViewAssetLoader.Builder()
                 .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
         web = new WebView(this);
@@ -72,6 +78,8 @@ public final class MainActivity extends Activity {
                 if (!"GET".equals(request.getMethod()) && !"HEAD".equals(request.getMethod())) return blocked();
                 if (isLocal(url)) {
                     Uri resource = "/".equals(url.getPath()) ? url.buildUpon().path("/index.html").build() : url;
+                    File pinned=workspace;
+                    if(pinned!=null)return workspaceResponse(pinned,resource);
                     WebResourceResponse r = assets.shouldInterceptRequest(resource);
                     return r == null ? notFound() : r;
                 }
@@ -99,7 +107,10 @@ public final class MainActivity extends Activity {
             }
             @Override public void onReceivedError(WebView v, WebResourceRequest request, WebResourceError err) {
                 if (request.isForMainFrame() && isLocal(request.getUrl()))
-                    toast("Could not open the bundled workspace. Reopen the app.");
+                    {
+                    toast("Could not open the offline workspace.");
+                    if(workspace!=null)presentWorkspaceRecovery();
+                }
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -127,6 +138,14 @@ public final class MainActivity extends Activity {
                     if (text == null || text.length() > MAX_CHUNK_B64 + 4096) return;
                     io.execute(() -> handleExport(text, reply));
                 });
+            WebViewCompat.addWebMessageListener(web, "OlOrhWorkspaceUpdate", Collections.singleton(ORIGIN),
+                (view,message,sourceOrigin,isMainFrame,reply) -> {
+                    if(!isMainFrame||!isLocal(sourceOrigin)||destroyed||
+                        !isLocalPage(Uri.parse(view.getUrl()==null?"":view.getUrl())))return;
+                    String payload;
+                    try{payload=message.getData();}catch(Exception ex){return;}
+                    if(payload!=null&&payload.length()<=512)handleWorkspaceCheck(payload,reply);
+                });
             WebViewCompat.addWebMessageListener(web, "OlOrhApkUpdate", Collections.singleton(ORIGIN),
                 (view, message, sourceOrigin, isMainFrame, reply) -> {
                     if (!isMainFrame || !isLocal(sourceOrigin) || destroyed ||
@@ -150,7 +169,108 @@ public final class MainActivity extends Activity {
                 && (u.getPort() == -1 || u.getPort() == 443) && u.getUserInfo() == null;
     }
     static boolean isLocalPage(Uri u) {
-        return "/".equals(u.getPath()) || "/index.html".equals(u.getPath());
+        return "/".equals(u.getPath()) || "/index.html".equals(u.getPath()) || "/cheonmah.html".equals(u.getPath());
+    }
+    File workspaceBase(){return new File(getFilesDir(),"verified-workspaces");}
+    File locateWorkspace(String revision){
+        if(revision==null||!revision.matches(WebWorkspaceUpdate.HEX))return null;
+        File dir=new File(workspaceBase(),revision);
+        try(InputStream in=new FileInputStream(new File(dir,WebWorkspaceUpdate.MANIFEST))){
+            WebWorkspaceUpdate.Edition e=WebWorkspaceUpdate.parse(WebWorkspaceUpdate.readBounded(in,WebWorkspaceUpdate.MAX_INDEX));
+            if(!e.revision.equals(revision)||(bundledWorkspace!=null&&e.sequence<bundledWorkspace.sequence))return null;
+            if(!new File(dir,"index.html").isFile())return null;
+            return dir;
+        }catch(Exception ex){return null;}
+    }
+    WebResourceResponse workspaceResponse(File edition,Uri uri){
+        String rel=uri.getPath();
+        if(rel==null||rel.length()<2)return notFound();
+        rel=rel.substring(1);
+        if(!WebWorkspaceUpdate.allowed(rel)&&!WebWorkspaceUpdate.MANIFEST.equals(rel))return blocked();
+        try{
+            File file=new File(edition,rel);
+            if(!file.isFile()||!file.getCanonicalPath().startsWith(edition.getCanonicalPath()+File.separator))return notFound();
+            String mime=android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(rel.substring(rel.lastIndexOf('.')+1).toLowerCase(Locale.ROOT));
+            if(rel.endsWith(".js"))mime="text/javascript";
+            if(rel.endsWith(".json"))mime="application/json";
+            if(rel.endsWith(".svg"))mime="image/svg+xml";
+            if(mime==null)mime="application/octet-stream";
+            java.util.Map<String,String> headers=new java.util.HashMap<>();
+            headers.put("Cache-Control","no-store");headers.put("X-Content-Type-Options","nosniff");
+            if(rel.endsWith(".html"))headers.put("Content-Security-Policy",WebWorkspaceUpdate.CSP);
+            return new WebResourceResponse(mime,mime.startsWith("image/")?null:"UTF-8",200,"OK",headers,new FileInputStream(file));
+        }catch(Exception ex){return notFound();}
+    }
+    void workspaceReply(JavaScriptReplyProxy reply,String id,boolean ok,String message){
+        if(destroyed||isFinishing())return;
+        try{reply.postMessage(new JSONObject().put("id",id).put("ok",ok).put("message",message).toString());}catch(Exception ignored){}
+    }
+    void handleWorkspaceCheck(String text,JavaScriptReplyProxy reply){
+        String id,operation;
+        try{JSONObject j=new JSONObject(text);id=j.getString("id");operation=j.getString("operation");if(!id.matches("[A-Za-z0-9_-]{1,100}"))return;}catch(Exception ex){return;}
+        if(checkingWorkspace){workspaceReply(reply,id,false,"A workspace check is already running.");return;}
+        if("rollback".equals(operation)){workspaceReply(reply,id,true,"Choose an offline edition.");presentWorkspaceRecovery();return;}
+        if(!"check".equals(operation))return;
+        checkingWorkspace=true;
+        updates.execute(()->{
+            try{
+                WebWorkspaceUpdate.Edition e=WebWorkspaceUpdate.remote();
+                int current=bundledWorkspace==null?0:bundledWorkspace.sequence;
+                File active=workspace;
+                if(active!=null){try(InputStream in=new FileInputStream(new File(active,WebWorkspaceUpdate.MANIFEST))){current=WebWorkspaceUpdate.parse(WebWorkspaceUpdate.readBounded(in,WebWorkspaceUpdate.MAX_INDEX)).sequence;}}
+                final boolean newer=e.sequence>current;
+                runOnUiThread(()->{
+                    checkingWorkspace=false;
+                    if(destroyed||isFinishing())return;
+                    if(!newer){workspaceReply(reply,id,true,"Your workspace is already current; older releases won't replace it.");return;}
+                    workspaceReply(reply,id,true,"GitHub workspace release "+e.sequence+" is available. Review the update.");
+                    new AlertDialog.Builder(this).setTitle("Update drawing tools and stories")
+                        .setMessage("Download OlOrh workspace release "+e.sequence+" from your official GitHub Pages project ("+String.format(Locale.ROOT,"%.1f",e.total/1048576.0)+" MB)? Every file will be checked. Your local drafts stay in this app. This updates web tools and stories, not Android native features. Save important drafts before downloading.")
+                        .setNegativeButton("Later",null).setPositiveButton("Download & reopen",(dialog,which)->installWorkspace(e)).show();
+                });
+            }catch(Exception ex){runOnUiThread(()->{checkingWorkspace=false;workspaceReply(reply,id,false,"Could not verify the GitHub workspace. Existing offline files remain available.");});}
+        });
+    }
+    void installWorkspace(WebWorkspaceUpdate.Edition e){
+        checkingWorkspace=true;
+        android.app.ProgressDialog progress=new android.app.ProgressDialog(this);
+        progress.setTitle("Verifying workspace files");progress.setProgressStyle(android.app.ProgressDialog.STYLE_HORIZONTAL);
+        progress.setMax(e.files.size());progress.setCancelable(false);progress.show();
+        updates.execute(()->{
+            try{
+                File installed=WebWorkspaceUpdate.install(workspaceBase(),e,(done,total)->{if(done==total||done%5==0)runOnUiThread(()->{if(!destroyed)progress.setProgress(done);});});
+                runOnUiThread(()->{
+                    checkingWorkspace=false;
+                    if(destroyed||isFinishing())return;progress.dismiss();
+                    if(!selectWorkspace(installed)){toast("Could not save update selection. Existing workspace unchanged.");return;}
+                    toast("Workspace updated. Your saved drafts remain on this device.");
+                });
+            }catch(Exception ex){runOnUiThread(()->{checkingWorkspace=false;if(!destroyed&&!isFinishing()){progress.dismiss();toast("Workspace download did not verify. Existing files unchanged.");}});}
+        });
+    }
+    boolean selectWorkspace(File candidate){
+        if(destroyed||web==null)return false;
+        String previous=workspace==null?"":workspace.getName(),next=candidate==null?"":candidate.getName();
+        if(!getPreferences(MODE_PRIVATE).edit().putString("workspace-active",next).putString("workspace-previous",previous).commit())return false;
+        web.stopLoading();workspace=candidate;
+        // Each snapshot has its own complete file inventory, but the secure app origin
+        // remains identical so private IndexedDB/localStorage drafts survive.
+        web.clearCache(true);
+        web.reload();
+        updates.execute(()->{
+            File[] children=workspaceBase().listFiles();
+            if(children!=null)for(File dir:children)if(dir.getName().matches(WebWorkspaceUpdate.HEX)&&!dir.getName().equals(next)&&!dir.getName().equals(previous))WebWorkspaceUpdate.remove(dir);
+        });
+        return true;
+    }
+    void presentWorkspaceRecovery(){
+        if(destroyed||isFinishing())return;
+        File previous=locateWorkspace(getPreferences(MODE_PRIVATE).getString("workspace-previous",""));
+        String[] choices=previous==null?new String[]{"Built-in workspace","Close app"}:new String[]{"Previous downloaded workspace","Built-in workspace","Close app"};
+        new AlertDialog.Builder(this).setTitle("Offline workspace recovery").setItems(choices,(d,i)->{
+            if(i==choices.length-1){finish();return;}
+            if(!selectWorkspace(previous!=null&&i==0?previous:null))toast("Could not switch workspace.");
+        }).setNegativeButton("Cancel",null).show();
     }
     static boolean isPublishedData(Uri u) {
         if (u == null || !"https".equals(u.getScheme()) || !DATA_HOST.equals(u.getHost())
@@ -350,8 +470,12 @@ public final class MainActivity extends Activity {
     }
     @Override public void onBackPressed(){
         if(web==null){super.onBackPressed();return;}
-        web.evaluateJavascript("(function(){const back=window.olorhBack||window.olorhReaderBack;if(typeof back==='function'&&back()===true)return true;if(document.body.classList.contains('illustrated-mode'))return false;const b=document.querySelector('.top nav [data-view].active'),l=document.querySelector('.top nav [data-view=library]');if(b&&l&&b.dataset.view!=='library'){l.click();window.scrollTo(0,0);return true}return false})()",result->{
-            if(!"true".equals(result))super.onBackPressed();
+        web.evaluateJavascript("(function(){const back=window.olorhBack||window.olorhReaderBack;if(typeof back==='function'&&back()===true)return true;return false})()",result->{
+            if(!"true".equals(result)){
+                if(web!=null&&web.canGoBack())web.goBack();
+                else if(workspace!=null)presentWorkspaceRecovery();
+                else super.onBackPressed();
+            }
         });
     }
     @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);if(web!=null)web.saveState(state);}

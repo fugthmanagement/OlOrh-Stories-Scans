@@ -1,0 +1,615 @@
+{
+  "format": "olorh-visual-story-v1",
+  "title": "Cheon-Mah",
+  "chapter": 1,
+  "chapterTitle": "The Bell Beyond the Pass",
+  "era": "ancient",
+  "assets": [],
+  "pages": [
+    {
+      "title": "01 · The mountain",
+      "scenes": [
+        {
+          "title": "Morning above the Black Pine pass",
+          "background": "Mountain pass",
+          "era": "ancient",
+          "height": 1000,
+          "seed": 401,
+          "actors": [],
+          "text": "At the northern edge of the martial world, the road disappeared into the clouds.",
+          "lettering": "caption",
+          "prop": "none",
+          "effect": "wind",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "The road through the pines",
+          "background": "Pine forest",
+          "era": "ancient",
+          "height": 740,
+          "seed": 404,
+          "actors": [
+            {
+              "name": "Jin Ha",
+              "skin": "#d1ad94",
+              "hair": "#222536",
+              "cloth": "#343e53",
+              "trim": "#cdb38a",
+              "face": 0,
+              "hairStyle": "tied",
+              "tags": [
+                "traveler",
+                "martial artist",
+                "young adult"
+              ],
+              "id": "an8gqiil1jdj",
+              "pose": "Walk",
+              "x": 352,
+              "y": 395,
+              "scale": 1.55,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "",
+          "lettering": "bottom",
+          "prop": "none",
+          "effect": "none",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "The warning bell",
+          "background": "Sect gate",
+          "era": "ancient",
+          "height": 620,
+          "seed": 407,
+          "actors": [],
+          "text": "DONG…",
+          "lettering": "bottom",
+          "prop": "bell",
+          "effect": "wind",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "A traveler sees the gate",
+          "background": "Mountain pass",
+          "era": "ancient",
+          "height": 850,
+          "seed": 410,
+          "actors": [
+            {
+              "name": "Jin Ha",
+              "skin": "#d1ad94",
+              "hair": "#222536",
+              "cloth": "#343e53",
+              "trim": "#cdb38a",
+              "face": 0,
+              "hairStyle": "tied",
+              "tags": [
+                "traveler",
+                "martial artist",
+                "young adult"
+              ],
+              "id": "ahdk10t09z6j",
+              "pose": "Look back",
+              "x": 355,
+              "y": 610,
+              "scale": 4.8,
+              "shot": "close",
+              "facing": "left",
+              "weapon": "none",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "That is not the hour bell.",
+          "lettering": "speech",
+          "prop": "none",
+          "effect": "none",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        }
+      ]
+    },
+    {
+      "title": "02 · The gate",
+      "scenes": [
+        {
+          "title": "The guards bar the road",
+          "background": "Sect gate",
+          "era": "ancient",
+          "height": 850,
+          "seed": 501,
+          "actors": [
+            {
+              "name": "Black Pine guard 1",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 2,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard",
+                "formation"
+              ],
+              "id": "as9jr73sb7f-0",
+              "pose": "Guard",
+              "x": 105,
+              "y": 490,
+              "scale": 1.4849999999999999,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            },
+            {
+              "name": "Black Pine guard 2",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 3,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard",
+                "formation"
+              ],
+              "id": "as9jr73sb7f-1",
+              "pose": "Guard",
+              "x": 275,
+              "y": 508,
+              "scale": 1.4849999999999999,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            },
+            {
+              "name": "Black Pine guard 3",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 0,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard",
+                "formation"
+              ],
+              "id": "as9jr73sb7f-2",
+              "pose": "Guard",
+              "x": 445,
+              "y": 490,
+              "scale": 1.4849999999999999,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            },
+            {
+              "name": "Black Pine guard 4",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 1,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard",
+                "formation"
+              ],
+              "id": "as9jr73sb7f-3",
+              "pose": "Guard",
+              "x": 615,
+              "y": 508,
+              "scale": 1.4849999999999999,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "Stop. The Black Pine Sect has closed this pass.",
+          "lettering": "speech",
+          "prop": "none",
+          "effect": "none",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "Jin Ha stands across from the captain",
+          "background": "Courtyard",
+          "era": "ancient",
+          "height": 740,
+          "seed": 504,
+          "actors": [
+            {
+              "name": "Jin Ha",
+              "skin": "#d1ad94",
+              "hair": "#222536",
+              "cloth": "#343e53",
+              "trim": "#cdb38a",
+              "face": 0,
+              "hairStyle": "tied",
+              "tags": [
+                "traveler",
+                "martial artist",
+                "young adult"
+              ],
+              "id": "aa9x84etm5lb",
+              "pose": "Stand",
+              "x": 191,
+              "y": 432,
+              "scale": 1.68,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            },
+            {
+              "name": "Black Pine guard",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 2,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard"
+              ],
+              "id": "anz1uzbn7zes",
+              "pose": "Draw",
+              "x": 525,
+              "y": 426,
+              "scale": 1.7,
+              "shot": "full",
+              "facing": "left",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "Let the medicine cart through.",
+          "lettering": "speech",
+          "prop": "none",
+          "effect": "none",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "The stranded medicine cart",
+          "background": "Village road",
+          "era": "ancient",
+          "height": 640,
+          "seed": 507,
+          "actors": [
+            {
+              "name": "Black Pine guard",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 2,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard"
+              ],
+              "id": "ai193pit039",
+              "pose": "Walk",
+              "x": 170,
+              "y": 350,
+              "scale": 1.2,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "none",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "The village has only one night left.",
+          "lettering": "bottom",
+          "prop": "transport",
+          "effect": "none",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "The captain reaches for steel",
+          "background": "Sect gate",
+          "era": "ancient",
+          "height": 850,
+          "seed": 510,
+          "actors": [
+            {
+              "name": "Black Pine guard",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 3,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard"
+              ],
+              "id": "aww04n7a3txo",
+              "pose": "Draw",
+              "x": 345,
+              "y": 590,
+              "scale": 4.6,
+              "shot": "close",
+              "facing": "right",
+              "weapon": "drawn",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "Then you can wait with them.",
+          "lettering": "speech",
+          "prop": "none",
+          "effect": "wind",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        }
+      ]
+    },
+    {
+      "title": "03 · A single motion",
+      "scenes": [
+        {
+          "title": "The captain lunges",
+          "background": "Stone bridge",
+          "era": "ancient",
+          "height": 800,
+          "seed": 601,
+          "actors": [
+            {
+              "name": "Black Pine guard",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 2,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard"
+              ],
+              "id": "adipzv2vv3yw",
+              "pose": "Slash",
+              "x": 490,
+              "y": 475,
+              "scale": 1.8,
+              "shot": "full",
+              "facing": "left",
+              "weapon": "drawn",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            },
+            {
+              "name": "Jin Ha",
+              "skin": "#d1ad94",
+              "hair": "#222536",
+              "cloth": "#343e53",
+              "trim": "#cdb38a",
+              "face": 0,
+              "hairStyle": "tied",
+              "tags": [
+                "traveler",
+                "martial artist",
+                "young adult"
+              ],
+              "id": "aec5voayelsp",
+              "pose": "Guard",
+              "x": 215,
+              "y": 500,
+              "scale": 1.9,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "",
+          "lettering": "caption",
+          "prop": "none",
+          "effect": "wind",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "Jin sweeps his sleeve and arrests the blade",
+          "background": "Stone bridge",
+          "era": "ancient",
+          "height": 800,
+          "seed": 604,
+          "actors": [
+            {
+              "name": "Jin Ha",
+              "skin": "#d1ad94",
+              "hair": "#222536",
+              "cloth": "#343e53",
+              "trim": "#cdb38a",
+              "face": 0,
+              "hairStyle": "tied",
+              "tags": [
+                "traveler",
+                "martial artist",
+                "young adult"
+              ],
+              "id": "azfu24apz91c",
+              "pose": "Slash",
+              "x": 252,
+              "y": 473,
+              "scale": 2,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "none",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            },
+            {
+              "name": "Black Pine guard",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 2,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard"
+              ],
+              "id": "avv6kys57a49",
+              "pose": "Guard",
+              "x": 493,
+              "y": 475,
+              "scale": 1.8,
+              "shot": "full",
+              "facing": "left",
+              "weapon": "drawn",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "",
+          "lettering": "caption",
+          "prop": "none",
+          "effect": "slash",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "Steel drops; the guard kneels",
+          "background": "Stone bridge",
+          "era": "ancient",
+          "height": 800,
+          "seed": 607,
+          "actors": [
+            {
+              "name": "Jin Ha",
+              "skin": "#d1ad94",
+              "hair": "#222536",
+              "cloth": "#343e53",
+              "trim": "#cdb38a",
+              "face": 0,
+              "hairStyle": "tied",
+              "tags": [
+                "traveler",
+                "martial artist",
+                "young adult"
+              ],
+              "id": "a2tx1l1qawqb",
+              "pose": "Stand",
+              "x": 250,
+              "y": 477,
+              "scale": 1.8,
+              "shot": "full",
+              "facing": "right",
+              "weapon": "sheathed",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            },
+            {
+              "name": "Black Pine guard",
+              "skin": "#bc9d86",
+              "hair": "#28282b",
+              "cloth": "#4a5355",
+              "trim": "#a45547",
+              "face": 2,
+              "hairStyle": "short",
+              "tags": [
+                "sect",
+                "uniform",
+                "guard"
+              ],
+              "id": "a2ewit5vb457",
+              "pose": "Kneel",
+              "x": 520,
+              "y": 492,
+              "scale": 1.6,
+              "shot": "full",
+              "facing": "left",
+              "weapon": "none",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "CLANG",
+          "lettering": "bottom",
+          "prop": "none",
+          "effect": "impact",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        },
+        {
+          "title": "An elder watches from the gate",
+          "background": "Sect gate",
+          "era": "ancient",
+          "height": 920,
+          "seed": 610,
+          "actors": [
+            {
+              "name": "Elder Seo",
+              "skin": "#b69a81",
+              "hair": "#d9dce0",
+              "cloth": "#39494b",
+              "trim": "#bda77a",
+              "face": 1,
+              "hairStyle": "long",
+              "tags": [
+                "elder",
+                "teacher",
+                "white hair"
+              ],
+              "id": "ajkc8gq6r7o",
+              "pose": "Stand",
+              "x": 365,
+              "y": 605,
+              "scale": 4.8,
+              "shot": "close",
+              "facing": "right",
+              "weapon": "none",
+              "outfit": "wrapped robes",
+              "equipment": "jian sword"
+            }
+          ],
+          "text": "Who taught you the Empty Palm?",
+          "lettering": "speech",
+          "prop": "none",
+          "effect": "none",
+          "technology": "horse cart",
+          "architecture": "timber gate"
+        }
+      ]
+    }
+  ]
+}

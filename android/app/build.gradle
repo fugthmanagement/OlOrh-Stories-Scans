@@ -9,7 +9,7 @@ android {
         targetSdk 34
         def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
         versionCode 20000 + run
-        versionName "2.1.${run}-preview"
+        versionName "2.2.${run}-preview"
     }
     // The existing preview package uses the runner debug key by default. The owner
     // can supply a persistent private preview key via repository secrets for
@@ -43,7 +43,7 @@ tasks.register('bundleOfflineSite', Exec) {
       layout.buildDirectory.dir('generated/olorh-assets').get().asFile.absolutePath
     inputs.files(fileTree(rootDir.parentFile) {
         include '*.js', '*.css', '*.html', '*.json', 'adaptation/**', 'adaptation-long/**',
-          'beginning/**', 'worlds_after/**', 'constellations_daily_life/**', 'android/tools/bundle-site.mjs'
+          'beginning/**', 'worlds_after/**', 'constellations_daily_life/**', 'cheonmah/**', 'assets/**', '*.png', '*.jpg', '*.webp', '*.svg', 'android/tools/bundle-site.mjs'
     })
     outputs.dir layout.buildDirectory.dir('generated/olorh-assets')
 }

@@ -7,7 +7,7 @@ const MAX_BYTES=64*1024*1024,MAX_FILE=8*1024*1024,MAX_INDEX=512*1024,MAX_FILES=6
 const textEncoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
 const hashPattern=/^[0-9a-f]{64}$/;
 export function allowedContentPath(path){
- return typeof path==='string'&&path.length<180&&(/^(?:story-guide|catalog|stories)\.json$/.test(path)||/^adaptation(?:-long)?\/(?:manifest|character-blueprints|chapter[0-9]+(?:\.[0-9]+)?(?:-part[0-9]+|-project|-outline)?)\.json$/.test(path)||/^(?:beginning|worlds_after|constellations_daily_life)\/chap[0-9]+\/arc[0-9]+\.json$/.test(path))
+ return typeof path==='string'&&path.length<180&&(/^(?:story-guide|catalog|stories|cheonmah)\.json$/.test(path)||/^adaptation(?:-long)?\/(?:manifest|character-blueprints|chapter[0-9]+(?:\.[0-9]+)?(?:-part[0-9]+|-project|-outline)?)\.json$/.test(path)||/^(?:beginning|worlds_after|constellations_daily_life)\/chap[0-9]+\/arc[0-9]+\.json$/.test(path))
 }
 export async function digest(value){const bytes=typeof value==='string'?textEncoder.encode(value):value;return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')}
 export function canonicalFiles(files){return files.map(x=>[x.path,x.bytes,x.sha256]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}
@@ -45,7 +45,8 @@ export function validateBundle(manifest,files){
   }
  }
  const guide=get('story-guide.json');if(guide.story!==m.story||!Array.isArray(guide.chapters)||!Array.isArray(guide.characters)||!Array.isArray(guide.locations))throw Error('Invalid story guide');
- return {chapters:m.chapters.length,pages:m.chapters.reduce((n,c)=>n+(Number(c.pageCount)||0),0)}
+ let extra=0;if(rows.has('cheonmah.json')){const p=get('cheonmah.json');if(p.format!=='olorh-visual-story-v1'||p.title!=='Cheon-Mah'||!Array.isArray(p.pages)||!p.pages.length||p.pages.length>60||p.pages.some(x=>!Array.isArray(x.scenes)||!x.scenes.length||x.scenes.length>30))throw Error('Invalid visual story');extra=p.pages.length}
+ return {chapters:m.chapters.length+(extra?1:0),pages:m.chapters.reduce((n,c)=>n+(Number(c.pageCount)||0),0)+extra}
 }
 
 async function boundedFetch(fetcher,url,cap,signal){
