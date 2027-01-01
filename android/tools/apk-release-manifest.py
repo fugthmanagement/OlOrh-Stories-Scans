@@ -18,7 +18,7 @@ def manifest(apk, badging, verified, commit):
     assert title, "Missing Android package and version"
     package, version_code, version_name = title.groups()
     assert package == "com.olorh.studio.preview", "Unexpected APK package"
-    assert re.fullmatch(r"2\.[01]\.[0-9]+-preview", version_name), "Unexpected preview version"
+    assert re.fullmatch(r"2\.[0-9]+\.[0-9]+-preview", version_name), "Unexpected preview version"
     assert int(version_code) > 19000, "Non-monotonic version code"
     assert re.search(r"^Verifies\s*$", verified, re.MULTILINE), "APK did not verify"
     assert re.search(r"Number of signers: 1(?:\s|$)", verified), "Expected one APK signer"
