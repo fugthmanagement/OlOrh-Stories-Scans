@@ -55,33 +55,51 @@ function boot(k,a,color,trim){const air=a[1]<150;const ang=air?Math.atan2(a[1]-k
 const lock=(x,y,cx,cy,tx,ty,w,fill,line='#05070d')=>P(`M${f(x-w)} ${f(y)}Q${f(cx-w*.7)} ${f(cy)} ${f(tx)} ${f(ty)}Q${f(cx+w*.7)} ${f(cy+2)} ${f(x+w)} ${f(y)}Z`,fill,line,.7);
 const strand=(x,y,cx,cy,tx,ty,color,w=.55,o=.85)=>P(`M${x} ${y}Q${cx} ${cy} ${tx} ${ty}`,'none',color,w,`opacity="${o}"`);
 
+// Each character type has its own skull, eyes, brows and hairline.
+const SHAPES={
+ hero:{w:1,jaw:17.5,jy:14,chin:28,cw:4,eye:1,tilt:0,brow:1},
+ elder:{w:1,jaw:18,jy:16,chin:30,cw:5,eye:.75,tilt:1,brow:1},
+ female:{w:.93,jaw:13,jy:14,chin:25,cw:1.5,eye:1.22,tilt:-1,brow:.45},
+ brute:{w:1.16,jaw:22,jy:18,chin:28,cw:10,eye:.72,tilt:-2,brow:1.7},
+ lord:{w:.9,jaw:13,jy:12,chin:34,cw:2,eye:.6,tilt:-3.5,brow:.7},
+ soldierA:{w:1.08,jaw:20,jy:14,chin:24,cw:7,eye:1.1,tilt:1,brow:1.3},
+ soldierB:{w:.92,jaw:15,jy:10,chin:32,cw:3,eye:.9,tilt:2,brow:.8},
+ soldierC:{w:1.14,jaw:21,jy:19,chin:27,cw:9,eye:.8,tilt:-1,brow:1.5}
+};
+const shapeOf=a=>SHAPES[a.shape]||(a.shape==='soldier'?SHAPES[['soldierA','soldierB','soldierC'][a.face%3]]:a.face%4===1?SHAPES.elder:SHAPES.hero);
 // Head is drawn around (0,0): crown at -30, chin at 28.
 export function head(a,r,{back=false}={}){
  const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),elder=a.face%4===1,narrow=a.face%4===2,scar=a.face%4===3;
  const ex=EXPRESSIONS.includes(a.expression)?a.expression:elder?'calm':'calm';
+ const K=shapeOf(a),fem=a.shape==='female',sold=a.shape==='soldier',brute=a.shape==='brute',lord=a.shape==='lord';
  const rim=elder?'#ffffff':'#6f93c9',shade=mix(skin,'#4a2430',.45),long=a.hairStyle!=='short';
  let s='';
  // hair mass behind the head
- if(long)for(let i=0;i<12;i++){const side=i%2?1:-1,x=side*(9+r()*12),len=(elder?44:22)+r()*(elder?20:14),out=side*(23+r()*10);s+=lock(x,-14,out,len*.25,out*(.7+r()*.8)-8,len,4+r()*3,i%3?hair:mix(hair,'#000000',.22));}
- if(a.hairStyle==='tied'){for(let i=0;i<11;i++)s+=lock(0,-41,-14+i*2.8+(r()-.5)*8,-62-r()*8,-30+i*6+(r()-.5)*10,-46+Math.abs(i-5)*2+r()*14,3.2+r()*2,hair);s+=P('M-7 -42q7 -5 14 0l-1 7q-6 -4 -12 0Z','#8d2f2c','#14070a',1.2)}
+ if(fem)s+=P('M-22 -20Q-34 10 -30 58Q-22 66 -17 52L-16 -6ZM23 -20Q36 10 32 58Q24 66 19 52L17 -6Z',hair,'#05070d',1.2);
+ else if(long&&!sold&&!brute)for(let i=0;i<12;i++){const side=i%2?1:-1,x=side*(9+r()*12),len=(elder?44:22)+r()*(elder?20:14),out=side*(23+r()*10);s+=lock(x,-14,out,len*.25,out*(.7+r()*.8)-8,len,4+r()*3,i%3?hair:mix(hair,'#000000',.22));}
+ if(a.hairStyle==='tied'&&!sold&&!brute){for(let i=0;i<11;i++)s+=lock(0,-41,-14+i*2.8+(r()-.5)*8,-62-r()*8,-30+i*6+(r()-.5)*10,-46+Math.abs(i-5)*2+r()*14,3.2+r()*2,hair);s+=P('M-7 -42q7 -5 14 0l-1 7q-6 -4 -12 0Z','#8d2f2c','#14070a',1.2)}
  if(back){s+=P('M-23 -6Q-27 -36 0 -37Q28 -36 24 -4Q22 18 0 22Q-21 18 -23 -6Z',hair,'#05070d',1.3);for(let i=0;i<26;i++){const x=-22+i*1.75;s+=lock(x*.5,-32,x*1.15,-8,x*1.3+(r()-.5)*10,12+r()*22,3,i%4?hair:mix(hair,'#000000',.25));if(i%2)s+=strand(x*.45,-30,x,-10,x*1.2,12+r()*14,rim,.5,.6)}return s}
  s+=P('M-19 -3q-9 -6 -7 6q2 8 8 7M20 -3q8 -6 6 6q-2 8 -8 7',skin,'#241a1c',1.1);
- const chin=narrow?29:27,jaw=elder?19:narrow?15:17.5;
- s+=P(`M-20 -17Q-21 -31 1 -31Q23 -31 21 -15L20 3L${jaw} 14L6 ${chin}L-2 ${chin}L${-jaw} 13L-20 2Z`,skin,'#1c1216',1.35);
+ const chin=K.chin,jaw=K.jaw,cw=K.cw;
+ s+=P(`M-20 -17Q-21 -31 1 -31Q23 -31 21 -15L20 3L${jaw} ${K.jy}L${cw+1} ${chin}L${-cw+1} ${chin}L${-jaw} ${K.jy-1}L-20 2Z`,skin,'#1c1216',1.35);
  // cel shadows: fringe, cheek, jaw
  s+=P(`M-20 -17Q-14 -8 -8 -11L-4 -5 2 -12 7 -6 12 -12 17 -7 21 -12L21 -24 -20 -24Z`,shade,'none',0,'opacity=".62"');
- s+=P(`M21 -10L20 3 ${jaw} 14 6 ${chin} 2 ${chin} 12 12 15 1Z`,shade,'none',0,'opacity=".55"')+P(`M-20 1L${-jaw} 13 -10 19 -15 6Z`,shade,'none',0,'opacity=".3"');
+ s+=P(`M21 -10L20 3 ${jaw} ${K.jy} ${cw+1} ${chin} 2 ${chin} 12 12 15 1Z`,shade,'none',0,'opacity=".55"')+P(`M-20 1L${-jaw} ${K.jy-1} -10 19 -15 6Z`,shade,'none',0,'opacity=".3"');
  const angry=ex==='angry'||ex==='grit'||ex==='shout',wide=ex==='shocked',shut=ex==='closed',heavy=ex==='tired'||ex==='tears'||ex==='smirk'||elder;
  for(const i of [-1,1]){const X=v=>f(i*v+.8),bi=angry?-4:wide?-13:ex==='tears'||ex==='tired'?-12:-9.5,bo=angry?-12:wide?-13.5:ex==='tears'?-8:-11;
-  s+=P(`M${X(2.6)} ${bi}L${X(10)} ${f((bi+bo)/2-1.8)}L${X(17.5)} ${bo}L${X(16.5)} ${bo+1.6}L${X(9.5)} ${f((bi+bo)/2+1.2)}L${X(3.2)} ${bi+2.4}Z`,elder?'#e9e9ee':'#0b0d15',elder?'#6d6a70':'#05070d',.6);
+  if(fem)s+=P(`M${X(3)} ${bi-1}Q${X(10)} ${bo-4} ${X(18)} ${bo}`,'none','#1a1016',1.1);else s+=`<g transform="translate(0 ${bo}) scale(1 1) rotate(${f(i*K.tilt*1.6)} ${X(9)} 0) translate(0 ${-bo})">`+P(`M${X(2.6)} ${bi}L${X(10)} ${f((bi+bo)/2-1.8)}L${X(17.5)} ${bo}L${X(16.5)} ${bo+1.6}L${X(9.5)} ${f((bi+bo)/2+1.2)}L${X(3.2)} ${bi+2.4}Z`,elder?'#e9e9ee':'#0b0d15',elder?'#6d6a70':'#05070d',.6)+'</g>';
+  if(K.brow>1.2)s+=P(`M${X(3)} ${bi+1}L${X(17)} ${bo+1}`,'none','#0b0d15',K.brow*1.6);
   if(angry)s+=strand(X(1.2),-9,X(2),-5,X(2.8),-2,'#5a3436',.75);
-  if(shut){s+=P(`M${X(4)} -2Q${X(9)} 1 ${X(16)} -3`,'none','#0b0d15',1.6);continue}
+  s+=`<g transform="rotate(${f(i*K.tilt*2)} ${X(9.5)} -1) translate(0 -1) scale(1 ${K.eye}) translate(0 1)">`;
+  if(shut){s+=P(`M${X(4)} -2Q${X(9)} 1 ${X(16)} -3`,'none','#0b0d15',1.6)+'</g>';continue}
   const top=wide?-7.5:angry?-4.6:heavy?-3.4:-5.4,low=wide?2.6:1.2;
   s+=P(`M${X(3.8)} -1Q${X(8)} ${top} ${X(16.6)} ${f(top+1.4)}Q${X(13.5)} ${low+.8} ${X(8)} ${low}Q${X(5)} .6 ${X(3.8)} -1Z`,elder?'#8d858b':'#f4efe9','none',0);
   const iy=f((top+low)/2+.1),iris=wide?1.5:2.25;
   s+=`<circle cx="${X(9.4)}" cy="${iy}" r="${iris}" fill="${elder?'#e4483c':'#4a2a22'}"/><circle cx="${X(9.4)}" cy="${iy}" r="${f(iris*.5)}" fill="${elder?'#ffd8c8':'#07070b'}"/><circle cx="${f(+X(9.4)-.8)}" cy="${f(+iy-.9)}" r=".65" fill="#fff"/>`;
   s+=P(`M${X(3.4)} -.6Q${X(7.5)} ${top-.6} ${X(16.8)} ${top+1}L${X(19)} ${top-.4}L${X(16.6)} ${top+2.6}Q${X(9)} ${top+1.1} ${X(3.4)} -.6Z`,'#090a11','#090a11',.9);
   s+=strand(X(6),low+.7,X(10),low+1.6,X(14.5),low,'#3a2226',.7)+strand(X(5),low+3.4,X(9),low+5.4,X(15),low+2.4,'#6a4240',.55,heavy?.95:.5);
+  if(fem){s+=P(`M${X(3.4)} -1Q${X(8)} ${top-2} ${X(17)} ${top}`,'none','#0b0810',1.3);for(const [x,y,dx,dy] of [[13,top-.8,1.6,-2.6],[16,top,3,-1.8]])s+=P(`M${X(x)} ${f(y)}q${i*dx*.4} ${f(dy)} ${i*dx} ${f(dy)}`,'none','#0b0810',1.2);s+=strand(X(13),low+.6,X(15),low+2,X(17),low+2.6,'#0b0810',.9)}
+  s+='</g>';
   if(ex==='tears')s+=P(`M${X(12)} 2q${i*1.6} 7 0 13q${-i*.4} 4 ${i*1.2} 6`,'none','#dff2ff',1.7,'opacity=".9"')+`<circle cx="${X(13)}" cy="22" r="1.7" fill="#e8f6ff"/>`;
  }
  s+=P('M3 -6L2 4 -1 8.5 2.4 10 5.4 8.8','none','#3a2026',1)+P('M3 -5L6 7 5.4 8.8 2.4 10 3 5Z',shade,'none',0,'opacity=".8"');
@@ -92,13 +110,18 @@ export function head(a,r,{back=false}={}){
  else if(m==='smirk')s+=P('M-6 17.5Q2 18.5 10 13.5','none','#2a1015',1.4)+strand(10,13.5,11.5,12.5,12,14.5,'#2a1015',.8);
  else if(m==='angry')s+=P('M-6 18Q1 14.5 9 17.5','none','#2a1015',1.5)+strand(-2,21,1,20,5,21,'#6a4240',.8);
  else s+=P('M-5.5 16.8Q1 17.6 8 16.4','none','#2a1015',1.3)+strand(-2,20,1,21,5,20,'#6a4240',.8);
- for(let i=0;i<4;i++)s+=strand(-16+i*1.6,4+i*.5,-15+i*1.6,6+i*.5,-14+i*1.6,8+i*.5,'#5a3436',.45,.65)+strand(11+i*1.2,3-i*.15,12+i*1.2,5,12.8+i*1.2,7,'#5a3436',.45,.65);
+ if(fem)s+=P('M-5 16.5Q-1.5 13.5 1 15.5Q3.5 13.5 7.5 16.5Q1 22 -5 16.5Z','#b8485a','none',0,`opacity="${m==='calm'||m==='smirk'||m==='angry'?.85:0}"`)+'<ellipse cx="-12" cy="8" rx="5" ry="2.6" fill="#d9606a" opacity=".3"/><ellipse cx="14" cy="8" rx="4" ry="2.6" fill="#d9606a" opacity=".3"/>';
+ else for(let i=0;i<4;i++)s+=strand(-16+i*1.6,4+i*.5,-15+i*1.6,6+i*.5,-14+i*1.6,8+i*.5,'#5a3436',.45,.65)+strand(11+i*1.2,3-i*.15,12+i*1.2,5,12.8+i*1.2,7,'#5a3436',.45,.65);
  if(elder){for(let i=0;i<3;i++)s+=strand(-11,-21+i*3,1,-23+i*3,13,-21+i*3,'#5a3a38',.6,.8);s+=strand(-6,7,-10,12,-11,19,'#4a2c2e',.9)+strand(9,7,13,12,14,19,'#4a2c2e',.9);
   s+=P('M-9 13Q1 8.5 11 13L15 22Q8 15 1 15.5Q-7 15 -13 22Z',hair,'#55565f',.6);for(let i=0;i<12;i++){const x=-14+r()*30,y=23+r()*4;s+=strand(f(x),f(y),f(x+(r()-.5)*5),f(y+4),f(x+(r()-.5)*6),f(y+6+r()*6),i%3?'#f2f2f5':'#9b9ea8',.8,.9)}}
  if(scar)s+=P('M8 -17L15 15','none','#a8453f',1.5)+P('M8.5 -8l5 -2M10 1l5 -2M12 9l4 -1','none','#a8453f',.7);
  if(a.wounded){s+=P('M-20 -14q6 2 7 9q-2 7 1 14q-7 -4 -8 -12Z','#7d1216','none',0,'opacity=".75"')+P('M9 6q5 2 5 7l-5 -1Z','#8d161a','none',0,'opacity=".8"')+P('M-11 -14q2 10 -1 16q-1 6 1 10','none','#8d161a',1.5);for(let i=0;i<20;i++)s+=`<circle cx="${f(-16+r()*32)}" cy="${f(-6+r()*28)}" r="${f(.3+r()*.9)}" fill="#7d1216" opacity=".8"/>`}
  // front hair: swept spikes over the forehead
  if(elder){for(let i=0;i<20;i++){const side=i%2?1:-1,x=side*(1+r()*6);s+=lock(x,-31,side*(20+r()*9),-18,side*(20+r()*18),10+r()*50,3+r()*2.5,hair,'#6c6e7a')}for(let i=0;i<14;i++){const side=i%2?1:-1;s+=strand(side*2,-31,f(side*(18+r()*14)),-14,f(side*(22+r()*30)),f(14+r()*55),'#ffffff',.6)}s+=lock(-2,-31,-9,-16,-7+r()*4,6,2.4,hair,'#6c6e7a')}
+ else if(fem){s+=P('M-23 6Q-29 -39 1 -39Q30 -39 24 6Q21 -12 14 -20Q7 -25 2 -30Q-4 -22 -12 -19Q-21 -13 -23 6Z',hair,'#05070d',1.1)+P('M-21 -14Q-27 12 -22 44Q-31 20 -27 -8ZM22 -14Q28 12 23 44Q32 20 28 -8Z',hair,'#05070d',1)+strand(2,-31,-12,-30,-21,-12,rim,1,.8)+strand(3,-31,16,-30,22,-10,rim,1,.8);s+='<g transform="translate(17 -27)">'+[0,72,144,216,288].map(d=>`<ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f2a7b8" stroke="#5a2030" stroke-width=".7" transform="rotate(${d})"/>`).join('')+'<circle r="2" fill="#ffd56a"/></g>'}
+ else if(brute){s+=P('M-21 -9Q-24 -34 0 -34Q24 -34 22 -9L19 -21L11 -25L0 -23L-11 -25L-19 -20Z',hair,'#05070d',1.2);for(let i=0;i<40;i++){const x=-16+r()*32,y=-29+r()*6;s+=strand(f(x),f(y),f(x+1),f(y-2),f(x+2),f(y-3),'#55505c',.7)}for(let i=0;i<70;i++){const x=-16+r()*34,y=17+r()*10;s+=`<circle cx="${f(x)}" cy="${f(y)}" r=".55" fill="#2a1a1c" opacity=".6"/>`}}
+ else if(lord){s+=P('M-21 -6Q-27 -40 1 -40Q28 -40 23 -6L19 -24L8 -28L1 -19L-6 -28L-18 -23Z',hair,'#05070d',1.2);for(let i=0;i<9;i++)s+=strand(-16+i*4,-27,-14+i*3.6,-37,-6+i*2.4,-40,'#7b7890',.7,.8);s+=P('M-8 -40h18l-3 -11 -6 5 -6 -5Z','#d2a64f','#1a1205',1.2)+P('M-9 12Q1 9 11 12L15 24L11 14Q1 13 -7 14L-11 24Z',hair,'none',0)+P(`M-3 ${chin-5}Q1 ${chin-7} 5 ${chin-5}L1 ${chin+9}Z`,hair,'#05070d',.8)}
+ else if(sold){const band=['#8f2e2c','#5b6b3a','#3d4f74'][a.face%3];s+=P('M-22 -6Q-28 -38 1 -38Q29 -38 23 -6L19 -19Q1 -24 -17 -19Z',hair,'#05070d',1.1);if(a.face%3===0){s+=P('M-22 -20Q0 -30 23 -20L22 -12Q0 -21 -21 -12Z',band,'#0b0508',1.1)}else if(a.face%3===1){for(let i=0;i<7;i++)s+=lock(-15+i*5,-26,-17+i*5.6,-16,-14+i*5+(r()-.5)*4,-9,3.4,hair)}else{s+=P('M-27 -18Q0 -52 28 -18Q0 -28 -27 -18Z','#4b4f58','#08090d',1.4)+P('M0 -38v-7',band,band,3)}}
  else{s+=P('M-22 -8Q-27 -38 2 -39Q28 -37 23 -8L18 -22Q4 -30 -14 -21Z',hair,'#05070d',1.1);
   const bangs=[[-17,-27,-27,-12,-27,9],[-12,-31,-19,-18,-15,-2],[-6,-33,-12,-20,-6,-7],[-1,-33,0,-18,4,3],[4,-33,8,-22,11,-10],[9,-31,17,-22,17,-8],[15,-28,27,-16,25,12],[-19,-22,-29,-6,-23,17],[19,-22,27,-6,30,6]];
   for(const [x,y,cx,cy,tx,ty] of bangs){const j=(r()-.5)*4;s+=lock(x,y,cx,cy,tx+j,ty+j,4.2,hair)+strand(x-1,y+2,cx-1.5,cy,tx+j,ty+j-2,rim,.6,.75)}
@@ -117,7 +140,7 @@ export function figure(a,era,r){
  const R=RIG[a.pose]||RIG.Stand,cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=okColor(a.skin,'#d2a88e'),back=a.view==='back';
  const scale=+a.scale||1,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
  const ancient=era==='ancient'||era==='medieval';
- let out=`<g transform="translate(${+a.x||360} ${+a.y||380}) scale(${f(scale*turn*100)/100} ${scale})">`;
+ let out=`<g transform="translate(${+a.x||360} ${+a.y||380}) scale(${f(scale*turn*(a.shape==='female'?88:a.shape==='brute'?112:100))/100} ${scale})">`;
  if(a.art&&/^data:image\/png;base64,[\w+/=]+$/.test(a.art))return out+`<image href="${a.art}" x="-100" y="-110" width="200" height="290"/></g>`;
  const air=a.pose==='Jump'||a.pose==='Flying kick';
  if(a.shot!=='close')out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#03050a" opacity="${air?.25:.5}"/>`;
@@ -150,7 +173,7 @@ export function figure(a,era,r){
  // neck and head
  const nk=up([0,-46]),hd=up([back?0:2,-66]);
  out+=P(`M${nk[0]-7} ${nk[1]+3}L${hd[0]-7} ${hd[1]+12}L${hd[0]+8} ${hd[1]+12}L${nk[0]+8} ${nk[1]+3}Z`,mix(skin,'#3a1a26',.35),'#1c1216',1.1);
- out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${a.pose==='Look back'?-.88:.88} .88)">`+head(a,r,{back})+'</g>';
+ out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .88)">`+head(a,r,{back})+'</g>';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-50)}Q${T(0,-38)} ${T(15,-50)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp)out+=arm(sR,R.aR,false,palm);

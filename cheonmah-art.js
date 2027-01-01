@@ -10,12 +10,12 @@ export const ERAS={
 export const BACKGROUNDS=['Mountain pass','Pine forest','Sect gate','Stone bridge','Courtyard','Village road','Night sky','Ink black','Blood moon','Burning village','Training cave','Alliance hall'];
 export const VIEWS=['none','fists','palm','sword'];
 export const CAST=[
- {name:'Jin Ha',skin:'#d1ad94',hair:'#222536',cloth:'#343e53',trim:'#cdb38a',face:0,hairStyle:'tied',tags:['traveler','martial artist','young adult']},
- {name:'Elder Seo',skin:'#b69a81',hair:'#d9dce0',cloth:'#39494b',trim:'#bda77a',face:1,hairStyle:'long',tags:['elder','teacher','white hair']},
- {name:'Black Pine guard',skin:'#bc9d86',hair:'#28282b',cloth:'#4a5355',trim:'#a45547',face:2,hairStyle:'short',tags:['sect','uniform','guard']},
- {name:'Captain Mok',skin:'#b08c76',hair:'#1c1a1f',cloth:'#3a2326',trim:'#c0973f',face:3,hairStyle:'tied',tags:['captain','villain','scar']},
- {name:'Lord Baek',skin:'#c9a58c',hair:'#14121a',cloth:'#191419',trim:'#d2a64f',face:2,hairStyle:'long',tags:['lord','villain','alliance']},
- {name:'Yun Hwa',skin:'#dbb7a0',hair:'#201820',cloth:'#6b2f3d',trim:'#e3c9a0',face:0,hairStyle:'long',tags:['mother','memory']}
+ {name:'Jin Ha',shape:'hero',skin:'#d1ad94',hair:'#222536',cloth:'#343e53',trim:'#cdb38a',face:0,hairStyle:'tied',tags:['traveler','martial artist','young adult']},
+ {name:'Elder Seo',shape:'elder',skin:'#b69a81',hair:'#d9dce0',cloth:'#39494b',trim:'#bda77a',face:1,hairStyle:'long',tags:['elder','teacher','white hair']},
+ {name:'Black Pine guard',shape:'soldier',skin:'#bc9d86',hair:'#28282b',cloth:'#4a5355',trim:'#a45547',face:2,hairStyle:'short',tags:['sect','uniform','guard']},
+ {name:'Captain Mok',shape:'brute',skin:'#b08c76',hair:'#1c1a1f',cloth:'#3a2326',trim:'#c0973f',face:3,hairStyle:'tied',tags:['captain','villain','scar']},
+ {name:'Lord Baek',shape:'lord',skin:'#c9a58c',hair:'#14121a',cloth:'#191419',trim:'#d2a64f',face:2,hairStyle:'long',tags:['lord','villain','alliance']},
+ {name:'Yun Hwa',shape:'female',skin:'#dbb7a0',hair:'#201820',cloth:'#6b2f3d',trim:'#e3c9a0',face:0,hairStyle:'long',tags:['mother','memory']}
 ];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const hue=(s,f='#344455')=>/^#[a-f\d]{6}$/i.test(s||'')?s:f;
