@@ -1,6 +1,6 @@
-import{editPatch}from'./edit.js?v=1.8';
-import{setPieces,formations,inferStage}from"./stage.js?v=1.8";
-import{anatomyParts,bodyPresets}from"./anatomy-study.js?v=1.8";
+import{editPatch}from'./edit.js?v=1.9';
+import{setPieces,formations,inferStage}from"./stage.js?v=1.9";
+import{anatomyParts,bodyPresets}from"./anatomy-study.js?v=1.9";
 // Tagged original artistic blueprints. All entries contain editable model patches, not external images.
 const bp=(category,id,label,tags,note,patch)=>({category,id,label,tags:[...new Set([category,...tags])],note,patch,features:Object.entries(patch).map(([key,value])=>({key,value}))});
 export const eras=["ancient","medieval","renaissance","victorian","modern","futuristic","fantasy"];
