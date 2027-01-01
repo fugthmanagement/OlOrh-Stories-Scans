@@ -21,3 +21,15 @@ test('directed layer changes preserve editable round trip and do not reinterpret
  const {page}=find(1,277),p=page.panels.find(p=>p.sourceAnchor===277);p.layers[0].name='My edited figure';p.layers[0].x=275;
  const n=normalize({version:1,story:'maelstory',pages:[page]}).pages[0].panels.find(p=>p.sourceAnchor===277);assert.equal(n.layers[0].name,'My edited figure');assert.equal(n.layers[0].x,275);
 });
+test('travel is presented as a report or montage, not an encounter with an unrelated reporter',()=>{
+ assert.equal(find(1,123).panel.storyScene,'travel-report');assert.deepEqual(actors(find(1,123).panel),['Victor Hale']);
+ const {panel}=find(1,97);assert.equal(panel.storyScene,'clinic-porter');
+ assert.equal(find(1,99).panel.storyScene,'clinic-status');
+});
+test('2014 Haiti distinct source scenes and cast: aircraft, historical child, camp, monitoring room and rift',()=>{
+ assert.equal(find(3,58).panel.storyScene,'haiti-airstrip');assert.equal(actors(find(3,58).panel).length,0);
+ assert.equal(find(3,45).panel.storyScene,'haiti-shelter');assert.equal(find(3,32).panel.storyScene,'haiti-rooftop');
+ assert.deepEqual(actors(find(3,83).panel),['Cheon Ito Kabouke · 2014']);
+ for(const a of [110,111,112,113,114,115]){const {panel}=find(3,a);assert.deepEqual(actors(panel),['Mael Pierre · 2014']);assert.equal(panel.layers[0].ageGroup,'child');assert.equal(panel.layers[0].propStyle,'book')}
+ assert.equal(find(3,126).panel.storyScene,'haiti-camp');assert.equal(find(3,148).panel.storyScene,'haiti-coast');assert.equal(find(3,178).panel.storyScene,'haiti-alarm');assert.match(renderPage(find(3,178).page),/GATE SIGNAL DETECTED/);assert.equal(find(3,193).panel.storyScene,'haiti-sky');
+});
