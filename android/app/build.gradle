@@ -8,8 +8,8 @@ android {
         minSdk 24
         targetSdk 34
         def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
-        versionCode 17000 + run
-        versionName "1.7.${run}-preview"
+        versionCode 18000 + run
+        versionName "1.8.${run}-preview"
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/olorh-assets'))
     compileOptions {

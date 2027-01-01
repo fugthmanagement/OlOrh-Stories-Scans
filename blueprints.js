@@ -1,6 +1,6 @@
-import{editPatch}from'./edit.js?v=1.13';
-import{setPieces,formations,inferStage}from"./stage.js?v=1.13";
-import{anatomyParts,bodyPresets}from"./anatomy-study.js?v=1.13";
+import{editPatch}from'./edit.js?v=1.14';
+import{setPieces,formations,inferStage}from"./stage.js?v=1.14";
+import{anatomyParts,bodyPresets}from"./anatomy-study.js?v=1.14";
 // Tagged original artistic blueprints. All entries contain editable model patches, not external images.
 const bp=(category,id,label,tags,note,patch)=>({category,id,label,tags:[...new Set([category,...tags])],note,patch,features:Object.entries(patch).map(([key,value])=>({key,value}))});
 export const eras=["ancient","medieval","renaissance","victorian","modern","futuristic","fantasy"];
@@ -49,6 +49,7 @@ const outfitData=[
 ["roman","Classical drapery",["ancient","scholar"],"#d8cba7","#884546","Diagonal draped fabric."],
 ["renaissance-doublet","Renaissance doublet",["renaissance","noble"],"#45607d","#b89363","Paneled fitted coat and collar."],
 ["victorian-coat","Victorian coat",["victorian","detective"],"#443943","#c6b792","Long tailored coat and vest."],
+["long-coat","Modern long coat",["modern","fantasy","hunter","action"],"#192334","#536779","A continuous draped coat with open lapels and long cloth panels."],
 ["uniform","Military-inspired uniform",["modern","soldier","military"],"#52654d","#b4a57c","Collared jacket, pockets and epaulets; fictional insignia."],
 ["school","School uniform",["modern","student","school"],"#364967","#d4d7e3","Blazer, shirt, tie and badge."],
 ["casual","Modern casual",["modern","civilian"],"#687c91","#26313e","Hoodie-style collar and fabric."],
@@ -58,6 +59,8 @@ const outfitData=[
 const poseData=[["standing","Standing","neutral"],["speaking","Speaking gesture","dialogue"],["arms-crossed","Arms crossed","confident"],["seated","Seated","interior"],["pointing","Pointing","gesture"],["reach","Reaching","gesture"],["kneel","Kneeling","rest"],["walking","Walking stride","walking"],["running","Running silhouette","running"],["combat","Stylized action/combat stance","combat"],["guard","Guard silhouette","combat"],["attention","Military attention","military"],["salute","Salute silhouette","military"],["at-ease","At ease","military"],["reading","Reading / studying","school"],["thinking","Thinking gesture","thought"],["bow","Formal bow","medieval"],["jump","Jumping","action"],["relaxed","Natural relaxed stance","neutral"],["dancing","Dancing gesture","movement"],["walking-side","Side-on walking","walking"]];
 const propData=[
 ["none","No prop",["all"],"No carried prop."],["sheathed-sword","Sheathed sword",["medieval","fantasy","knight","sword","cosmetic"],"A decorative scabbard and hilt carried on the back or hip."],
+["drawn-sword","Drawn fantasy blade",["modern","fantasy","action","cosmetic"],"Original luminous blade illustration held in a hand, not a physical weapon specification."],
+["swaddled-infant","Swaddled infant",["modern","fantasy","rescue","cosmetic"],"Non-graphic rescue bundle held in a character’s arm."],
 ["book","Book",["ancient","medieval","renaissance","victorian","modern","school","scholar"],"Closed book tucked beside the hand."],
 ["satchel","Satchel",["medieval","renaissance","victorian","modern","school"],"Shoulder bag."],
 ["backpack","Backpack",["modern","futuristic","school"],"Travel backpack on back."],

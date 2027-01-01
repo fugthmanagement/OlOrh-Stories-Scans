@@ -1,6 +1,6 @@
-import{renderPortrait}from"./portrait.js?v=1.13";
-import{toneLayer}from"./tone.js?v=1.13";
-import{renderAnatomy}from"./anatomy.js?v=1.13";
+import{renderPortrait}from"./portrait.js?v=1.14";
+import{toneLayer}from"./tone.js?v=1.14";
+import{renderAnatomy}from"./anatomy.js?v=1.14";
 // Original 2D vector rig. This is an illustrative pose library, not a physical anatomical model.
 const ink="#211e29",p=(d,f="none",s=ink,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
 const shade=(h,f)=>"#"+[1,3,5].map(i=>{let n=parseInt(h.slice(i,i+2),16);return Math.max(0,Math.min(255,Math.round(f<0?n*(1+f):n+(255-n)*f))).toString(16).padStart(2,"0")}).join("");
@@ -84,6 +84,8 @@ function prop(l,id,where){let mode=l.propStyle;if(mode==="none"||!mode||l.propSi
 s+=`<g data-prop="${mode}" transform="translate(${gx} ${gy})">`;
 switch(mode){
 case"sheathed-sword":s+=`<g transform="rotate(${where==="back"?25:-30})">`+p("M-9 -117L9 -117L12 181Q8 192 0 197Q-8 191 -12 181Z","#3a3545","#201d25",2.5)+r(-9,-118,18,12,"#b6a06a",ink,1,2)+r(-7,148,14,17,"#b6a06a",ink,1,2)+r(-5,-155,10,37,"#71604b",ink,1.5,3)+p("M-20 -118Q0 -112 20 -118L20 -111L-20 -111Z","#d4b779",ink,1.5)+c(0,-159,7,"#d4b779",ink,1.3)+p("M-3 -151L4 -145L-3 -139L4 -133L-3 -127","none","#c4ad72",1.5)+"</g>";break;
+case"drawn-sword":s+=`<g transform="rotate(-33)">`+p("M-8 -170L0 -216L11 -170L8 -19H-8Z","#adf1ff","#4f90ba",3)+p("M0 -212V-21","none","#ffffff",5)+p("M-10 -12H10V25H-10Z","#425365",ink,2.5)+p("M-25 -16H25V-8H-25Z","#c2daea",ink,2)+p("M-11 25H11V32H-11Z","#89b6cc",ink,2)+"</g>";break;
+case"swaddled-infant":s+=p("M-50 -25Q-75 1 -18 35Q29 51 62 21Q66 -13 29 -28Z","#e3d9cc","#4d6371",3)+p("M-39 -11Q1 20 51 24M-32 24Q1 -6 39 -26","none","#899a9c",2)+el(-36,-19,23,24,"#bc947c",ink,2)+p("M-53 -23Q-35 -32 -19 -22M-44 -15q6 4 12 0","none","#413a43",1.7);break;
 case"book":s+=r(-21,-29,43,59,"#7d4945",ink,2.4,4)+r(-16,-24,34,48,"#d9ceab")+r(-15,-27,34,48,"#784944",ink,1.2,2)+p("M-7 -12H12 M-7 -5H12","none","#e0c58d",2);break;
 case"scroll":s+=r(-17,-32,34,64,"#e8d0a4",ink,2,4)+el(0,-31,17,5,"#bfa07b",ink,1.5)+el(0,31,17,5,"#d5b98f",ink,1.5)+r(-17,-2,34,5,"#a44742");break;
 case"backpack":case"satchel":s+=r(-35,-42,67,84,"#6d5141",ink,3,15)+r(-31,-24,59,25,shade("#6d5141",.22),ink,1.5,8)+r(-16,10,33,24,"#8f7352",ink,1.3,4)+r(-6,-14,12,10,"#d1b276",ink,1);break;

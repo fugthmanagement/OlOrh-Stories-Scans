@@ -37,3 +37,10 @@ See `styles.js`. Each story names one; compiler and GOAP read it.
 - [ ] Additional anatomy angles, fingers/foot study sheet polish, perspective, environment and action art; do not claim a production-quality manhwa until artist review.
 - [ ] Compare the same characters, silhouettes and staging across chapters manually; iterate on reader/guide feedback.
 - [ ] Optional future offline raster model/provider integration only after licensing, author consent and clear generation provenance.
+
+## Source scene pass 1.8
+- [x] Source-anchor clinic/patient/status, guild meeting, travel report and historical Haiti environments.
+- [x] Source-anchor Busan harbor/drowned city, supernatural creature and civilian rescue order, distinct council.
+- [x] Keep original 366 long pages, exact source spans and existing local drafts; editable cast and source-scene selector.
+- [ ] Creator review and hand-polish individual shots, facial expressions and action staging. Source-guided vector draft is not painted sequential art.
+- [ ] Add an optional reusable location/cast continuity director to new manuscript imports; current curated corrections apply to the explicitly source-anchored original first-three-chapter edition only.

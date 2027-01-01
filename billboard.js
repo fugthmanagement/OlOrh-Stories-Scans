@@ -4,8 +4,8 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
 const p=(d,f,s="#15111b",w=2.5)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 export function wantsBillboard(panel,text){if(!["city","street","void"].includes(panel.background))return false;
- if(panel.background==="void")return /\b(screen|advertisement|broadcast)\b/i.test(text)||["crown","timeline"].includes(panel.motif);
- return ["news","timeline","phone","status"].includes(panel.motif)||/\b(screens?|advertisement|billboard|broadcast|textbook)\b/i.test(text)}
+ if(panel.background==="void")return /\b(screen|advertisement|broadcast|billboard)\b/i.test(text)||panel.motif==="timeline";
+ return ["news","timeline"].includes(panel.motif)||/\b(screens?|advertisement|billboard|broadcast|textbook)\b/i.test(text)}
 // The action is happening on the screen itself, so nobody from it stands in the street.
 export const onScreenOnly=text=>/\bon (one|the|another) screen\b/i.test(text);
 export function screenContent(text){const t=String(text||""),lines=t.split(/\n/).map(x=>x.trim()).filter(Boolean);

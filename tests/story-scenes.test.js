@@ -33,3 +33,18 @@ test('2014 Haiti distinct source scenes and cast: aircraft, historical child, ca
  for(const a of [110,111,112,113,114,115]){const {panel}=find(3,a);assert.deepEqual(actors(panel),['Mael Pierre · 2014']);assert.equal(panel.layers[0].ageGroup,'child');assert.equal(panel.layers[0].propStyle,'book')}
  assert.equal(find(3,126).panel.storyScene,'haiti-camp');assert.equal(find(3,148).panel.storyScene,'haiti-coast');assert.equal(find(3,178).panel.storyScene,'haiti-alarm');assert.match(renderPage(find(3,178).page),/GATE SIGNAL DETECTED/);assert.equal(find(3,193).panel.storyScene,'haiti-sky');
 });
+test('Busan sequence preserves location, solitary entrant, faceless puppet and the cut thread',()=>{
+ assert.equal(find(2,30).panel.storyScene,'busan-harbor');assert.equal(find(2,35).panel.storyScene,'busan-barrier');assert.deepEqual(actors(find(2,60).panel),['Cheon Ito Kabouke']);
+ assert.equal(find(2,63).panel.storyScene,'nest-drowned');assert.equal(find(2,68).panel.storyScene,'nest-puppet');assert.deepEqual(actors(find(2,68).panel),[]);assert.match(renderPage(find(2,68).page),/faceless-puppet/);
+ assert.equal(find(2,79).panel.storyScene,'nest-thread');assert.match(renderPage(find(2,79).page),/white-blue-slash/);assert.equal(find(2,104).panel.storyScene,'busan-ops');
+});
+test('queen and rescue source order shows captive civilians before release and combat',()=>{
+ assert.equal(find(2,114).panel.storyScene,'nest-queen');assert.match(renderPage(find(2,114).page),/four-arm-queen/);assert.deepEqual(actors(find(2,114).panel),[]);
+ assert.equal(find(2,123).panel.storyScene,'nest-bubbles');const p=find(2,123).panel;const svg=renderPage({id:'test-civilians',gap:0,panels:[p]});assert.match(svg,/data-civilians="held"/);assert.equal((svg.match(/<g transform="translate\(/g)||[]).length>=26,true);
+ assert.equal(find(2,142).panel.storyScene,'nest-release');assert.match(renderPage(find(2,143).page),/data-civilians="severed"/);assert.equal(find(2,148).panel.storyScene,'nest-fall');assert.match(renderPage(find(2,148).page),/data-civilians="landed"/);
+ assert.equal(find(2,166).panel.storyScene,'nest-battle');assert.equal(find(2,167).panel.storyScene,'nest-core');assert.equal(find(2,176).panel.layers[0].propStyle,'swaddled-infant');
+});
+test('underground council is circular, correct cast and empty seats',()=>{
+ assert.equal(find(2,195).panel.storyScene,'council-black');assert.match(renderPage(find(2,205).page),/circular-black-table/);assert.equal(find(2,205).panel.layers[0].pose,'seated');
+ assert.deepEqual(actors(find(2,209).panel),[]);assert.deepEqual(actors(find(2,213).panel),[]);assert.match(renderPage(find(2,213).page),/MAEL PIERRE — EMPTY SEAT/);assert.equal(find(2,212).panel.layers[0].pose,'standing');assert.equal(find(2,352).panel.storyScene,'council-report');
+});
