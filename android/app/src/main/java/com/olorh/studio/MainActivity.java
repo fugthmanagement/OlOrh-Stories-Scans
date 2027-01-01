@@ -1,6 +1,11 @@
 package com.olorh.studio;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
@@ -19,6 +24,8 @@ import androidx.webkit.WebViewFeature;
 import org.json.JSONObject;
 import java.io.*;
 import java.util.Collections;
+import java.util.Locale;
+import java.security.MessageDigest;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -32,11 +39,13 @@ public final class MainActivity extends Activity {
     static final long MAX_EXPORT = 256L * 1024 * 1024;
     static final int MAX_CHUNK_B64 = 262144;
     final ExecutorService io = Executors.newSingleThreadExecutor();
+    final ExecutorService updates = Executors.newSingleThreadExecutor();
+    boolean checkingApkUpdate;
     WebView web;
     ValueCallback<Uri[]> fileChooser;
     WebViewAssetLoader assets;
     Transfer transfer;
-    boolean destroyed;
+    volatile boolean destroyed;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -117,6 +126,15 @@ public final class MainActivity extends Activity {
                     try { text = message.getData(); } catch (Exception bad) { return; }
                     if (text == null || text.length() > MAX_CHUNK_B64 + 4096) return;
                     io.execute(() -> handleExport(text, reply));
+                });
+            WebViewCompat.addWebMessageListener(web, "OlOrhApkUpdate", Collections.singleton(ORIGIN),
+                (view, message, sourceOrigin, isMainFrame, reply) -> {
+                    if (!isMainFrame || !isLocal(sourceOrigin) || destroyed ||
+                        !isLocalPage(Uri.parse(view.getUrl()==null?"":view.getUrl()))) return;
+                    final String text;
+                    try { text=message.getData(); } catch(Exception bad) {return;}
+                    if(text==null||text.length()>512)return;
+                    handleApkCheck(text,reply);
                 });
         } else {
             toast("Update Android System WebView for document exporting. Your bundled editor works offline.");
@@ -255,17 +273,91 @@ public final class MainActivity extends Activity {
             });
         }
     }
+    // Check GitHub from native code, never from a navigable untrusted WebView page.
+    // The page cannot supply a host, release tag, download URL or installation command.
+    void handleApkCheck(String text, JavaScriptReplyProxy proxy) {
+        String id;
+        try {
+            JSONObject request=new JSONObject(text);
+            id=request.getString("id");
+            if(!id.matches("[A-Za-z0-9_-]{1,100}")||!"check".equals(request.optString("operation")))return;
+        } catch(Exception invalid){return;}
+        if(checkingApkUpdate) {apkReply(proxy,id,false,false,"","",false,"An APK update check is already running.");return;}
+        checkingApkUpdate=true;
+        updates.execute(()->{
+            try {
+                PackageInfo installed=getPackageManager().getPackageInfo(getPackageName(),
+                    Build.VERSION.SDK_INT>=28?PackageManager.GET_SIGNING_CERTIFICATES:PackageManager.GET_SIGNATURES);
+                long installedCode=Build.VERSION.SDK_INT>=28?installed.getLongVersionCode():installed.versionCode;
+                String installedVersion=installed.versionName==null?"Current app":installed.versionName;
+                String installedCert=installedCertificate(installed);
+                GitHubApkUpdate.Update candidate=GitHubApkUpdate.check();
+                boolean newer=candidate.versionCode>installedCode;
+                boolean sameSigner=candidate.sameSigner(installedCert);
+                String status=newer
+                    ?"Android "+candidate.versionName+" is available. "+(sameSigner?"Signing key matches.":"Signing key differs or could not be confirmed; back up drafts before replacing the app.")
+                    :"You're already on the latest available APK ("+installedVersion+").";
+                runOnUiThread(()->{
+                    checkingApkUpdate=false;
+                    if(destroyed||isFinishing())return;
+                    apkReply(proxy,id,true,newer,installedVersion,candidate.versionName,sameSigner,status);
+                    if(newer)presentApkUpdate(candidate,installedVersion,sameSigner);
+                });
+            }catch(Exception failure){
+                runOnUiThread(()->{
+                    checkingApkUpdate=false;
+                    if(destroyed||isFinishing())return;
+                    // Only fixed, non-sensitive status messages are surfaced to the page.
+                    String why=failure instanceof IOException&&failure.getMessage()!=null?failure.getMessage():"Cannot reach the GitHub APK release service.";
+                    apkReply(proxy,id,false,false,"","",false,why+" Your existing app and drafts are unchanged.");
+                });
+            }
+        });
+    }
+    static String installedCertificate(PackageInfo info) {
+        try {
+            Signature[] signatures;
+            if(Build.VERSION.SDK_INT>=28) {
+                if(info.signingInfo==null||info.signingInfo.hasMultipleSigners())return "";
+                signatures=info.signingInfo.getApkContentsSigners();
+            } else signatures=info.signatures;
+            if(signatures==null||signatures.length!=1)return "";
+            byte[] digest=MessageDigest.getInstance("SHA-256").digest(signatures[0].toByteArray());
+            StringBuilder hex=new StringBuilder();for(byte b:digest)hex.append(String.format(Locale.ROOT,"%02x",b&255));
+            return hex.toString();
+        }catch(Exception unavailable){return "";}
+    }
+    void apkReply(JavaScriptReplyProxy proxy,String id,boolean ok,boolean available,String installed,String newer,boolean signer,String message) {
+        if(destroyed)return;
+        try{proxy.postMessage(new JSONObject().put("id",id).put("ok",ok).put("available",available)
+            .put("installedVersion",installed).put("newVersion",newer).put("signerCompatible",signer)
+            .put("message",message).toString());}catch(Exception ignored){}
+    }
+    void presentApkUpdate(GitHubApkUpdate.Update update,String current,boolean sameSigner) {
+        String size=String.format(Locale.ROOT,"%.1f MB",update.bytes/(1024.0*1024.0));
+        String version="Installed: "+current+"\nNew: "+update.versionName+" ("+size+")";
+        String caution=sameSigner
+            ?"\n\nThe release's signing key matches this installation. Export important projects first. Your browser will download the official APK; Android will verify its signature and ask before installing."
+            :"\n\nThis preview has a different or unconfirmed signing key. Android may refuse an in-place update. Export and verify your project backups before replacing the app. Do not uninstall an app holding important drafts. Open the official release page to review the APK.";
+        new AlertDialog.Builder(this).setTitle("OlOrh app update").setMessage(version+caution)
+            .setNegativeButton("Later",(dialog,which)->{})
+            .setPositiveButton(sameSigner?"Download signed APK":"Open official release",(dialog,which)->{
+                // The only possible URLs were validated against exact publisher repository, commit and asset paths.
+                Uri uri=Uri.parse(sameSigner?update.apkUrl:update.releaseUrl);
+                try{startActivity(new Intent(Intent.ACTION_VIEW,uri));}
+                catch(ActivityNotFoundException ex){toast("Open GitHub releases in a browser to download the APK.");}
+            }).show();
+    }
     @Override public void onBackPressed(){
         if(web==null){super.onBackPressed();return;}
-        web.evaluateJavascript("(function(){const b=document.querySelector('.top nav [data-view].active'),l=document.querySelector('.top nav [data-view=library]');if(b&&l&&b.dataset.view!=='library'){l.click();window.scrollTo(0,0);return true}return false})()",result->{
-            if(!"true".equals(result)){
-                if(web.canGoBack())web.goBack();else super.onBackPressed();
-            }
+        web.evaluateJavascript("(function(){const back=window.olorhBack||window.olorhReaderBack;if(typeof back==='function'&&back()===true)return true;if(document.body.classList.contains('illustrated-mode'))return false;const b=document.querySelector('.top nav [data-view].active'),l=document.querySelector('.top nav [data-view=library]');if(b&&l&&b.dataset.view!=='library'){l.click();window.scrollTo(0,0);return true}return false})()",result->{
+            if(!"true".equals(result))super.onBackPressed();
         });
     }
     @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);if(web!=null)web.saveState(state);}
     @Override protected void onDestroy(){
         destroyed=true;
+        updates.shutdownNow();
         if(fileChooser!=null){fileChooser.onReceiveValue(null);fileChooser=null;}
         io.execute(()->{if(transfer!=null){transfer.discard();transfer=null;}});io.shutdown();
         if(web!=null){web.destroy();web=null;}

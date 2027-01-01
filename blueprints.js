@@ -1,7 +1,7 @@
-import{poseBlueprints,contactPoses,inferInteraction}from"./pose-choreography.js?v=1.15";
-import{editPatch}from'./edit.js?v=1.15';
-import{setPieces,formations,inferStage}from"./stage.js?v=1.15";
-import{anatomyParts,bodyPresets}from"./anatomy-study.js?v=1.15";
+import{poseBlueprints,contactPoses,inferInteraction}from"./pose-choreography.js?v=1.16";
+import{editPatch}from'./edit.js?v=1.16';
+import{setPieces,formations,inferStage}from"./stage.js?v=1.16";
+import{anatomyParts,bodyPresets}from"./anatomy-study.js?v=1.16";
 // Tagged original artistic blueprints. All entries contain editable model patches, not external images.
 const bp=(category,id,label,tags,note,patch)=>({category,id,label,tags:[...new Set([category,...tags])],note,patch,features:Object.entries(patch).map(([key,value])=>({key,value}))});
 export const eras=["ancient","medieval","renaissance","victorian","modern","futuristic","fantasy"];

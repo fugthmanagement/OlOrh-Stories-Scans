@@ -1,4 +1,4 @@
-import{contactPoses,carriedPropAnchor,figureFit,figureOrigin}from"./pose-choreography.js?v=1.15";
+import{contactPoses,carriedPropAnchor,figureFit,figureOrigin}from"./pose-choreography.js?v=1.16";
 // Beginner-manwha illustration rig: 7-head adult proportions and connected, tapered limbs.
 // Coordinates are local to the neck. The older compact figure remains readable from saved data.
 const INK="#24232e",p=(d,f="none",s=INK,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;

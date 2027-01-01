@@ -1,8 +1,8 @@
-import{directStoryPanel,directedSceneIds}from"./story-scenes.js?v=1.15";
-import{setIds}from"./stage.js?v=1.15";
-import{anatomyIds}from"./anatomy-study.js?v=1.15";
-import{motifIds}from"./motifs.js?v=1.15";
-import{eras,genres,hairIds,poseIds,sceneIds,eyeIds,mouthIds,outfitIds,propIds,faceIds}from"./blueprints.js?v=1.15";
+import{directStoryPanel,directedSceneIds}from"./story-scenes.js?v=1.16";
+import{setIds}from"./stage.js?v=1.16";
+import{anatomyIds}from"./anatomy-study.js?v=1.16";
+import{motifIds}from"./motifs.js?v=1.16";
+import{eras,genres,hairIds,poseIds,sceneIds,eyeIds,mouthIds,outfitIds,propIds,faceIds}from"./blueprints.js?v=1.16";
 export const W=720, MAX_PAGES=60, MAX_PANELS=30, MAX_LAYERS=60;
 export const stories=[{id:"maelstory",title:"Mael Story / Cheon Ito Kabouke",genres:["Modern Fantasy","Hunter","System"]},{id:"beginning",title:"Beginning",genres:["Action","System","Hunter"]},{id:"worlds_after",title:"The World's After",genres:["Apocalypse","Worldbuilding","Hunter"]},{id:"constellations_daily_life",title:"Constellations Daily Life",genres:["Constellation","Slice of Life","Fantasy"]}];
 export const bgTypes=sceneIds;

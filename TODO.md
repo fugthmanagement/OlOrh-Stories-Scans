@@ -51,3 +51,10 @@ See `styles.js`. Each story names one; compiler and GOAP read it.
 - [x] Keep original 366 long pages, exact source spans and existing local drafts; editable cast and source-scene selector.
 - [ ] Creator review and hand-polish individual shots, facial expressions and action staging. Source-guided vector draft is not painted sequential art.
 - [ ] Add an optional reusable location/cast continuity director to new manuscript imports; current curated corrections apply to the explicitly source-anchored original first-three-chapter edition only.
+
+## Reader 2.0
+- [x] Reader-first illustrated shell on the same web and APK assets; Discover, story details, search, favorites, recent, downloads, and account settings.
+- [x] Keep the original authoring engine separately accessible from Account / Interface mode, preserve local manuscript and draft identities.
+- [x] Secure official GitHub APK release checking, explicit download handoff and signer/backup warnings.
+- [ ] Confirm real phone install and in-place upgrade with owner-provisioned persistent signing key.
+- [ ] Replace editorial cover illustrations with owner-approved cover art when available; don't invent novel chapters.

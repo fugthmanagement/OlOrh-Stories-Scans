@@ -24,6 +24,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
     });
     await c.addInitScript(()=>{
       window.mockNative={ops:[],buffers:[],output:null};
+      window.OlOrhApkUpdate={postMessage(text){const m=JSON.parse(text);window.mockNative.update=m.operation;queueMicrotask(()=>this.onmessage({data:JSON.stringify({id:m.id,ok:true,available:false,message:'Already on the latest signed preview.'})}));}};
       window.OlOrhNativeExport={postMessage(text){
         const m=JSON.parse(text), n=window.mockNative;
         n.ops.push(m.operation);
@@ -34,7 +35,9 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
       }};
     });
     let p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
-    await p.goto(origin+'/index.html');await p.waitForSelector('#paper svg [data-layer]');
+    await p.goto(origin+'/index.html');await p.locator('#reader-app:not([hidden]) .ra-hero').waitFor();assert.equal(await p.locator('.top').isVisible(),false);
+    await p.locator('[data-tab="account"]').click();await p.getByRole('button',{name:/Check for APK update/}).click();await p.waitForFunction(()=>document.querySelector('#ra-update-status').textContent.includes('latest signed preview'));assert.equal(await p.evaluate(()=>window.mockNative.update),'check');
+    await p.getByRole('button',{name:/Interface mode/}).click();await p.waitForSelector('#paper svg [data-layer]');
     assert.ok(await p.evaluate(()=>location.origin==='https://appassets.androidplatform.net'&&isSecureContext));
     await p.locator('#title').fill('Offline Android draft');await p.locator('#title').blur();
     await p.locator('#novel').fill('A private offline draft remains available.');await p.locator('#novel').blur();await p.locator('#save').click();

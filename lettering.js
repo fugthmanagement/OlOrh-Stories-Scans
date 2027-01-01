@@ -1,6 +1,6 @@
 // Original editorial lettering pass for published storyboard pages.
 // Source prose is retained unchanged; attribution is inferred only where supported.
-import {W} from './model.js?v=1.15';
+import {W} from './model.js?v=1.16';
 const QUOTE=/“([^”]+)”|"([^"\n]+)"|(?<![\p{L}\p{N}])‘(.+?)’(?![\p{L}\p{N}])/gu;
 const SPEECH=/\b(?:said|asked|replied|answered|whispered|shouted|muttered|called(?: out)?|demanded|continued|spoke|cried|yelled|added)\b/i;
 const clean=t=>String(t??'').trim();

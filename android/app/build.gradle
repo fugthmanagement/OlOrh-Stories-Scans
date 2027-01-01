@@ -8,8 +8,22 @@ android {
         minSdk 24
         targetSdk 34
         def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
-        versionCode 19000 + run
-        versionName "1.9.${run}-preview"
+        versionCode 20000 + run
+        versionName "2.0.${run}-preview"
+    }
+    // The existing preview package uses the runner debug key by default. The owner
+    // can supply a persistent private preview key via repository secrets for
+    // compatible in-place updates of installations made with that same key.
+    def keyFile = System.getenv('OLORH_PREVIEW_KEYSTORE_FILE')
+    if (keyFile) {
+        signingConfigs {
+            debug {
+                storeFile file(keyFile)
+                storePassword System.getenv('OLORH_PREVIEW_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('OLORH_PREVIEW_KEY_ALIAS')
+                keyPassword System.getenv('OLORH_PREVIEW_KEY_PASSWORD')
+            }
+        }
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/olorh-assets'))
     compileOptions {
@@ -17,7 +31,11 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
-dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}
 
 tasks.register('bundleOfflineSite', Exec) {
     workingDir rootDir.parentFile

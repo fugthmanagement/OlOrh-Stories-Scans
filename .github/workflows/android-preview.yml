@@ -44,9 +44,34 @@ jobs:
         run: |
           node tools/content-manifest.mjs --check
           npm test
+      - name: Verify illustrated reader in Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          export CHROMIUM_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          node tests/reader-app-browser.cjs
+          node tests/android-offline-browser.cjs
       - name: Build Android offline studio
         working-directory: android
-        run: gradle --no-daemon assembleDebug
+        env:
+          OLORH_PREVIEW_KEYSTORE_B64: ${{ secrets.OLORH_PREVIEW_KEYSTORE_B64 }}
+          OLORH_PREVIEW_KEYSTORE_PASSWORD: ${{ secrets.OLORH_PREVIEW_KEYSTORE_PASSWORD }}
+          OLORH_PREVIEW_KEY_ALIAS: ${{ secrets.OLORH_PREVIEW_KEY_ALIAS }}
+          OLORH_PREVIEW_KEY_PASSWORD: ${{ secrets.OLORH_PREVIEW_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "${OLORH_PREVIEW_KEYSTORE_B64:-}" ]]; then
+            : "${OLORH_PREVIEW_KEYSTORE_PASSWORD:?Missing preview keystore password}"
+            : "${OLORH_PREVIEW_KEY_ALIAS:?Missing preview key alias}"
+            : "${OLORH_PREVIEW_KEY_PASSWORD:?Missing preview key password}"
+            umask 077
+            export OLORH_PREVIEW_KEYSTORE_FILE="$RUNNER_TEMP/olorh-preview.keystore"
+            trap 'rm -f "$OLORH_PREVIEW_KEYSTORE_FILE"' EXIT
+            printf '%s' "$OLORH_PREVIEW_KEYSTORE_B64" | base64 -d > "$OLORH_PREVIEW_KEYSTORE_FILE"
+            unset OLORH_PREVIEW_KEYSTORE_B64
+          fi
+          gradle --no-daemon testDebugUnitTest assembleDebug
       - name: Verify APK package, signature and all bundled story bytes
         shell: bash
         run: |
@@ -58,11 +83,12 @@ jobs:
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/olorh-apk.txt"
           grep -F "package: name='com.olorh.studio.preview'" "$RUNNER_TEMP/olorh-apk.txt"
           grep -F "application-label:'OlOrh Studio'" "$RUNNER_TEMP/olorh-apk.txt"
-          "$SIGNER" verify --verbose --print-certs "$APK"
+          "$SIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/olorh-apk-signature.txt"
           python3 android/tools/verify-apk.py "$APK"
           mkdir -p dist
           cp "$APK" "dist/OlOrh-Studio-Preview-${GITHUB_SHA::7}.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          python3 android/tools/apk-release-manifest.py "dist/OlOrh-Studio-Preview-${GITHUB_SHA::7}.apk" "$RUNNER_TEMP/olorh-apk.txt" "$RUNNER_TEMP/olorh-apk-signature.txt" "$GITHUB_SHA" dist/apk-update.json
       - uses: actions/upload-artifact@v4
         with:
           name: olorh-offline-preview
@@ -90,8 +116,8 @@ jobs:
             echo "Release exists; its assets will not be overwritten."
             exit 1
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Studio Offline Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt <<'NOTES'
-          Standalone bundled Android preview. Open the studio, blueprint editor, story reader and novel compiler without an Internet connection. The Downloads tab checks optional story updates when online; downloads do not alter drafts or executable code. Import and export through Android's document picker.
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Studio Offline Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt dist/apk-update.json <<'NOTES'
+          Standalone bundled Android preview. Open the studio, blueprint editor, story reader and novel compiler without an Internet connection. The Downloads tab checks optional story updates when online; downloads do not alter drafts or executable code. Settings can also check for a newer signed Android APK using the official GitHub release metadata. Import and export through Android's document picker.
 
-          Package `com.olorh.studio.preview` has its own device storage, separate from your browser and other apps. Export project JSON backups before replacing any installation. This is a debug-signed preview, not a Play Store release. It is signed using the build runner's test key; a later APK may require a separate install or an explicit backup/restore. Do not uninstall an app containing important drafts before exporting them.
+          Package `com.olorh.studio.preview` has its own device storage, separate from your browser and other apps. Export project JSON backups before replacing any installation. This is a debug-signed preview, not a Play Store release. It is signed using the build runner's test key unless the owner configures a private persistent preview key; a later APK may require an explicit backup/restore when signatures differ. Do not uninstall an app containing important drafts before exporting them.
           NOTES

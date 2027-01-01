@@ -1,4 +1,4 @@
-import {modernBackdrop} from "./cinematic-art.js?v=1.15";
+import {modernBackdrop} from "./cinematic-art.js?v=1.16";
 // Perspective scenic blueprint library; no external image assets.
 const p=(d,f="none",s="#2c3040",w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`,c=(x,y,rr,f,s="none",sw=0)=>`<circle cx="${x}" cy="${y}" r="${rr}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
 export function sceneArt(bg,h,t){const modern=modernBackdrop(bg,h,t);if(modern)return modern;let s="";const horizon=h*.55,fl=(color="#595762")=>r(0,horizon,720,h-horizon,color)+[0,100,200,300,400,500,600,720].map(x=>p(`M360 ${horizon}L${x} ${h}`,"none","#222b3a",1.4)).join("")+[.16,.35,.6,.85].map(k=>p(`M0 ${horizon+(h-horizon)*k}H720`,"none","#313a43",1.1)).join("");

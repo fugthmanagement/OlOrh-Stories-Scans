@@ -1,4 +1,4 @@
-import{inferInteraction,pairedActors}from"./pose-choreography.js?v=1.15";
+import{inferInteraction,pairedActors}from"./pose-choreography.js?v=1.16";
 /**
  * OlOrh reusable manuscript-to-editable-vertical-storyboard compiler.
  * No external services, hardcoded chapter count, copyrighted references or generated plot.

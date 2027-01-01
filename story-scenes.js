@@ -1,5 +1,5 @@
-import {drownedScene,harborScene,bansheeQueen,facelessPuppet,glassCreature,energySlash,queenAttack,keyFor,seeded} from "./cinematic-art.js?v=1.15";
-import{pairedActors}from"./pose-choreography.js?v=1.15";
+import {drownedScene,harborScene,bansheeQueen,facelessPuppet,glassCreature,energySlash,queenAttack,keyFor,seeded} from "./cinematic-art.js?v=1.16";
+import{pairedActors}from"./pose-choreography.js?v=1.16";
 // Original manuscript continuity director. Source anchors apply only to the original imported Mael story.
 // A saved/local project already normalized has different panel IDs; its editable choices are never redrawn.
 const inRange=(a,lo,hi)=>a>=lo&&a<=hi;
