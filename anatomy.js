@@ -1,3 +1,4 @@
+import{contactPoses,carriedPropAnchor,figureFit,figureOrigin}from"./pose-choreography.js?v=1.15";
 // Beginner-manwha illustration rig: 7-head adult proportions and connected, tapered limbs.
 // Coordinates are local to the neck. The older compact figure remains readable from saved data.
 const INK="#24232e",p=(d,f="none",s=INK,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
@@ -56,6 +57,7 @@ switch(l.outfitStyle){
 case"study":s+=z("M-26 25Q0 49 26 25L43 46L34 162Q0 179 -34 162L-43 46Z",tint(col,.08),"#85838f",1.3)+p("M0 49V180 M-35 94Q0 103 35 94 M-30 162Q0 173 30 162","none","#a2a0a9",1.1);break;case"space-suit":s+=z("M-31 24Q0 7 31 24L47 42L26 57H-26L-47 42Z","#4a586b")+z("M-66 48Q0 25 66 48L64 95L44 148Q0 164 -44 148L-64 95Z",tint(col,.10),"#364351",2)+z("M-42 60Q0 47 42 60L46 102L23 132H-23L-46 102Z","#394955","#232e3b",2)+r(-23,81,46,28,"#70d4db","#2e5b6c",1.8,6)+r(-15,88,15,7,"#d8f7ee")+p("M-65 58L-45 149L-39 177 M65 58L45 149L39 177 M-36 169Q0 180 36 169","none",accent,2.6)+p("M-58 155L-52 189 M58 155L52 189","none",tint(col,-.34),2);break;
 case"knight":s+=z("M-79 40Q-59 18 -34 29L-20 52L-67 82L-88 67Z","#b7c2cc","#384755",2.2)+z("M79 40Q59 18 34 29L20 52L67 82L88 67Z","#b7c2cc","#384755",2.2)+z("M-60 45Q0 26 60 45L69 96L49 158Q0 179 -49 158L-69 96Z",tint(col,.08),"#3a4654",2.4)+z("M-53 58Q0 42 53 58L55 95L0 114L-55 95Z","#c6d1d9","#627481",1.7)+z("M-41 118L41 118L35 179L0 211L-35 179Z",accent,"#293548",2)+p("M-53 101L0 121L53 101 M-48 121L-29 130 M48 121L29 130 M-70 45L-49 34 M70 45L49 34","none","#e2e4e4",2)+z("M0 132L14 155L0 181L-14 155Z","#d1b57d","#615d54",1.3);break;
 case"long-coat":s+=z("M-30 26L0 72L30 26L44 52L16 127L0 156L-16 127L-44 52Z",tint(col,-.20),INK,2)+z("M-30 29L-10 58L-35 82L-16 179L-61 56Z",tint(col,.12),INK,2)+z("M30 29L10 58L35 82L16 179L61 56Z",tint(col,.12),INK,2)+p("M-46 167l27 9M46 167l-27 9M0 157V242","none",tint(col,.35),1.6);break;
+case"medic":s+=z("M-31 27L0 62L31 27L51 48L43 224L-43 224L-51 48Z",tint(col,.12),INK,1.7)+p("M0 61V225M-59 147L58 147M-59 163L58 163","none","#dce6d8",4)+r(20,84,30,31,"#456968",INK,1,2)+p("M35 90V109M26 100H44","none","#edf8ea",3);break;
 case"uniform":s+=z("M-30 27L0 58L30 27L46 38L22 75L0 67L-22 75L-46 38Z",accent)+r(-59,83,32,32,tint(col,.09),INK,1.7,4)+r(27,83,32,32,tint(col,.09),INK,1.7,4)+r(-85,37,38,12,accent,INK,1.2,3)+r(47,37,38,12,accent,INK,1.2,3)+p("M0 69V221","none",tint(col,-.38),1.7);for(let i=0;i<5;i++)s+=c(0,84+i*25,2.5,"#d9c9a0",INK,.8);break;
 case"school":case"suit":case"victorian-coat":case"renaissance-doublet":s+=z("M-29 27L0 140L29 27L53 48L43 223L0 242L-43 223L-53 48Z",fill)+z("M-21 27L21 27L13 158L-13 158Z","#e8e5e0",INK,1.5)+z("M-7 43L7 43L5 57L12 139L0 158L-12 139L-5 57Z",accent,INK,1.2)+z("M-31 29L-11 57L-35 74L-15 165L-59 55Z",tint(col,.1),INK,1.7)+z("M31 29L11 57L35 74L15 165L59 55Z",tint(col,.1),INK,1.7)+p("M-45 176H-19M45 176H19","none",tint(col,-.36),1.6);if(l.outfitStyle==="school")s+=z("M43 93H60V110L52 116L43 110Z","#c2b480",INK,1);for(let i=0;i<3;i++)s+=c(0,165+i*25,2.5,"#c6b582",INK,.7);break;
 case"casual":s+=z("M-39 28L0 57L39 28L44 61L0 98L-44 61Z",accent)+p("M-16 57L-15 135 M16 57L15 128","none","#cfc7bd",1.8)+r(-40,158,80,43,tint(col,-.14),INK,1.5,10)+p("M-40 173L-28 185 M40 173L28 185","none",tint(col,-.32),1.8);break;
@@ -66,28 +68,61 @@ default:s+=z("M-26 23L0 62L26 23L51 45L14 127L-14 127L-51 45Z",accent)}
 // Horizontal belt wraps around waist in perspective; avoid a rectangular robot torso.
 if(!["school","suit","victorian-coat","casual","study"].includes(l.outfitStyle))s+=z("M-54 182Q0 196 54 182L56 198Q0 210 -56 198Z",tint(accent,-.32),INK,1.6)+r(-12,192,24,12,"#c2a870","#544e46",1.2,2);
 return s}
-function arm(l,pts,fill,far,hand,id,side){const skin=url(id+"skin"),col=l.outfit,w=far?[20,15,10]:[23,16,11],s=strip(pts,w,fill,tint(col,-.27),tint(col,.32),far);let q=pts[2],v=unit(sub(q,pts[1])),center=add(q,mul(v,12)),angle=Math.atan2(v[1],v[0])*180/Math.PI+90,gesture=l.pose==="pointing"&&side===1?"point":l.pose==="reach"||l.pose==="salute"||l.pose==="dancing"?"open":["combat","guard","running"].includes(l.pose)?"fist":"relaxed";
+// Side turn uses a shaped asymmetric chest instead of compressing a front-facing jacket.
+function profileTorso(l,fill,bodyW=1){
+ const x=n=>n*bodyW,col=l.outfit,edge=tint(col,-.36),light=tint(col,.25),accent=l.accent;
+ let s=p(`M${x(-18)} -15L${x(-18)} 16Q${x(-55)} 20 ${x(-66)} 41Q${x(-83)} 61 ${x(-70)} 104Q${x(-62)} 156 ${x(-51)} 187L${x(-63)} 245Q${x(-19)} 260 ${x(51)} 247L${x(57)} 205Q${x(53)} 161 ${x(69)} 124Q${x(83)} 76 ${x(54)} 38L${x(20)} 17L${x(20)} -15Z`,fill,INK,2.3)
+ +p(`M${x(-61)} 47Q${x(-59)} 115 ${x(-37)} 164Q${x(-30)} 200 ${x(-37)} 247L${x(-63)} 245L${x(-51)} 187Q${x(-62)} 156 ${x(-72)} 101Q${x(-83)} 62 ${x(-61)} 47Z`,edge,"none",0)
+ +p(`M${x(32)} 43Q${x(67)} 54 ${x(64)} 91L${x(50)} 116Q${x(59)} 82 ${x(32)} 43Z`,light,"none",0)
+ +p(`M${x(-40)} 171Q${x(-9)} 185 ${x(36)} 176M${x(-32)} 210Q${x(-8)} 220 ${x(18)} 213`,"none",edge,1.4);
+ if(l.outfitStyle==="medic")s+=p("M-40 34L14 58L37 29L56 48L42 218L-43 234Z",tint(col,.07),INK,1.7)+p("M5 58L28 71L24 222M-38 144L44 135","none","#dfebde",4)+p("M25 79H49V103H25Z","#43686a","#d1ded6",1)+p("M37 84V98M30 91H44","none","#f5f7eb",2.4);
+ else if(["suit","long-coat","school","victorian-coat"].includes(l.outfitStyle))s+=p("M-28 30Q-4 58 25 31L36 54L15 116L-15 207L-37 60Z",tint(col,-.18),INK,1.2)+p("M-31 29L-9 52L9 65L-12 90L15 158L-22 128L-51 54Z",tint(col,.16),INK,1.7)+p("M26 31L45 48L44 80L31 86L14 140L20 78Z",tint(col,.08),INK,1.4)+p("M16 151L12 240M-33 164L0 173","none",edge,1.3);
+ else if(l.outfitStyle==="uniform")s+=p("M-30 29L1 57L24 29L48 42L18 77L-17 65Z",accent,INK,1.4)+r(15,85,34,31,tint(col,.12),INK,1.3,3)+p("M26 64Q24 152 18 236","none",edge,1.4);
+ else s+=p("M-28 28L18 58L37 28L48 45L19 84L-40 57Z",accent,INK,1.5)+p("M18 85L10 169","none",edge,1.3);
+ if(!["school","suit","casual","medic"].includes(l.outfitStyle))s+=p("M-50 183Q5 193 51 180L54 197Q4 209 -56 201Z",tint(accent,-.24),INK,1.5);
+ return s
+}
+function rearTorso(l,fill){const col=l.outfit;return p("M-19 -12V15Q-58 19 -79 46Q-94 67 -75 111L-54 174L-62 245Q0 259 62 245L52 174L75 111Q94 67 79 46Q58 19 19 15V-12Z",fill,INK,2.4)+p("M-11 22L0 44L11 22M0 44V244M-65 56Q-17 78 0 73Q28 78 65 56M-54 172Q0 191 54 172","none",tint(col,-.28),1.8)+p("M-68 49Q-72 95 -48 153L-56 236L-29 247Q-17 225 -34 172Q-44 112 -68 49Z",tint(col,-.22),"none",0)}
+function contactHand(l,id,gesture){
+ const skin=url(id+"skin"),shadow=tint(l.skin,-.25),light=tint(l.skin,.24);
+ if(gesture==="pinch")return p("M-10 13L-11 4Q-15 -7 -7 -17Q-3 -22 3 -17L9 -6Q15 -8 17 -2Q20 7 8 13Z",skin,INK,1.7)+p("M-6 -13Q-1 -17 4 -11L8 -5M-8 0Q-1 -5 6 0L10 6","none",shadow,1.15)+p("M-8 7Q0 8 8 11","none",light,1.1);
+ if(gesture==="support")return p("M-10 14Q-14 7 -12 -3Q-11 -11 -8 -15Q-5 -21 0 -17Q4 -23 8 -17Q12 -20 16 -14Q20 -13 17 -5Q15 5 8 12Z",skin,INK,1.7)+p("M-10 -8Q-5 -14 -1 -9L3 -5Q2 1 -5 2L-9 6","none",shadow,1.25)+p("M0 -15L4 -7M8 -16L10 -7M14 -12L14 -5M-6 9Q1 8 8 10","none",shadow,1)+p("M-6 -2Q-1 -7 2 -7","none",light,1);
+ return "";
+}
+function arm(l,pts,fill,far,hand,id,side,mode="all",gestureOverride){const skin=url(id+"skin"),col=l.outfit,w=far?[20,15,10]:[23,16,11],s=strip(pts,w,fill,tint(col,-.27),tint(col,.32),far);let q=pts[2],v=unit(sub(q,pts[1])),center=add(q,mul(v,12)),angle=Math.atan2(v[1],v[0])*180/Math.PI+90,gesture=l.pose==="pointing"&&side===1?"point":l.pose==="reach"||l.pose==="salute"||l.pose==="dancing"?"open":["combat","guard","running"].includes(l.pose)?"fist":"relaxed";
+if(gestureOverride)gesture=gestureOverride;
 let folds=p(`M${fmt(sub(q,mul(v,11)))}L${fmt(q)}`,"none",tint(col,.36),2);if(l.outfitStyle==="space-suit"||l.outfitStyle==="knight")folds+=p(`M${fmt(add(mid(pts[1],q,.65),[-7,0]))}L${fmt(add(mid(pts[1],q,.93),[-5,0]))}`,"none",l.outfitStyle==="space-suit"?l.accent:"#d1dbe2",2);
-return s+folds+`<g transform="translate(${fmt(center)}) rotate(${angle}) scale(${far?.31:.34})">${hand({skin:l.skin,sleeve:l.outfit,gesture},id+"anatomyhand"+side)}</g>`}
-function positionedProp(l,id,prop,where,wrist){if(l.propStyle==="none"||l.propSide!==where)return "";if(where==="back"){const scale=l.propStyle==="sheathed-sword"?1.58:1.3;return `<g transform="translate(13 50) scale(${scale})">${prop(l,id,where)}</g>`}if(where==="hip")return `<g transform="translate(-12 90) scale(1.08)">${prop(l,id,where)}</g>`;let s=l.propStyle==="tablet"?1.35:1.12;return `<g transform="translate(${wrist[0]-99*s} ${wrist[1]-116*s+13}) scale(${s})">${prop(l,id,where)}</g>`}
+const smallContact=gesture==="support"||gesture==="pinch",contactArt=smallContact?contactHand(l,id,gesture):hand({skin:l.skin,sleeve:l.outfit,gesture},id+"anatomyhand"+side);
+const handMarkup=`<g data-hand-contact="${gesture}" transform="translate(${fmt(center)}) rotate(${angle}) scale(${smallContact?(far?.88:1):(far?.31:.34)})">${contactArt}</g>`;return(mode==="hand"?"":s+folds)+(mode==="arm"?"":handMarkup)}
+function positionedProp(l,id,prop,where,wrist,contact=null){if(l.propStyle==="none"||l.propSide!==where)return "";if(where==="back"){const scale=l.propStyle==="sheathed-sword"?1.58:1.3;return `<g transform="translate(13 50) scale(${scale})">${prop(l,id,where)}</g>`}if(where==="hip")return `<g transform="translate(-12 90) scale(1.08)">${prop(l,id,where)}</g>`;if(contact){const {x,y,scale:s,angle}=contact;return `<g data-prop-anchor="${fmt([x,y])}" transform="translate(${fmt([x,y])}) rotate(${angle}) scale(${s}) translate(-99 -116)">${prop({...l,bladeAngle:l.propStyle==="drawn-sword"?0:undefined},id,where)}</g>`}let s=l.propStyle==="tablet"?1.35:1.12;return `<g transform="translate(${wrist[0]-99*s} ${wrist[1]-116*s+13}) scale(${s})">${prop(l,id,where)}</g>`}
 export function renderAnatomy(l,id,hand,renderHead,prop){
  let fill=url(id+"out"),dark=url(id+"outfar"),bodyW={slender:.87,athletic:1,broad:1.13,soft:1.06}[l.bodyBuild]||1,yaw=Math.max(-60,Math.min(60,Number(l.bodyYaw)||0)),yawSign=yaw<0?-1:1,turn=Math.abs(yaw)/60;
- let base={...rig.standing,...rig[l.pose]},sideFlip=yaw<0&&["walking","walking-side","running","combat","pointing","dancing","jump"].includes(l.pose),poseSide=sideFlip?-1:1,lean=(base.lean||0)*poseSide,turnW=1-turn*.24,bodyFlip=sideFlip?-1:1;
+ let contactPose=contactPoses[l.pose],base={...rig.standing,...rig[l.pose],...contactPose},sideFlip=yaw<0&&(base.oriented||["walking","walking-side","running","combat","pointing","dancing","jump"].includes(l.pose)),poseSide=sideFlip?-1:1,lean=(base.lean||0)*(base.oriented?1:poseSide),turnW=1-turn*.24,bodyFlip=sideFlip?-1:1;
  const fit=l.shot==="close-up"?3.08:l.shot==="portrait"?2.36:l.shot==="full"?.57:1.18;
  const oy=l.shot==="close-up"?185:l.shot==="portrait"?100:l.shot==="full"?-166:25;
- let arms=base.arms.map(([x,y])=>[x*bodyW*turnW,y]),legs=base.legs.map(([x,y])=>[x*bodyW*turnW,y]),farSide=yawSign>0?-1:1,nearSide=-farSide,legFor=side=>legs.slice(side===-1?0:3,side===-1?3:6),armFor=side=>arms.slice(side===-1?0:3,side===-1?3:6),toe=side=>(base.feet||[-18,28])[side===-1?0:1];
- let age=l.ageGroup||"adult",youthScale=age==="child"?.76:age==="teen"?.9:1,headScale=age==="child"?.77:age==="teen"?.68:.62;let s=`<defs>${grad(id+"skin",l.skin)}${grad(id+"hair",l.hair)}${grad(id+"out",l.outfit)}${grad(id+"outfar",tint(l.outfit,-.20))}</defs><g data-anatomy="adult-v2" data-outfit="${l.outfitStyle}" data-pose="${l.pose}" data-body-yaw="${yaw}" transform="translate(0 ${oy+(age==="child"&&l.shot!=="full"?45:0)}) scale(${fit*youthScale})">`;
+ let arms=base.arms.map(([x,y])=>[x*bodyW*turnW,y]),legs=base.legs.map(([x,y])=>[x*bodyW*turnW,y]),farSide=base.oriented?-1:yawSign>0?-1:1,nearSide=-farSide,legFor=side=>legs.slice(side===-1?0:3,side===-1?3:6),armFor=side=>arms.slice(side===-1?0:3,side===-1?3:6),toe=side=>(base.feet||[-18,28])[side===-1?0:1];
+ let age=l.ageGroup||"adult",contact=carriedPropAnchor(l,contactPose),grip=(side)=>base.gestures?.[side===-1?0:1],contactLayer=!!contactPose&&(!!contactPose.contact||contactPose.blade!=null),youthScale=age==="child"?.76:age==="teen"?.9:1,headScale=age==="child"?.77:age==="teen"?.68:.62;let s=`<defs>${grad(id+"skin",l.skin)}${grad(id+"hair",l.hair)}${grad(id+"out",l.outfit)}${grad(id+"outfar",tint(l.outfit,-.20))}</defs><g data-anatomy="adult-v2" data-outfit="${l.outfitStyle}" data-pose="${l.pose}" data-body-yaw="${yaw}" transform="translate(0 ${oy+(age==="child"&&l.shot!=="full"?45:0)}) scale(${fit*youthScale})">`;
+ // The paired camera draws both body/forearm silhouettes first, then shared prop and palms.
+ if(l.contactPass==="prop"||l.contactPass==="hands"){
+   const inner=l.contactPass==="prop"?positionedProp(l,id,prop,"hand",armFor(nearSide)[2],contact):arm(l,armFor(farSide),dark,true,hand,id,farSide,"hand",grip(farSide))+arm(l,armFor(nearSide),fill,false,hand,id,nearSide,"hand",grip(nearSide));
+   return s+`<g transform="scale(${bodyFlip} 1) rotate(${lean} 0 200)">${inner}</g></g>`;
+ }
  // Grounding shadow is drawn only for full framing, and anatomical height is independent of heads.
  if(l.shot==="full"&&!["jump","running"].includes(l.pose)){const a=legs[2],b=legs[5],bottom=Math.max(a[1],b[1])+23;s+=el((a[0]+b[0])/2,bottom,Math.max(39,Math.abs(a[0]-b[0])*.6+26),9,"#16192366")}
- s+=`<g transform="scale(${bodyFlip} 1) rotate(${lean} 0 200)">`+positionedProp(l,id,prop,"back",arms[5])+arm(l,armFor(farSide),dark,true,hand,id,farSide);
+ s+=`<g transform="scale(${bodyFlip} 1) rotate(${lean} 0 200)">`+positionedProp(l,id,prop,"back",arms[5])+arm(l,armFor(farSide),dark,true,hand,id,farSide,contactLayer?"arm":"all",grip(farSide));
  if(l.shot==="full"&&l.outfitStyle==="long-coat"){const flare=base.stride?66:24;s+=p(`M-62 200Q-78 308 ${-68-flare} 448L-50 428L-13 274L14 274L52 430L${70+flare*.38} 450Q80 318 62 200Z`,fill,INK,2.9)+p(`M-50 220Q-53 329 ${-48-flare*.5} 405M50 220Q51 327 ${53+flare*.2} 410`,"none",tint(l.outfit,.27),2)}
  if(l.shot==="full"){s+=leg(l,legFor(farSide),toe(farSide),dark,true)+leg(l,legFor(nearSide),toe(nearSide),fill,false)}
  // The torso silhouette covers the hip/shoulder joints, so limbs read as connected anatomy.
  const hx=bodyFlip*200*Math.sin(lean*Math.PI/180),hy=200*(1-Math.cos(lean*Math.PI/180)),headAt=inner=>`<g transform="translate(${hx} ${hy}) rotate(${lean*.1}) scale(${headScale})">${inner}</g>`;
  s=s.replace(/(<g transform="scale\(-?1 1\) rotate\([^"]*\)">)/,m=>headAt(renderHead({...l,hairLayer:"back"},id+"bk"))+m);
- s+=`<g transform="scale(${turnW} 1) skewY(${yaw*.085})">`+torso(l,fill,bodyW)+p("M-17 -9L-17 20Q0 38 17 20L17 -9Z",url(id+"skin"),INK,2.2)+"</g>";
+ s+=`<g transform="scale(${turnW} 1) skewY(${yaw*.085})">`+(l.pose==="walking-away"&&Math.abs(l.headYaw)>115?rearTorso(l,fill):base.oriented&&Math.abs(yaw)>=45?profileTorso(l,fill,bodyW):torso(l,fill,bodyW))+p("M-17 -9L-17 20Q0 38 17 20L17 -9Z",url(id+"skin"),INK,2.2)+"</g>";
  // Front shoulder and forearm overlap the torso, with hand/palm in the same pose.
- s+=positionedProp(l,id,prop,"hand",armFor(nearSide)[2])+arm(l,armFor(nearSide),fill,false,hand,id,nearSide);
+ if(contactLayer){
+  // Each holding forearm precedes the shared prop, then each palm overlaps its edge. This keeps the prop supported.
+  s+=arm(l,armFor(nearSide),fill,false,hand,id,nearSide,"arm",grip(nearSide));
+  if(l.contactPass!=="body")s+=positionedProp(l,id,prop,"hand",armFor(nearSide)[2],contact);
+  if(l.contactPass!=="body")s+=arm(l,armFor(farSide),dark,true,hand,id,farSide,"hand",grip(farSide))+arm(l,armFor(nearSide),fill,false,hand,id,nearSide,"hand",grip(nearSide));
+ }else s+=positionedProp(l,id,prop,"hand",armFor(nearSide)[2])+arm(l,armFor(nearSide),fill,false,hand,id,nearSide,"all",grip(nearSide));
  if(l.propSide==="back"&&["sheathed-sword","backpack"].includes(l.propStyle))s+=p("M-58 29L-47 25Q4 111 56 181L45 191Q-3 117 -58 29Z","#6d5a48",INK,1.7)+p("M-49 31L50 183","none","#a38b71",1.1);
  s+=positionedProp(l,id,prop,"hip",arms[5]);
  if(l.pose==="reading"&&l.propStyle==="none")s+=p("M-54 111Q-17 98 0 119Q17 98 54 111L46 151Q15 139 0 158Q-15 139 -46 151Z","#e8d7ad",INK,2.3)+p("M0 119V158 M-40 121L-11 128 M40 121L11 128","none","#968775",1.3);

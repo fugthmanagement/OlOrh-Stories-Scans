@@ -1,5 +1,5 @@
-import{renderFigure}from'./figure.js?v=1.14';
-import{hand}from'./art.js?v=1.14';
+import{renderFigure}from'./figure.js?v=1.15';
+import{hand}from'./art.js?v=1.15';
 // Background crowd chosen by a small forward uniform-cost GOAP, then drawn as flat inked extras.
 // Windows are [x, y, width, height]; y and height are fractions of panel height.
 const windows={school:[[457,.06,229,.35]],office:[[30,.06,320,.35],[370,.06,320,.35]],barracks:[[280,.08,160,.29]],
@@ -31,11 +31,20 @@ function person(x,y,k,pose,rand,era,outfits,id){const pick=a=>a[Math.floor(rand(
  const sc=k*.34,feet=y+112*k;
  return `<g data-extra="${l.outfitStyle}" transform="translate(${x.toFixed(1)} ${(feet-172*sc).toFixed(1)}) scale(${sc.toFixed(3)})">${renderFigure(l,id,hand)}</g>`}
 export function renderCrowd(panel,id){const bg=panel.background,h=panel.height,text=String(panel.sourceText||"");
- if(!open.includes(bg)&&!indoor.includes(bg))return "";if(/\b(alone|empty|deserted|no one|nobody|private|unoccupied|secret meeting)\b/i.test(text))return "";if(indoor.includes(bg)&&!windows[bg]&&!/\b(crowd|people|crew|workers|team|students|staff|guards|soldiers|patients)\b/i.test(text))return "";
+ if(!open.includes(bg)&&!indoor.includes(bg))return "";if(/\b(alone|empty|deserted|no one|nobody|private|unoccupied|secret meeting)\b/i.test(text))return "";if(indoor.includes(bg)&&panel.crowd!==true&&!/\b(crowd|people|crew|workers|team|students|staff|guards|soldiers|patients|attendees|classmates|colleagues)\b/i.test(text))return "";
  const facts=[open.includes(bg)?"public":"indoor"];if(windows[bg])facts.push("windows");if(/\b(alarm|scream|crowd|panic|gate|explo)/i.test(text))facts.push("alarm");
  const era=eraOf(panel),outfits=outfitsFor(panel,era);let uid=0;const plan=planCrowd(facts),rand=rng([bg,panel.sourceAnchor,panel.sourceStart,panel.sourceText,panel.cameraNote].join("|")),ground=plan.find(a=>a.gives==="ground");let s="";
  if(plan.some(a=>a.name==="windowWatchers"))windows[bg].forEach(([x,y,w,hh],i)=>{const n=w>150?3:1,c=id+"win"+i;s+=`<clipPath id="${c}"><rect x="${x}" y="${h*y}" width="${w}" height="${h*hh}"/></clipPath><g clip-path="url(#${c})">`;
   const k=Math.min(1,h*hh/75,w/48);for(let j=0;j<n;j++)s+=person(x+w*(j+.5)/n,h*(y+hh)-22*k,k,"stand",rand,era,outfits,id+"x"+uid++);s+="</g>"});
- if(ground){const row=(n,base,k,op)=>{let r="";for(let i=0;i<n;i++)r+=person((i+.2+rand()*.6)*720/n,h*base+rand()*14-112*k,k,ground.poses[Math.floor(rand()*ground.poses.length)],rand,era,outfits,id+"x"+uid++);return `<g opacity="${op}">${r}</g>`};
-  if(plan.some(a=>a.name==="farRow"))s+=row(ground.count,.6,.62,.75);s+=row(Math.ceil(ground.count*.6),.72,.95,1)}
+ if(ground){
+  const liveCast=(panel.layers||[]).filter(l=>l.type==="character");
+  const centers=[50,150,560,655],extras=[];for(let i=centers.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[centers[i],centers[j]]=[centers[j],centers[i]]}
+  const count=Math.min(ground.count+3,11);
+  for(let i=0;i<count;i++){
+   const cx=centers[Math.floor(rand()*centers.length)],deep=i<Math.ceil(count*.58),k=(deep?.35:.66)+rand()*(deep?.24:.30),feet=h*((deep?.59:.68)+rand()*(deep?.08:.10));
+   let x=cx+(rand()-.5)*95;if(liveCast.some(l=>Math.abs(l.x-x)<(deep?28:76)&&l.y+170*l.scale>feet-20)){if(i%2===0)continue;x=x<360?30+rand()*65:625+rand()*65;}
+   extras.push({x,feet,k,op:deep?.50:.82,pose:ground.poses[Math.floor(rand()*ground.poses.length)]});
+  }
+  extras.sort((a,b)=>a.feet-b.feet);for(const v of extras)s+=`<g opacity="${v.op}" data-crowd-depth="${v.k<.65?'far':'middle'}"><ellipse cx="${v.x.toFixed(1)}" cy="${v.feet.toFixed(1)}" rx="${(v.k*23).toFixed(1)}" ry="${(v.k*4).toFixed(1)}" fill="#203443" opacity=".45"/>${person(v.x,v.feet-112*v.k,v.k,v.pose,rand,era,outfits,id+"x"+uid++)}</g>`;
+ }
  return `<g data-crowd="${plan.map(a=>a.name).join(" ")}">${s}</g>`}

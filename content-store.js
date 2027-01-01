@@ -1,6 +1,6 @@
 // Offline content updates: fixed repository, data only, atomically activated in
 // their own IndexedDB database. This module never updates executable code or drafts.
-import{validManifest}from './reader-scroll-core.js?v=1.14';
+import{validManifest}from './reader-scroll-core.js?v=1.15';
 export const CONTENT_BASE='https://fugthmanagement.github.io/OlOrh-Stories-Scans/';
 export const INDEX_PATH='content-update.json';
 const MAX_BYTES=64*1024*1024,MAX_FILE=8*1024*1024,MAX_INDEX=512*1024,MAX_FILES=600;

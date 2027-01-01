@@ -46,7 +46,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
     await p.locator('#project-file').setInputFiles({name:'offline-draft.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...draft,title:'Imported local draft'}))});
     await p.waitForFunction(()=>document.querySelector('#title').value==='Imported local draft');
     await p.locator('.top nav [data-view=blueprints]').click();await p.waitForSelector('.blueprint-card svg');
-    assert.match(await p.locator('#blueprint-count').textContent(),/197 total/);
+    assert.match(await p.locator('#blueprint-count').textContent(),/230 total/);
     await p.locator('#goal-prompt').fill('Medieval blonde knight with a sword');await p.locator('#plan-goal').click();await p.waitForSelector('#goal-result [data-prop=sheathed-sword]');
     await p.locator('.top nav [data-view=story]').click();await p.waitForSelector('#story-reader-content svg');
     assert.equal(await p.locator('.story-comic-frame').count(),117);assert.ok(await p.locator('#story-reader-content svg').count()<=7);

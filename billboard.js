@@ -1,3 +1,4 @@
+import {plazaArchitecture,seeded} from "./cinematic-art.js?v=1.15";
 // Story scene: a giant screen mounted on a tower, with people on the pavement below watching it from behind.
 // What the screen shows comes from the page's own manuscript passage.
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
@@ -8,6 +9,10 @@ export function wantsBillboard(panel,text){if(!["city","street","void"].includes
  return ["news","timeline"].includes(panel.motif)||/\b(screens?|advertisement|billboard|broadcast|textbook)\b/i.test(text)}
 // The action is happening on the screen itself, so nobody from it stands in the street.
 export const onScreenOnly=text=>/\bon (one|the|another) screen\b/i.test(text);
+// Establishing shots of a public screen do not use the generic portrait layer as a foreground prop.
+// A genuinely named person is preserved only when the passage depicts that person in the street.
+export function shouldHideBillboardActor(layer,panel,text){if(!["character","hand"].includes(layer.type))return false;if(onScreenOnly(text)||layer.type==="hand")return true;const name=String(layer.name||"").trim();if(!name||/^(?:civilian|person|hunter|character|watcher|extra|figure|observer)\b/i.test(name))return true;return !String(text||"").toLocaleLowerCase().includes(name.toLocaleLowerCase());}
+
 export function screenContent(text){const t=String(text||""),lines=t.split(/\n/).map(x=>x.trim()).filter(Boolean);
  const caps=lines.filter(x=>x.length>6&&x.length<60&&/[A-Z]/.test(x)&&x===x.toUpperCase()&&!/^#/.test(x));
  if(caps.length)return{art:"text",lines:caps.slice(0,3)};
@@ -24,20 +29,21 @@ function screen(x,y,w,h,c){const cx=x+w/2;let s=r(x-14,y-14,w+28,h+28,"#14171f",
  const band=c.art!=="text",gap=band?26:Math.min(52,h/(c.lines.length+1));if(band)s+=r(x,y+h*.82,w,h*.18,"#0c1522");
  c.lines.forEach((t,i)=>{const size=Math.min(band?24:i?30:36,(w-30)/(t.length*.64)),ty=band?y+h*.91:y+h/2+(i-(c.lines.length-1)/2)*gap;s+=`<text x="${cx}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-weight="800" font-size="${size.toFixed(1)}" fill="#f2fbff">${esc(t)}</text>`});
  return s+p(`M${x+12} ${y+10}L${x+w*.34} ${y+10}L${x+12} ${y+h*.5}Z`,"#ffffff18","none",0)}
-const coats=["#5a6d8c","#8a5560","#5d7a68","#9a8060","#6f6a92","#3f4658"],hairs=["#1e1a22","#4a352b","#7a5a35","#6a6d78"],skins=["#caa087","#a97a5f","#8a5e48","#dcb59b"],legs=["#262733","#3b4562","#4d4238"];
-// Back view, head tipped up toward the screen. Local units: feet at y=0.
-function watcher(x,y,k,n){const coat=coats[(n*5)%6],hair=hairs[(n*3)%4],skin=skins[(n*7)%4],leg=legs[n%3],long=n%3===1,bag=n%4===0;
- return `<g data-watcher="1" transform="translate(${x} ${y}) scale(${k})"><ellipse rx="40" ry="8" fill="#000" opacity=".4"/>`+p("M-22 -92L-25 -8H-7L0 -74L7 -8H25L22 -92Z",leg)+p("M-27 -9h22v9h-26ZM5 -9h22l4 9H5Z","#17151b")+p("M-30 -168Q0 -184 30 -168L27 -86Q0 -79 -27 -86Z",coat)+p("M-30 -164Q-46 -130 -40 -88L-30 -90L-27 -136ZM30 -164Q46 -130 40 -88L30 -90L27 -136Z",coat)+`<circle cx="-35" cy="-82" r="6" fill="${skin}"/><circle cx="35" cy="-82" r="6" fill="${skin}"/>`+p("M0 -166V-90M-20 -108Q0 -101 20 -108","none","#00000055",2)+p("M-8 -186h16v14h-16Z",skin)+p(long?"M-22 -200Q-20 -232 0 -230Q20 -232 22 -200L26 -148Q0 -158 -26 -148Z":"M-20 -196Q-22 -228 0 -228Q22 -228 20 -196Q14 -178 0 -180Q-14 -178 -20 -196Z",hair)+p("M-12 -218Q0 -224 12 -216","none","#ffffff55",2)+(bag?p("M-18 -156Q0 -164 18 -156L20 -108Q0 -100 -20 -108Z","#2e3442"):"")+"</g>"}
-export function renderBillboard(panel,text){const h=panel.height,W=720,ground=h*.66,c=screenContent(text),seed=(Number(panel.sourceAnchor)||0)+(Number(panel.sourceStart)||0);
- let s=r(0,0,W,h,"#8fb2cc");
- [[-20,.16,150],[120,.08,120],[580,.12,170],[470,.22,120]].forEach(([x,top,w])=>{s+=r(x,h*top,w,ground-h*top,"#6d86a0","#33455c",3);for(let yy=h*top+18;yy<ground-30;yy+=34)for(let xx=x+14;xx<x+w-20;xx+=30)s+=r(xx,yy,16,20,"#b9d6e6")});
- s+=r(80,h*.13,560,ground-h*.13,"#465a73","#222f42",4)+screen(120,h*.2,480,h*.3,c);
- for(let x=110;x<600;x+=82)s+=r(x,h*.56,58,h*.1,"#8fb8cc","#222f42",3);
- s+=r(0,ground,W,h-ground,"#8b8c93")+r(0,h*.86,W,h*.14,"#474b57")+p(`M0 ${h*.86}H${W}`,"none","#d8d8d0",5);
- for(let i=0;i<6;i++)s+=r(i*130+20,h*.93,70,14,"#e8e4d8");
- const u=Math.min(1,h/700);
- for(let i=0;i<7;i++)s+=watcher(60+i*100+((seed+i*37)%34)-17,h*(.74+((i+seed)%3)*.015),.68*u,i+seed+3);
- for(let i=0;i<4;i++)s+=watcher(90+i*180+((seed+i*53)%60)-30,h*(.93+(i%2)*.03),1.05*u,i*2+seed);
+const coats=["#4a647d","#95676c","#56766d","#928464","#6b7598","#545b69","#d0b2a1"],hairs=["#28262c","#493a35","#806441","#697681"],skins=["#caa087","#a97a5f","#8a5e48","#dcb59b"],legs=["#2f3543","#49576a","#574f49"];
+// Back views differ by gesture, silhouette, hair, clothes and shoulder tilt, with grounded shadows.
+function watcher(x,y,k,n,turn=0,gesture="watch"){
+ const rnd=seeded(n),coat=coats[Math.floor(rnd()*coats.length)],hair=hairs[Math.floor(rnd()*hairs.length)],skin=skins[Math.floor(rnd()*skins.length)],leg=legs[Math.floor(rnd()*legs.length)],long=rnd()<.32,bag=rnd()<.33,wide=.83+rnd()*.27,lean=(rnd()-.5)*12,step=(rnd()-.5)*11;
+ const arms=gesture==="point"?p("M22 -162Q38 -159 45 -170L67 -201 59 -207 32 -185 24 -188Z",coat)+p("M58 -208q-3 -7 5 -10l11 -14 3 4 -7 18 -1 6Z",skin):gesture==="phone"?p("M22 -158Q42 -159 47 -135L64 -152 73 -145Q58 -116 40 -113L24 -139Z",coat)+p("M65 -154l14 -7 7 8 -10 12 -8 -4Z",skin)+r(75,-168,12,18,"#263d4e","#89a0b1",1,2):p("M24 -160Q43 -130 41 -91L30 -89 23 -132Z",coat)+`<ellipse cx="35" cy="-81" rx="5" ry="8" fill="${skin}"/>`;
+ let s=`<g data-watcher="1" data-watcher-gesture="${gesture}" transform="translate(${x} ${y}) rotate(${turn}) scale(${k*wide} ${k})"><ellipse rx="38" ry="7" fill="#213847" opacity=".36"/>`;
+ s+=p(`M-23 -91L${-27+step} -10L-9 -7L-2 -71L8 -8L${26-step} -10L24 -91Z`,leg,"#283a48",2)+p(`M${-29+step} -10h21l4 9h-26ZM6 -10h${21-step}l3 9H6Z`,"#263644","#293845",1.5)+p(`M-28 -166Q${lean} -181 28 -167L27 -85Q3 -79 -27 -86Z`,coat,"#314756",2.5)+p("M0 -164L-3 -89 23 -88 27 -155Z","#1e304333","none",0)+p("M-28 -163Q-44 -136 -39 -91L-29 -90L-22 -140Z",coat,"#324757",2)+`<ellipse cx="-35" cy="-82" rx="5" ry="7" fill="${skin}"/>`+arms;
+ s+=p("M-8 -185h16v14h-16Z",skin,"#574b43",1.3)+p(long?"M-22 -199Q-25 -235 1 -233Q28 -236 25 -199L30 -154 5 -163 -22 -150Z":"M-20 -194Q-24 -225 -3 -230Q18 -236 24 -205L20 -187Q11 -177 1 -178Q-16 -177 -20 -194Z",hair,"#283a48",2.1)+p("M-14 -218Q-2 -225 9 -217L16 -210","none","#b2b6b740",1.8)+p("M-23 -116Q0 -106 20 -115M-8 -168V-149","none","#27394577",1.5);
+ if(bag)s+=p("M-14 -159Q4 -169 18 -155L22 -110Q10 -105 -19 -111Z","#374958","#223846",2)+p("M-9 -157L-12 -113M12 -155L14 -111","none","#80949b",1.6);
+ return s+"</g>";
+}
+export function renderBillboard(panel,text){const h=panel.height,c=screenContent(text),seed=(Number(panel.sourceAnchor)||0)+(Number(panel.sourceStart)||0),rand=seeded(seed+"plaza");let s=plazaArchitecture(panel)+screen(123,h*.18,474,h*.32,c);
+ // Uneven groups, gaps, near/far variation. The watcher nearest camera is deliberately cropped only at bottom frame.
+ const u=Math.min(1.04,h/700),placements=[[-16,.825,.60,"watch"],[75,.78,.52,"point"],[128,.795,.55,"watch"],[202,.82,.58,"phone"],[310,.75,.43,"watch"],[358,.77,.46,"watch"],[523,.79,.51,"watch"],[563,.80,.50,"phone"],[638,.825,.60,"watch"],[116,.975,1.01,"watch"],[280,.915,.78,"point"],[450,.94,.88,"watch"],[680,1.02,1.12,"phone"]];
+ placements.sort((a,b)=>a[1]-b[1]).forEach(([x,d,k,gesture],i)=>{s+=watcher(x+(rand()-.5)*24,h*d,k*u*(.94+rand()*.12),seed+97*i,(rand()-.5)*5,gesture)});
  return `<g data-billboard="${c.art}">${s}</g>`}
 // A closed guild meeting room: wall screen and one long table. No passers-by and no classroom desks.
 export const wantsMeeting=(panel,text)=>panel.background==="office"&&(["conference","status","phone"].includes(panel.motif)||/\b(conference room|report|summit|second screen|ABSENT)\b/i.test(text));

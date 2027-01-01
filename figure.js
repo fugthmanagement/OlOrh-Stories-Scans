@@ -1,6 +1,6 @@
-import{renderPortrait}from"./portrait.js?v=1.14";
-import{toneLayer}from"./tone.js?v=1.14";
-import{renderAnatomy}from"./anatomy.js?v=1.14";
+import{renderPortrait}from"./portrait.js?v=1.15";
+import{toneLayer}from"./tone.js?v=1.15";
+import{renderAnatomy}from"./anatomy.js?v=1.15";
 // Original 2D vector rig. This is an illustrative pose library, not a physical anatomical model.
 const ink="#211e29",p=(d,f="none",s=ink,w=2)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,el=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>el(x,y,r,r,f,s,w),r=(x,y,w,h,f,s="none",sw=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${s}" stroke-width="${sw}"/>`;
 const shade=(h,f)=>"#"+[1,3,5].map(i=>{let n=parseInt(h.slice(i,i+2),16);return Math.max(0,Math.min(255,Math.round(f<0?n*(1+f):n+(255-n)*f))).toString(16).padStart(2,"0")}).join("");
@@ -84,8 +84,10 @@ function prop(l,id,where){let mode=l.propStyle;if(mode==="none"||!mode||l.propSi
 s+=`<g data-prop="${mode}" transform="translate(${gx} ${gy})">`;
 switch(mode){
 case"sheathed-sword":s+=`<g transform="rotate(${where==="back"?25:-30})">`+p("M-9 -117L9 -117L12 181Q8 192 0 197Q-8 191 -12 181Z","#3a3545","#201d25",2.5)+r(-9,-118,18,12,"#b6a06a",ink,1,2)+r(-7,148,14,17,"#b6a06a",ink,1,2)+r(-5,-155,10,37,"#71604b",ink,1.5,3)+p("M-20 -118Q0 -112 20 -118L20 -111L-20 -111Z","#d4b779",ink,1.5)+c(0,-159,7,"#d4b779",ink,1.3)+p("M-3 -151L4 -145L-3 -139L4 -133L-3 -127","none","#c4ad72",1.5)+"</g>";break;
-case"drawn-sword":s+=`<g transform="rotate(-33)">`+p("M-8 -170L0 -216L11 -170L8 -19H-8Z","#adf1ff","#4f90ba",3)+p("M0 -212V-21","none","#ffffff",5)+p("M-10 -12H10V25H-10Z","#425365",ink,2.5)+p("M-25 -16H25V-8H-25Z","#c2daea",ink,2)+p("M-11 25H11V32H-11Z","#89b6cc",ink,2)+"</g>";break;
-case"swaddled-infant":s+=p("M-50 -25Q-75 1 -18 35Q29 51 62 21Q66 -13 29 -28Z","#e3d9cc","#4d6371",3)+p("M-39 -11Q1 20 51 24M-32 24Q1 -6 39 -26","none","#899a9c",2)+el(-36,-19,23,24,"#bc947c",ink,2)+p("M-53 -23Q-35 -32 -19 -22M-44 -15q6 4 12 0","none","#413a43",1.7);break;
+case"drawn-sword":s+=`<g transform="rotate(${Number.isFinite(l.bladeAngle)?l.bladeAngle:-33})">`+p("M-8 -170L0 -216L11 -170L8 -19H-8Z","#adf1ff","#4f90ba",3)+p("M0 -212V-21","none","#ffffff",5)+p("M-10 -12H10V25H-10Z","#425365",ink,2.5)+p("M-25 -16H25V-8H-25Z","#c2daea",ink,2)+p("M-11 25H11V32H-11Z","#89b6cc",ink,2)+"</g>";break;
+case"swaddled-infant":s+=`<g data-contact-object="infant">`+p("M-55 -18Q-42 -45 -15 -23Q17 -37 51 -13Q75 6 55 29Q24 46 -12 32L-52 20Q-65 6 -55 -18Z","#e9e3d9","#626471",2.6)+p("M-16 -20Q19 -7 58 21Q28 38 -6 23L-28 8Z","#bcb9b3","none",0)+p("M-24 12Q2 -2 21 -23M-5 25Q23 10 48 -14M9 30Q40 17 57 18","none","#938f8f",1.7)+p("M-56 -18Q-50 -36 -32 -35Q-10 -34 -5 -17Q-7 3 -21 10Q-34 16 -49 8Q-61 -1 -56 -18Z","#d1a98f",ink,2)+p("M-54 -19Q-50 -33 -33 -35Q-49 -40 -60 -26Q-65 -13 -60 0Z","#b2aaa3","#6a6569",1.5)+p("M-48 -12q5 3 9 0M-29 -13q4 3 8 0M-35 -2q4 3 8 0","none","#625058",1.2)+p("M-45 -27q9 -7 14 -5","none","#98775f",1.4)+"</g>";break;
+case"key":s+=`<g data-contact-object="key">`+el(-8,-4,10,10,"none","#bca776",3)+p("M0 -1L20 13L31 12L25 6L30 1L20 0L3 -7Z","#e4c68a","#665b52",1.5)+p("M-2 -5L20 8","none","#fbefbe",1.4)+"</g>";break;
+case"parcel":s+=`<g data-contact-object="parcel">`+p("M-51 -42L9 -54L61 -36L56 48L-55 48Z","#c1a37f",ink,2.2)+p("M-51 -42L-2 -26L61 -36L9 -54Z","#dcc2a0",ink,1.7)+p("M-2 -26V48H-55L-51 -42Z","#ab8a66","none",0)+p("M-19 -48L27 -31V49H11V-28L-33 -45Z","#d9c3a3","#9e8464",1.5)+p("M33 18H47V32H33Z","#eee9db","#988774",1)+"</g>";break;
 case"book":s+=r(-21,-29,43,59,"#7d4945",ink,2.4,4)+r(-16,-24,34,48,"#d9ceab")+r(-15,-27,34,48,"#784944",ink,1.2,2)+p("M-7 -12H12 M-7 -5H12","none","#e0c58d",2);break;
 case"scroll":s+=r(-17,-32,34,64,"#e8d0a4",ink,2,4)+el(0,-31,17,5,"#bfa07b",ink,1.5)+el(0,31,17,5,"#d5b98f",ink,1.5)+r(-17,-2,34,5,"#a44742");break;
 case"backpack":case"satchel":s+=r(-35,-42,67,84,"#6d5141",ink,3,15)+r(-31,-24,59,25,shade("#6d5141",.22),ink,1.5,8)+r(-16,10,33,24,"#8f7352",ink,1.3,4)+r(-6,-14,12,10,"#d1b276",ink,1);break;

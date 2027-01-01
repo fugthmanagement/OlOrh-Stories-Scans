@@ -97,3 +97,12 @@
 #story-reader-view #story-illustration-tools[hidden]{display:none!important}
 #story-reader-view #story-illustration-tools button{min-height:39px;white-space:normal;flex:0 1 auto}
 @media(max-width:650px){#story-reader-view #story-illustration-tools{left:0;right:0;max-width:none;justify-content:stretch}#story-reader-view #story-illustration-tools button{flex:1;min-width:88px;min-height:43px}}
+
+/* Reader-only focus: the workspace header no longer consumes the mobile viewport. */
+@media(max-width:850px){body.story-reader-active .top{position:relative}body.story-reader-active #story-reader-view .story-pager{top:0}}
+body.story-focus-active .top{position:relative}
+#story-reader-view.story-focus .story-reader-header,#story-reader-view.story-focus .story-reader-controls,#story-reader-view.story-focus .story-pager,#story-reader-view.story-focus #story-reader-status{display:none}
+#story-reader-view.story-focus .story-comic-top,#story-reader-view.story-focus .story-page-source{display:none}
+#story-reader-view .story-focus-exit{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;z-index:8;min-height:44px;padding:8px 13px;border-radius:24px;background:#17212df2;color:#f2e1ac;border:1px solid #d0b56c;box-shadow:0 4px 16px #0007}
+#story-reader-view .story-focus-exit[hidden]{display:none!important}
+@media(max-width:650px){#story-reader-view .story-pager .story-mode button{padding:6px 7px}#story-reader-view .story-pager .story-mode{gap:3px}}

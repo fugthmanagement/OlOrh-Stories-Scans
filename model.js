@@ -1,12 +1,12 @@
-import{directStoryPanel,directedSceneIds}from"./story-scenes.js?v=1.14";
-import{setIds}from"./stage.js?v=1.14";
-import{anatomyIds}from"./anatomy-study.js?v=1.14";
-import{motifIds}from"./motifs.js?v=1.14";
-import{eras,genres,hairIds,poseIds,sceneIds,eyeIds,mouthIds,outfitIds,propIds,faceIds}from"./blueprints.js?v=1.14";
+import{directStoryPanel,directedSceneIds}from"./story-scenes.js?v=1.15";
+import{setIds}from"./stage.js?v=1.15";
+import{anatomyIds}from"./anatomy-study.js?v=1.15";
+import{motifIds}from"./motifs.js?v=1.15";
+import{eras,genres,hairIds,poseIds,sceneIds,eyeIds,mouthIds,outfitIds,propIds,faceIds}from"./blueprints.js?v=1.15";
 export const W=720, MAX_PAGES=60, MAX_PANELS=30, MAX_LAYERS=60;
 export const stories=[{id:"maelstory",title:"Mael Story / Cheon Ito Kabouke",genres:["Modern Fantasy","Hunter","System"]},{id:"beginning",title:"Beginning",genres:["Action","System","Hunter"]},{id:"worlds_after",title:"The World's After",genres:["Apocalypse","Worldbuilding","Hunter"]},{id:"constellations_daily_life",title:"Constellations Daily Life",genres:["Constellation","Slice of Life","Fantasy"]}];
 export const bgTypes=sceneIds;
-export const hairTypes=hairIds, expressions=["calm","angry","smile","shock","sad","closed","talking"], poses=poseIds, shots=["full","waist","portrait","close-up"], hands=["fist","open","point","grip","relaxed"];
+export const hairTypes=hairIds, expressions=["calm","angry","smile","shock","sad","closed","talking"], poses=poseIds, shots=["full","waist","portrait","close-up"], hands=["fist","open","point","grip","relaxed","support","pinch"];
 export const uid=()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+Date.now();
 export const clamp=(v,min,max,def=min)=>Number.isFinite(+v)?Math.max(min,Math.min(max,+v)):def;
 const list=(v,a,d=a[0])=>a.includes(v)?v:d, str=(v,n=300)=>typeof v==="string"?v.slice(0,n):"", col=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;

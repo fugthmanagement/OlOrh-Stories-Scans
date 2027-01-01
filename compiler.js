@@ -1,3 +1,4 @@
+import{inferInteraction,pairedActors}from"./pose-choreography.js?v=1.15";
 /**
  * OlOrh reusable manuscript-to-editable-vertical-storyboard compiler.
  * No external services, hardcoded chapter count, copyrighted references or generated plot.
@@ -149,26 +150,37 @@ function imageOrFigure(pid,span,scene,ctx,kind="source"){
  const resolveName=n=>{if(!n)return null;if(ctx.presets[n])return n;const k=known.find(x=>x.split(/\s+/)[0].toLowerCase()===n.toLowerCase());return k||n};
  const sp=resolveName(directSpeaker(text,known)), quoted=Boolean(speechParts(text).dialogue), found=characterFound(text,known);
  if(!found.length){for(const n of known){const token=n.split(/\s+/)[0];if(token.length>2&&new RegExp("\\b"+token.replace(/[^\p{L}\p{N}’'-]/gu,"")+"\\b","i").test(text)){found.push(n);break}}}
- if(sp&&!found.includes(sp))found.unshift(sp);
+ if(sp&&!found.includes(sp))found.unshift(sp);found.sort((a,b)=>{const ta=text.toLowerCase(),ia=ta.indexOf(a.toLowerCase()),ib=ta.indexOf(b.toLowerCase());return(ia<0?Infinity:ia)-(ib<0?Infinity:ib)});
  if(sp&&!ctx.presets[sp])ctx.presets[sp]=figureDefaults(sp,ctx.era,hash(sp),text);
- const matchActor=/\b(he|she|they|man|woman|child|boy|girl|student|teacher|officer|hunter|guard|doctor|nurse|scientist|worker|traveler|traveller|villager|reporter|mother|father|friend|person|people|survivor)\b/i.test(text);
+ const matchActor=/\b(he|she|they|man|woman|child|boy|girl|student|teacher|officer|hunter|guard|doctor|medic|nurse|scientist|worker|traveler|traveller|villager|reporter|mother|father|friend|person|people|survivor)\b/i.test(text);
  if(!found.length&&matchActor&&ctx.lastActor&&/\b(he|she|they)\b/i.test(text))found.push(ctx.lastActor);
  if(!found.length&&matchActor&&!/\bpeople\b/i.test(text)){
-  const role=text.match(/\b(doctor|nurse|teacher|student|officer|hunter|guard|scientist|worker|traveler|traveller|villager|reporter|mother|father|child|boy|girl|survivor|woman|man|person)\b/i)?.[1]||"Unnamed figure";
+  const role=text.match(/\b(doctor|medic|nurse|teacher|student|officer|hunter|guard|scientist|worker|traveler|traveller|villager|reporter|mother|father|child|boy|girl|survivor|woman|man|person)\b/i)?.[1]||"Unnamed figure";
   const label=role.charAt(0).toUpperCase()+role.slice(1);
   if(!ctx.presets[label])ctx.presets[label]=figureDefaults(label,ctx.era,hash(label),text);
   found.push(label)
  }
  if(found.length)ctx.lastActor=found[0];
- const p=poseOf(text), emotion=mood(text), H=Math.max(MIN_PANEL,Math.min(MAX_PANEL,span.text.length>220?850:quoted?740:p==="running"||p==="combat"?770:620));
+ const interaction=inferInteraction(text),p=interaction?.pose||poseOf(text), emotion=mood(text), H=Math.max(MIN_PANEL,Math.min(MAX_PANEL,span.text.length>220?850:quoted?740:p==="running"||p==="combat"?770:620));
  let layers=[];
  const human=!/\b(skyline|distant landscape|empty road|world map|status window|screen flashed|gate signal|alarm went|memorial stone)\b/i.test(text)||sp;
  const detail=/\b(hand|hands|finger|fingers|grasp|clutch|hilt|shaking hands)\b/i.test(text)&&!quoted;
- if(detail&&found.length){const c=ctx.presets[found[0]];layers.push({...common(id(pid,"hand"),"hand","Hand detail",W/2,H*.70,2.6),skin:c.skin,sleeve:c.outfit,gesture:/grip|clutch|hilt/.test(text)?"grip":"open"})}
- else if(human&&found.length){for (const [i,n] of found.slice(0,2).entries()){
-   const c=ctx.presets[n],two=found.length>1,action=p==="running"||p==="walking"||p==="combat",shot=action?"full":quoted?["portrait","waist","close-up"][seed%3]:["waist","full","portrait"][seed%3],x=two?(i?490:230):W/2+((seed%3)-1)*48,y=H*.66,s=shot==="full"?.66:shot==="close-up"?.97:1.0;
+ if(interaction?.formation&&found.length){
+  // Only place a second actor when the source explicitly names one or supplies a recipient role.
+  const fromOther=interaction.direction==="receive",recipientText=text.split(fromOther?/\bfrom\b/i:/\bto\b/i).slice(1).join(" "),recipientKnown=known.find(n=>n!==found[0]&&new RegExp("\\b"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(recipientText));
+  const recipientRole=recipientText.match(/\b(medic|doctor|nurse|mother|father|guard|officer|friend|merchant|teacher|student|worker|man|woman|boy|girl|child|person)\b/i)?.[1];
+  const recipientProper=recipientText.trim().match(/^(\p{Lu}[\p{L}’'-]{1,35}(?:\s+\p{Lu}[\p{L}’'-]{1,35}){0,2})\b/u)?.[1];
+  let g=found[0],r=recipientKnown||(recipientRole?recipientRole[0].toUpperCase()+recipientRole.slice(1):null)||(recipientProper&&!/^(The|A|An|This|That|Him|Her|Them|Me)$/i.test(recipientProper)?recipientProper:null);
+  if(r&&r!==g){
+   if(!ctx.presets[r])ctx.presets[r]=figureDefaults(r,ctx.era,hash(r),recipientText);
+   if(fromOther)[g,r]=[r,g];const pair=pairedActors(interaction.formation,{height:H,frame:interaction.frame,first:ctx.presets[g],second:ctx.presets[r]});layers.push(...pair.map((c,i)=>({...c,...common(id(pid,"pair",i),"character",c.name,c.x,c.y,c.scale)})))
+  }
+ }
+ if(!layers.length&&detail&&found.length&&!interaction){const c=ctx.presets[found[0]];layers.push({...common(id(pid,"hand"),"hand","Hand detail",W/2,H*.70,2.6),skin:c.skin,sleeve:c.outfit,gesture:/grip|clutch|hilt/.test(text)?"grip":"open"})}
+ else if(!layers.length&&human&&found.length){for (const [i,n] of found.slice(0,2).entries()){
+   const c=ctx.presets[n],two=found.length>1,action=p==="running"||p==="walking"||p==="combat",shot=interaction?.pose?"waist":action?"full":quoted?["portrait","waist","close-up"][seed%3]:["waist","full","portrait"][seed%3],x=two?(i?490:230):W/2+((seed%3)-1)*48,y=H*.66,s=shot==="full"?.66:shot==="close-up"?.97:1.0;
    const yaw=two?(i?-45:45):[-45,0,45,-90][seed%4],exp=quoted&&n===sp&&emotion==="calm"?"talking":emotion;
-   layers.push({...c,...common(id(pid,"char",i),"character",c.name,x,y,s),shot,pose:quoted&&p==="standing"?"speaking":p,expression:exp,headYaw:yaw,headPitch:/looked up|gazed up/i.test(text)?-18:/looked down/i.test(text)?18:0,bodyYaw:Math.round(yaw*.6),headRoll:0,eyeStyle:emotion==="sad"?"tearful":emotion==="shock"?"wide":"auto",mouthStyle:/split lip|bleeding lip/i.test(text)?"bleeding-lip":"auto",propSide:"hip",propStyle:/sword|blade|hilt/i.test(text)?"sheathed-sword":/book|read/i.test(text)?"book":/phone/i.test(text)?"phone":/tablet/i.test(text)?"tablet":c.propStyle})
+   layers.push({...c,...common(id(pid,"char",i),"character",c.name,x,y,s),shot,pose:quoted&&p==="standing"?"speaking":p,expression:exp,headYaw:yaw,headPitch:/looked up|gazed up/i.test(text)?-18:/looked down/i.test(text)?18:0,bodyYaw:Math.round(yaw*.6),headRoll:0,eyeStyle:emotion==="sad"?"tearful":emotion==="shock"?"wide":"auto",mouthStyle:/split lip|bleeding lip/i.test(text)?"bleeding-lip":"auto",propSide:interaction?.prop?"hand":"hip",propStyle:interaction?.prop||(/sword|blade|hilt/i.test(text)?"sheathed-sword":/book|read/i.test(text)?"book":/phone/i.test(text)?"phone":/tablet/i.test(text)?"tablet":c.propStyle)})
  }}
  if(!layers.length){
    // Original environmental staging uses renderer scene and motif. A non-figurative shot is valid.

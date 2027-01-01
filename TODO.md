@@ -1,3 +1,10 @@
+# Pose and composition patch — 1.9 (2027-01-01)
+- [x] Reusable handoff/contact choreography: baby, key, small and large objects; paired roles, rich pose and camera formations; grip, forearm support/occlusion, directional departure. Generic source compiler recognizes explicit recipients without inventing cast.
+- [x] Source-directed rescue/combat blocking, layered inverted-city and harbor environments, queen anatomy, readable effect placement, physical screen scenes and crowd variation.
+- [x] Mobile reader focus mode keeps the artwork unobstructed while preserving the fractional reading anchor.
+- [ ] Continue individual shot review, improve character linework, expressions, hair, natural hands and cinematic backgrounds. This remains editable procedural vector art; do not claim finished hand-painted manhwa.
+- [ ] Device-native testing with a real Android handset; retain draft backups and content-only GitHub update model.
+
 # OlOrh Studio — creator brief and to-do (read this first, next AI)
 
 ## What the creator is going for

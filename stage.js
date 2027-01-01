@@ -1,3 +1,4 @@
+import{pairedActors,inferInteraction}from"./pose-choreography.js?v=1.15";
 // Original overlayable set pieces and blocking formations; none of these are baked into a background.
 const part=(id,label,tags,note)=>({id,label,tags:["set","overlay",...tags],note});
 export const setPieces=[
@@ -24,6 +25,14 @@ part("bedroll","Camp bedroll",["hideout","camp","apocalypse"],"Rolled cloth and 
 ];
 export const setIds=setPieces.map(x=>x.id);
 export const formations=[
+{id:"infant-handover",label:"Baby handover · medium two-shot",tags:["all","formation","handover","infant","rescue","contact","camera"],note:"Two facing figures share one swaddled infant; both sets of hands support it."},
+{id:"infant-handover-detail",label:"Baby handover · close detail",tags:["all","formation","handover","infant","close-up","camera"],note:"Closer shoulder and hand composition, still editable."},
+{id:"key-handover",label:"Key / small object handover",tags:["all","formation","handover","small-object","key","contact","camera"],note:"Giver pinches the object; receiver opens a cupped hand at the contact."},
+{id:"parcel-handover",label:"Large parcel handover",tags:["all","formation","handover","large-object","parcel","contact"],note:"Both arms support the same object, with offset shoulders and hands."},
+{id:"parcel-handover-wide",label:"Large parcel handover · wide two-shot",tags:["all","formation","handover","parcel","wide","camera"],note:"Wide camera framing preserves shared hand contact."},
+{id:"over-shoulder",label:"Dialogue · over shoulder",tags:["all","formation","dialogue","over-shoulder","camera"],note:"Foreground rear-facing shoulder creates depth; far figure addresses them."},
+{id:"seated-duo",label:"Two people seated and conversing",tags:["all","formation","dialogue","seated","camera"],note:"Matched seats, turning faces, separate hands."},
+{id:"assisted-walk",label:"Support an injured person",tags:["all","formation","rescue","support","walking","camera"],note:"Two figures lean together with shoulder support; not a clinical patient-lifting technique."},
 {id:"dialogue-duo",label:"Two-person dialogue",tags:["formation","dialogue","two","facing"],note:"Opposing gaze and asymmetric waist framing."},
 {id:"confrontation",label:"Two-person confrontation",tags:["formation","action","two","facing"],note:"Opposing bodies and open negative space."},
 {id:"walking-duo",label:"Walking conversation",tags:["formation","two","walking","dialogue"],note:"Two different strides with turned heads."},
@@ -65,8 +74,16 @@ case"bedroll":s+=R(-82,-24,164,53,f,"#4a4146",3,18)+E(-73,2,24,27,a,"#4a4146",2)
 default:s+=R(-25,-25,50,50,f,a,2,6)}
 return `<g data-set-piece="${type}">${s}</g>`}
 const matches=[["sect-hall",/\b(sect hall|faction hall|disciples|sect leader)\b/i],["sect-courtyard",/\b(sect|murim courtyard|martial sect)\b/i],["bandit-hideout",/\b(bandit|hideout|gang hideout|faction hideout)\b/i],["guild-office",/\b(guild|hunter headquarters|guild office)\b/i],["throne-hall",/\b(throne|royal audience)\b/i],["war-camp",/\b(camp|war camp)\b/i],["command-center",/\b(command center|command centre|futuristic faction)\b/i]];
-export function inferStage(input,genre){let q=String(input||""),kit=matches.find(([,r])=>r.test(q))?.[0]||null;let f=/\b(leader and disciples|disciples|sect council|audience)\b/i.test(q)?"leader-audience":/\b(4 characters|four (?:people|characters|figures|characters together)|lineup)\b/i.test(q)?"lineup":/\b(3 characters|three (?:people|characters|figures|characters together)|meeting|council)\b/i.test(q)?"council":/\b(sparring|duel|two fighting|two combatants)\b/i.test(q)?"sparring":/\b(walking together|walking duo|two people walking)\b/i.test(q)?"walking-duo":/\b(confrontation|face off|two rivals|facing each other)\b/i.test(q)?"confrontation":/\b(two characters|two people|dialogue|conversation|talking together|two talking)\b/i.test(q)?"dialogue-duo":null;if(!f&&kit&&/\b(faction|group|sect|guild)\b/i.test(q))f="council";if(kit&&genre==="science-fiction"&&kit!=="command-center"&&!/\bhideout\b/i.test(q))kit="command-center";return f||kit?{formation:f,kit}:null}
-export function formationActors(id,base={}){base=Object.fromEntries(["era","genre","render","styleProfile","role","skin","hair","eyes","outfit","accent","hairStyle","outfitStyle","expression","faceShape","eyeStyle","mouthStyle","headPitch","headRoll","bodyBuild","ageGroup","beard"].filter(k=>base[k]!==undefined).map(k=>[k,base[k]]));let positions={
+export function inferStage(input,genre){let q=String(input||""),kit=matches.find(([,r])=>r.test(q))?.[0]||null;const interaction=inferInteraction(q);let f=interaction?.formation?(interaction.formation==="infant-handover"&&interaction.frame==="detail"?"infant-handover-detail":interaction.formation==="parcel-handover"&&interaction.frame==="wide"?"parcel-handover-wide":interaction.formation):/\b(over.shoulder|from behind shoulder)\b/i.test(q)?"over-shoulder":/\b(seated together|both seated|two people seated)\b/i.test(q)?"seated-duo":/\b(support(?:s|ing)? (?:an? )?injured person|assisted walk)\b/i.test(q)?"assisted-walk":/\b(leader and disciples|disciples|sect council|audience)\b/i.test(q)?"leader-audience":/\b(4 characters|four (?:people|characters|figures|characters together)|lineup)\b/i.test(q)?"lineup":/\b(3 characters|three (?:people|characters|figures|characters together)|meeting|council)\b/i.test(q)?"council":/\b(sparring|duel|two fighting|two combatants)\b/i.test(q)?"sparring":/\b(walking together|walking duo|two people walking)\b/i.test(q)?"walking-duo":/\b(confrontation|face off|two rivals|facing each other)\b/i.test(q)?"confrontation":/\b(two characters|two people|dialogue|conversation|talking together|two talking)\b/i.test(q)?"dialogue-duo":null;if(!f&&kit&&/\b(faction|group|sect|guild)\b/i.test(q))f="council";if(kit&&genre==="science-fiction"&&kit!=="command-center"&&!/\bhideout\b/i.test(q))kit="command-center";return f||kit?{formation:f,kit}:null}
+export function formationActors(id,base={},options={}){base=Object.fromEntries(["era","genre","render","styleProfile","role","skin","hair","eyes","outfit","accent","hairStyle","outfitStyle","expression","faceShape","eyeStyle","mouthStyle","headPitch","headRoll","bodyBuild","ageGroup","beard"].filter(k=>base[k]!==undefined).map(k=>[k,base[k]]));const pairId=id.replace(/-(detail|wide)$/,""),frame=id.endsWith("-detail")?"detail":id.endsWith("-wide")?"wide":"medium";
+if(["infant-handover","key-handover","parcel-handover"].includes(pairId)){
+ const first={...base,name:"Giver",skin:base.skin||"#bd8b70",outfit:base.outfit||"#354a63",hairStyle:base.hairStyle||"two-block"},second={...base,name:"Receiver",skin:"#b8886a",outfit:"#b5c2bf",accent:"#41596a",hairStyle:"short",outfitStyle:"casual"};
+ return pairedActors(pairId,{frame,first,second,height:options.height||650});
+}
+let positions={
+"over-shoulder":[[482,370,.86,-45,-25,"speaking","waist"],[155,465,1.44,166,-32,"relaxed","waist"]],
+"seated-duo":[[217,360,1.05,54,38,"seated-forward","full"],[503,360,1.02,-54,-38,"seated-forward","full"]],
+"assisted-walk":[[233,347,1.13,48,40,"support-injured","full"],[400,353,1.12,-33,-24,"lean-assisted","full"]],
 "dialogue-duo":[[210,365,1.18,45,25,"speaking","waist"],[510,380,1.1,-45,-25,"standing","waist"]],
 "confrontation":[[205,348,1.2,45,35,"guard","full"],[515,348,1.2,-45,-35,"guard","full"]],
 "walking-duo":[[212,345,1.16,35,32,"walking","full"],[505,351,1.08,-30,24,"walking","full"]],
