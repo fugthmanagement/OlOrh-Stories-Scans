@@ -1,0 +1,168 @@
+// Character tool: anatomy, poses, faces and first-person hands. Used by reader, editor and exports.
+const P=(d,fill='none',stroke='#0b0e16',w=1.4,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const f=n=>Math.round(n*10)/10;
+const okColor=(c,d)=>/^#[a-f\d]{6}$/i.test(c||'')?c:d;
+export const mix=(c,to,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-t)+parseInt(to.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+
+// Joints: elbow, hand for far (L) and near (R) arm; knee, ankle for far and near leg.
+// Feet rest on y=160. The figure faces right; "facing:left" mirrors it.
+const pose=(aL,aR,lL,lR,o={})=>({aL,aR,lL,lR,lean:0,hip:0,drop:0,...o});
+export const RIG={
+ Stand:pose([[-27,2],[-29,36]],[[29,2],[32,36]],[[-14,104],[-19,160]],[[15,104],[21,160]]),
+ Walk:pose([[-20,2],[-8,34]],[[22,1],[16,34]],[[-18,103],[-38,157]],[[22,100],[29,160]],{lean:4}),
+ 'Walk step':pose([[-31,0],[-40,30]],[[32,0],[42,27]],[[2,102],[-14,148]],[[12,106],[12,160]],{lean:5}),
+ Run:pose([[-40,-8],[-36,-36]],[[34,6],[54,-14]],[[-34,94],[-66,122]],[[34,88],[30,152]],{lean:19}),
+ Sprint:pose([[-46,-22],[-68,-8]],[[40,-4],[52,-34]],[[-42,88],[-82,108]],[[44,78],[48,140]],{lean:30,drop:6}),
+ Guard:pose([[-18,8],[8,-18]],[[34,6],[42,-26]],[[-34,104],[-48,160]],[[32,100],[42,160]],{drop:12,lean:5}),
+ Draw:pose([[-24,14],[-2,30]],[[30,12],[6,34]],[[-34,104],[-50,160]],[[36,98],[44,160]],{drop:16,lean:14}),
+ Slash:pose([[-42,-2],[-66,14]],[[38,-30],[72,-46]],[[-40,100],[-66,160]],[[44,94],[48,160]],{drop:18,lean:15}),
+ 'Sword high':pose([[-4,-58],[10,-84]],[[34,-62],[20,-88]],[[-26,104],[-38,160]],[[28,102],[38,160]],{drop:8,lean:-4}),
+ Punch:pose([[-36,6],[-24,-8]],[[50,-20],[88,-26]],[[-36,102],[-58,160]],[[38,98],[42,160]],{drop:14,lean:16}),
+ 'Palm strike':pose([[-36,10],[-40,34]],[[46,-28],[76,-38]],[[-40,100],[-68,160]],[[40,94],[46,160]],{drop:18,lean:12}),
+ Block:pose([[-6,-14],[22,-46]],[[42,-16],[24,-52]],[[-30,104],[-46,160]],[[28,102],[36,160]],{drop:12,lean:-8}),
+ 'High kick':pose([[-42,-6],[-60,14]],[[26,6],[38,-22]],[[-8,106],[-18,160]],[[52,46],[98,12]],{lean:-22}),
+ 'Low sweep':pose([[-40,14],[-54,44]],[[34,22],[40,56]],[[-36,92],[-14,140]],[[48,96],[94,154]],{drop:50,lean:18}),
+ 'Flying kick':pose([[-44,-26],[-68,-34]],[[36,-2],[58,-20]],[[-24,94],[-56,80]],[[46,66],[92,72]],{lean:-10,drop:-14}),
+ Jump:pose([[-40,-36],[-50,-66]],[[40,-34],[52,-64]],[[-36,80],[-24,122]],[[34,72],[40,116]],{drop:-22}),
+ 'Knocked back':pose([[-18,-40],[-6,-68]],[[46,-22],[66,-48]],[[10,96],[42,128]],[[36,88],[76,108]],{lean:-36,drop:6}),
+ Stagger:pose([[-30,12],[-26,46]],[[14,14],[2,6]],[[-10,106],[-40,158]],[[30,102],[22,160]],{lean:17,drop:12}),
+ Kneel:pose([[-26,28],[-10,58]],[[32,22],[30,56]],[[-26,152],[-68,158]],[[40,106],[38,160]],{drop:52,lean:8}),
+ Bow:pose([[-8,2],[22,2]],[[32,-2],[26,-2]],[[-14,106],[-19,160]],[[14,106],[19,160]],{lean:32}),
+ 'Arms crossed':pose([[-27,10],[14,2]],[[27,14],[-14,8]],[[-18,104],[-26,160]],[[18,104],[27,160]]),
+ 'Look back':pose([[-24,4],[-22,38]],[[28,2],[34,34]],[[-18,104],[-28,158]],[[16,104],[22,160]],{lean:-3})
+};
+export const POSES=Object.keys(RIG);
+export const EXPRESSIONS=['calm','angry','grit','shout','smirk','shocked','tired','tears','closed'];
+
+function segment(a,b,wa,wb,fill,line){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+ const pt=(p,w,s)=>`${f(p[0]+nx*w/2*s)} ${f(p[1]+ny*w/2*s)}`,mid=[a[0]+dx*.45,a[1]+dy*.45],mw=(wa+wb)/2*1.12;
+ let out=P(`M${pt(a,wa,1)}Q${pt(mid,mw,1)} ${pt(b,wb,1)}L${pt(b,wb,-1)}Q${pt(mid,mw,-1)} ${pt(a,wa,-1)}Z`,fill,line,1.6);
+ out+=P(`M${pt(a,wa*.7,-1)}Q${pt(mid,mw*.75,-1)} ${pt(b,wb*.7,-1)}L${pt(b,wb,-1)}Q${pt(mid,mw,-1)} ${pt(a,wa,-1)}Z`,'#05070d','none',0,'opacity=".42"');
+ out+=P(`M${pt(a,wa*.72,1)}Q${pt(mid,mw*.74,1)} ${pt(b,wb*.72,1)}`,'none','#a9c4e8',.9,'opacity=".5"');
+ for(const t of [.24,.62,.8]){const c=[a[0]+dx*t,a[1]+dy*t],w=wa+(wb-wa)*t;out+=P(`M${pt(c,w*.9,-1)}q${f(dx*.07+nx*w*.4)} ${f(dy*.07+ny*w*.4)} ${f(dx*.14+nx*w*.55)} ${f(dy*.14+ny*w*.55)}`,'none','#05070d',1.1,'opacity=".7"')}
+ return out}
+const joint=(p,r,fill)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}"/>`;
+
+function hand(p,prev,skin,open){const ang=Math.atan2(p[1]-prev[1],p[0]-prev[0])*180/Math.PI;
+ let s=`<g transform="translate(${p[0]} ${p[1]}) rotate(${f(ang)})">`;
+ if(open){s+=P('M-3 -7L6 -9 12 -10 19 -9 13 -6 22 -5 22 -2 14 -2 23 0 22 3 13 2 20 5 18 7 8 7 -3 6Z',skin,'#241a1c',1.1)+P('M1 -6q3 -8 9 -9q1 3 -3 5l-1 4',skin,'#241a1c',1)}
+ else{s+=P('M-3 -7L6 -8 12 -6 13 5 8 8 -3 6Z',skin,'#241a1c',1.2)+P('M7 -7l1 13M10 -6l1 10M-1 -3q6 1 5 7','none','#5a3a36',.8)}
+ return s+'</g>'}
+function boot(k,a,color,trim){const air=a[1]<150;const ang=air?Math.atan2(a[1]-k[1],a[0]-k[0])*180/Math.PI-90:0;
+ return `<g transform="translate(${a[0]} ${a[1]}) rotate(${f(ang)})">`+P('M-8 -17L8 -17 9 -3 19 0Q24 2 22 6L-7 7Q-11 2 -9 -5Z',color,'#06080e',1.6)+P('M-8 -17H8M-8 -11L8 -8','none',trim,1.8)+P('M-7 5L21 4','none','#8a93a8',.9,'opacity=".7"')+'</g>'}
+
+// Tapered hair lock: root, curve control, tip.
+const lock=(x,y,cx,cy,tx,ty,w,fill,line='#05070d')=>P(`M${f(x-w)} ${f(y)}Q${f(cx-w*.7)} ${f(cy)} ${f(tx)} ${f(ty)}Q${f(cx+w*.7)} ${f(cy+2)} ${f(x+w)} ${f(y)}Z`,fill,line,.7);
+const strand=(x,y,cx,cy,tx,ty,color,w=.55,o=.85)=>P(`M${x} ${y}Q${cx} ${cy} ${tx} ${ty}`,'none',color,w,`opacity="${o}"`);
+
+// Head is drawn around (0,0): crown at -30, chin at 28.
+export function head(a,r,{back=false}={}){
+ const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),elder=a.face%4===1,narrow=a.face%4===2,scar=a.face%4===3;
+ const ex=EXPRESSIONS.includes(a.expression)?a.expression:elder?'calm':'calm';
+ const rim=elder?'#ffffff':'#6f93c9',shade=mix(skin,'#4a2430',.45),long=a.hairStyle!=='short';
+ let s='';
+ // hair mass behind the head
+ if(long)for(let i=0;i<22;i++){const side=i%2?1:-1,x=side*(9+r()*15),len=(elder?70:38)+r()*(elder?34:26),out=side*(24+r()*22);s+=lock(x,-14,out,len*.25,out*(.7+r()*.8)-8,len,4+r()*3,i%3?hair:mix(hair,'#000000',.22));if(i%2)s+=strand(x,-8,out*.85,len*.25,out-8,len*.86,rim,.5,.6)}
+ if(a.hairStyle==='tied'){for(let i=0;i<11;i++)s+=lock(0,-41,-14+i*2.8+(r()-.5)*8,-62-r()*8,-30+i*6+(r()-.5)*10,-46+Math.abs(i-5)*2+r()*14,3.2+r()*2,hair);s+=P('M-7 -42q7 -5 14 0l-1 7q-6 -4 -12 0Z','#8d2f2c','#14070a',1.2)}
+ if(back){s+=P('M-23 -6Q-27 -36 0 -37Q28 -36 24 -4Q22 18 0 22Q-21 18 -23 -6Z',hair,'#05070d',1.3);for(let i=0;i<26;i++){const x=-22+i*1.75;s+=lock(x*.5,-32,x*1.15,-8,x*1.3+(r()-.5)*10,12+r()*22,3,i%4?hair:mix(hair,'#000000',.25));if(i%2)s+=strand(x*.45,-30,x,-10,x*1.2,12+r()*14,rim,.5,.6)}return s}
+ s+=P('M-19 -3q-9 -6 -7 6q2 8 8 7M20 -3q8 -6 6 6q-2 8 -8 7',skin,'#241a1c',1.1);
+ const chin=narrow?29:27,jaw=elder?19:narrow?15:17.5;
+ s+=P(`M-20 -17Q-21 -31 1 -31Q23 -31 21 -15L20 3L${jaw} 14L6 ${chin}L-2 ${chin}L${-jaw} 13L-20 2Z`,skin,'#1c1216',1.35);
+ // cel shadows: fringe, cheek, jaw
+ s+=P(`M-20 -17Q-14 -8 -8 -11L-4 -5 2 -12 7 -6 12 -12 17 -7 21 -12L21 -24 -20 -24Z`,shade,'none',0,'opacity=".62"');
+ s+=P(`M21 -10L20 3 ${jaw} 14 6 ${chin} 2 ${chin} 12 12 15 1Z`,shade,'none',0,'opacity=".55"')+P(`M-20 1L${-jaw} 13 -10 19 -15 6Z`,shade,'none',0,'opacity=".3"');
+ const angry=ex==='angry'||ex==='grit'||ex==='shout',wide=ex==='shocked',shut=ex==='closed',heavy=ex==='tired'||ex==='tears'||ex==='smirk'||elder;
+ for(const i of [-1,1]){const X=v=>f(i*v+.8),bi=angry?-4:wide?-13:ex==='tears'||ex==='tired'?-12:-9.5,bo=angry?-12:wide?-13.5:ex==='tears'?-8:-11;
+  s+=P(`M${X(2.6)} ${bi}L${X(10)} ${f((bi+bo)/2-1.8)}L${X(17.5)} ${bo}L${X(16.5)} ${bo+1.6}L${X(9.5)} ${f((bi+bo)/2+1.2)}L${X(3.2)} ${bi+2.4}Z`,elder?'#e9e9ee':'#0b0d15',elder?'#6d6a70':'#05070d',.6);
+  if(angry)s+=strand(X(1.2),-9,X(2),-5,X(2.8),-2,'#5a3436',.75);
+  if(shut){s+=P(`M${X(4)} -2Q${X(9)} 1 ${X(16)} -3`,'none','#0b0d15',1.6);continue}
+  const top=wide?-7.5:angry?-4.6:heavy?-3.4:-5.4,low=wide?2.6:1.2;
+  s+=P(`M${X(3.8)} -1Q${X(8)} ${top} ${X(16.6)} ${f(top+1.4)}Q${X(13.5)} ${low+.8} ${X(8)} ${low}Q${X(5)} .6 ${X(3.8)} -1Z`,elder?'#8d858b':'#f4efe9','none',0);
+  const iy=f((top+low)/2+.1),iris=wide?1.5:2.25;
+  s+=`<circle cx="${X(9.4)}" cy="${iy}" r="${iris}" fill="${elder?'#e4483c':'#4a2a22'}"/><circle cx="${X(9.4)}" cy="${iy}" r="${f(iris*.5)}" fill="${elder?'#ffd8c8':'#07070b'}"/><circle cx="${f(+X(9.4)-.8)}" cy="${f(+iy-.9)}" r=".65" fill="#fff"/>`;
+  s+=P(`M${X(3.4)} -.6Q${X(7.5)} ${top-.6} ${X(16.8)} ${top+1}L${X(19)} ${top-.4}L${X(16.6)} ${top+2.6}Q${X(9)} ${top+1.1} ${X(3.4)} -.6Z`,'#090a11','#090a11',.9);
+  s+=strand(X(6),low+.7,X(10),low+1.6,X(14.5),low,'#3a2226',.7)+strand(X(5),low+3.4,X(9),low+5.4,X(15),low+2.4,'#6a4240',.55,heavy?.95:.5);
+  if(ex==='tears')s+=P(`M${X(12)} 2q${i*1.6} 7 0 13q${-i*.4} 4 ${i*1.2} 6`,'none','#dff2ff',1.7,'opacity=".9"')+`<circle cx="${X(13)}" cy="22" r="1.7" fill="#e8f6ff"/>`;
+ }
+ s+=P('M3 -6L2 4 -1 8.5 2.4 10 5.4 8.8','none','#3a2026',1)+P('M3 -5L6 7 5.4 8.8 2.4 10 3 5Z',shade,'none',0,'opacity=".8"');
+ const m=ex==='tears'?'grit':ex;
+ if(m==='shout')s+=P('M-7.5 14Q1 11 10 14L7 23Q1 27 -5 23Z','#3b0d13','#12070a',1.3)+P('M-6 14.4Q1 12.6 8.6 14.4L7.8 16.8H-5Z','#f6f1e8','none',0)+P('M-4 22.5Q1 19.5 6 22.5Q1 25.5 -4 22.5Z','#a4484c','none',0);
+ else if(m==='grit'){s+=P('M-9 14.5Q1 12.4 11 14.5L9 19.5Q1 22 -7 19.5Z','#f3eee3','#12070a',1.3)+P('M-8 17H10M-4.5 14V20M-.5 13.6V20.6M3.5 13.6V20.6M7 14V20','none','#574448',.5)}
+ else if(m==='shocked')s+=P('M-3.5 15q4.5 -3 9 0q-.5 7 -4.5 7t-4.5 -7Z','#3b0d13','#12070a',1);
+ else if(m==='smirk')s+=P('M-6 17.5Q2 18.5 10 13.5','none','#2a1015',1.4)+strand(10,13.5,11.5,12.5,12,14.5,'#2a1015',.8);
+ else if(m==='angry')s+=P('M-6 18Q1 14.5 9 17.5','none','#2a1015',1.5)+strand(-2,21,1,20,5,21,'#6a4240',.8);
+ else s+=P('M-5.5 16.8Q1 17.6 8 16.4','none','#2a1015',1.3)+strand(-2,20,1,21,5,20,'#6a4240',.8);
+ for(let i=0;i<4;i++)s+=strand(-16+i*1.6,4+i*.5,-15+i*1.6,6+i*.5,-14+i*1.6,8+i*.5,'#5a3436',.45,.65)+strand(11+i*1.2,3-i*.15,12+i*1.2,5,12.8+i*1.2,7,'#5a3436',.45,.65);
+ if(elder){for(let i=0;i<3;i++)s+=strand(-11,-21+i*3,1,-23+i*3,13,-21+i*3,'#5a3a38',.6,.8);s+=strand(-6,7,-10,12,-11,19,'#4a2c2e',.9)+strand(9,7,13,12,14,19,'#4a2c2e',.9);
+  s+=P('M-9 13Q1 8.5 11 13L15 22Q8 15 1 15.5Q-7 15 -13 22Z',hair,'#55565f',.6);for(let i=0;i<12;i++){const x=-14+r()*30,y=23+r()*4;s+=strand(f(x),f(y),f(x+(r()-.5)*5),f(y+4),f(x+(r()-.5)*6),f(y+6+r()*6),i%3?'#f2f2f5':'#9b9ea8',.8,.9)}}
+ if(scar)s+=P('M8 -17L15 15','none','#a8453f',1.5)+P('M8.5 -8l5 -2M10 1l5 -2M12 9l4 -1','none','#a8453f',.7);
+ if(a.wounded){s+=P('M-20 -14q6 2 7 9q-2 7 1 14q-7 -4 -8 -12Z','#7d1216','none',0,'opacity=".75"')+P('M9 6q5 2 5 7l-5 -1Z','#8d161a','none',0,'opacity=".8"')+P('M-11 -14q2 10 -1 16q-1 6 1 10','none','#8d161a',1.5);for(let i=0;i<20;i++)s+=`<circle cx="${f(-16+r()*32)}" cy="${f(-6+r()*28)}" r="${f(.3+r()*.9)}" fill="#7d1216" opacity=".8"/>`}
+ // front hair: swept spikes over the forehead
+ if(elder){for(let i=0;i<20;i++){const side=i%2?1:-1,x=side*(1+r()*6);s+=lock(x,-31,side*(20+r()*9),-18,side*(20+r()*18),10+r()*50,3+r()*2.5,hair,'#6c6e7a')}for(let i=0;i<14;i++){const side=i%2?1:-1;s+=strand(side*2,-31,f(side*(18+r()*14)),-14,f(side*(22+r()*30)),f(14+r()*55),'#ffffff',.6)}s+=lock(-2,-31,-9,-16,-7+r()*4,6,2.4,hair,'#6c6e7a')}
+ else{s+=P('M-22 -8Q-27 -38 2 -39Q28 -37 23 -8L18 -22Q4 -30 -14 -21Z',hair,'#05070d',1.1);
+  const bangs=[[-17,-27,-27,-12,-27,9],[-12,-31,-19,-18,-15,-2],[-6,-33,-12,-20,-6,-7],[-1,-33,0,-18,4,3],[4,-33,8,-22,11,-10],[9,-31,17,-22,17,-8],[15,-28,27,-16,25,12],[-19,-22,-29,-6,-23,17],[19,-22,27,-6,30,6]];
+  for(const [x,y,cx,cy,tx,ty] of bangs){const j=(r()-.5)*4;s+=lock(x,y,cx,cy,tx+j,ty+j,4.2,hair)+strand(x-1,y+2,cx-1.5,cy,tx+j,ty+j-2,rim,.6,.75)}
+  for(let i=0;i<10;i++){const x=-18+i*4;s+=lock(x*.6,-34,x*1.3,-44-r()*5,x*1.75+(r()-.5)*8,-37+r()*16,3,hair)}
+ }
+ return s}
+
+function weapon(p,angle,era,drawn,trim){const len=drawn?96:78,blade=!drawn?'#1c212d':era==='future'?'#9ffdf0':era==='modern'?'#69727e':'#dfe8f2';
+ let s=`<g transform="translate(${p[0]} ${p[1]}) rotate(${angle})">`+P('M-2.6 -8H2.6V13H-2.6Z','#3a2326','#06080e',1.2)+P('M-8 -11H8L6 -7H-6Z',trim,'#06080e',1.1)+P('M-1 13q-6 9 -2 18M1 13q4 10 1 16','none','#a8363a',1.6);
+ if(era==='modern')s+=P(`M-3 -11V${-len*.72}Q0 ${-len*.76} 3 ${-len*.72}V-11Z`,blade,'#06080e',1.2);
+ else{s+=P(`M-3.8 -11L-3.2 ${-len}L0 ${-len-13}L3.2 ${-len}L3.8 -11Z`,blade,'#06080e',1.3);if(drawn)s+=P(`M0 -14V${-len-6}`,'none','#7890ad',1)+P(`M-2.4 -16V${-len}`,'none','#ffffff',1,'opacity=".9"');else s+=P(`M-3.6 -22H3.6M-3.4 ${-len+10}H3.4`,'none',trim,2.4)}
+ return s+'</g>'}
+const BLADE={Slash:58,'Sword high':-52,Guard:-28,Draw:74,Block:-58,Run:118,Sprint:-104,Stand:148,Walk:150,Punch:130};
+
+export function figure(a,era,r){
+ const R=RIG[a.pose]||RIG.Stand,cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=okColor(a.skin,'#d2a88e'),back=a.view==='back';
+ const scale=+a.scale||1,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
+ const ancient=era==='ancient'||era==='medieval';
+ let out=`<g transform="translate(${+a.x||360} ${+a.y||380}) scale(${f(scale*turn*100)/100} ${scale})">`;
+ if(a.art&&/^data:image\/png;base64,[\w+/=]+$/.test(a.art))return out+`<image href="${a.art}" x="-100" y="-110" width="200" height="290"/></g>`;
+ const air=a.pose==='Jump'||a.pose==='Flying kick';
+ if(a.shot!=='close')out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#03050a" opacity="${air?.25:.5}"/>`;
+ const hipY=48+R.drop,lean=R.lean*Math.PI/180;
+ // Upper body rotates about the hips; arm joints are authored relative to an upright torso.
+ const up=p=>{const x=p[0],y=p[1]+R.drop-hipY;return[f(x*Math.cos(lean)-y*Math.sin(lean)),f(hipY+x*Math.sin(lean)+y*Math.cos(lean))]};
+ const sL=up([-19,-34]),sR=up([19,-34]),hL=[-9,hipY],hR=[10,hipY];
+ const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return segment(h,k,25,17,c,line)+joint(k,8,c)+segment(k,an,19,11,c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+boot(k,an,boots,trim)};
+ const arm=(sh,[e,h],far,open)=>{const E=up(e),H=up(h),c=far?mix(cloth,'#000000',.24):cloth,fore=[f(E[0]+(H[0]-E[0])*.55),f(E[1]+(H[1]-E[1])*.55)];return segment(sh,E,21,16,c,line)+joint(E,7.5,c)+segment(E,H,18,9,c,line)+segment(fore,H,13,10,'#1b1c27','#05070d')+P(`M${fore[0]} ${fore[1]}L${H[0]} ${H[1]}`,'none',trim,1.2,'stroke-dasharray="2 4"')+hand(H,E,skin,open)};
+ const palm=a.pose==='Palm strike',armed=a.weapon==='drawn'||a.weapon==='sheathed';
+ out+=arm(sL,R.aL,true,false)+leg(hL,R.lL,true)+leg(hR,R.lR,false);
+ // robe skirt panels follow the thighs so the legs stay readable
+ const panel=(h,k,dir,fill)=>{const t=ancient?.86:.42,x=h[0]+(k[0]-h[0])*t,y=h[1]+(k[1]-h[1])*t;return P(`M${h[0]-10} ${h[1]-7}L${h[0]+10} ${h[1]-7}Q${f(x+16)} ${f((h[1]+y)/2)} ${f(x+dir*19)} ${f(y+6)}L${f(x+dir*4)} ${f(y-1)} ${f(x-dir*10)} ${f(y+9)}Q${f(x-15)} ${f((h[1]+y)/2)} ${h[0]-10} ${h[1]-7}Z`,fill,line,1.5)+P(`M${h[0]} ${h[1]}Q${f((h[0]+x)/2+3)} ${f((h[1]+y)/2)} ${f(x+dir*5)} ${f(y)}`,'none','#05070d',1.3,'opacity=".7"')+P(`M${f(x+dir*19)} ${f(y+6)}L${f(x+dir*4)} ${f(y-1)} ${f(x-dir*10)} ${f(y+9)}`,'none',trim,1.8)};
+ out+=panel(hL,R.lL[0],-1,mix(cloth,'#000000',.2))+panel(hR,R.lR[0],1,cloth);
+ // torso: shoulders, chest and narrow waist
+ const T=(x,y)=>up([x,y]).join(' ');
+ out+=P(`M${T(-9,-46)}L${T(9,-46)}Q${T(23,-44)} ${T(26,-33)}L${T(19,-6)} ${T(13,22)} ${T(17,50)}Q${T(0,58)} ${T(-17,50)}L${T(-13,22)} ${T(-20,-6)} ${T(-26,-33)}Q${T(-23,-44)} ${T(-9,-46)}Z`,cloth,line,1.8);
+ out+=P(`M${T(-26,-33)}L${T(-20,-6)} ${T(-13,22)} ${T(-17,50)} ${T(-6,52)} ${T(-6,10)} ${T(-14,-26)}Z`,'#05070d','none',0,'opacity=".45"');
+ out+=P(`M${T(13,-40)}Q${T(22,-30)} ${T(16,-6)}`,'none','#a9c4e8',1.1,'opacity=".55"');
+ if(back){out+=P(`M${T(0,-44)}Q${T(3,0)} ${T(0,48)}M${T(-17,-30)}Q${T(-6,-18)} ${T(-4,0)}M${T(17,-30)}Q${T(6,-18)} ${T(4,0)}`,'none','#05070d',1.5,'opacity=".75"')}
+ else{out+=P(`M${T(-9,-46)}L${T(1,-18)} ${T(9,-46)}Z`,skin,line,1)+P(`M${T(-12,-46)}L${T(-5,-47)} ${T(10,-12)} ${T(-8,24)} ${T(-13,20)} ${T(3,-10)}Z`,trim,'#0b0e16',1.2)+P(`M${T(11,-46)}L${T(5,-47)} ${T(-1,-29)} ${T(3,-22)}Z`,trim,'#0b0e16',1.2)}
+ out+=joint(sL,11,mix(cloth,'#000000',.24));
+ for(let i=0;i<9;i++){const x=-15+i*3.7;out+=P(`M${T(x,27)}q${f((r()-.5)*7)} -8 ${f((r()-.5)*9)} -${f(10+r()*12)}`,'none','#05070d',.8,'opacity=".6"')}
+ // sash and its trailing ends
+ out+=P(`M${T(-15,23)}Q${T(0,29)} ${T(15,23)}L${T(16,37)}Q${T(0,43)} ${T(-16,37)}Z`,ancient?'#7e2a2d':'#232633','#0b0e16',1.4)+P(`M${T(-14,28)}Q${T(0,33)} ${T(14,28)}M${T(-15,33)}Q${T(0,38)} ${T(15,33)}`,'none','#05070d',.8,'opacity=".7"');
+ if(ancient)out+=P(`M${T(-13,33)}C${T(-36,38)} ${T(-30,62)} ${T(-56,66)}L${T(-42,70)} ${T(-50,80)}C${T(-24,72)} ${T(-26,50)} ${T(-8,39)}Z`,'#8f3032','#12070a',1.2);
+ if(era==='medieval')out+=P(`M${T(-26,-34)}Q${T(0,-24)} ${T(26,-34)}L${T(22,-14)} ${T(0,-6)} ${T(-22,-14)}Z`,'#6f675a',line,1.5);
+ if(era==='future')out+=P(`M${T(-27,-38)}L${T(-8,-38)} ${T(-6,-14)} ${T(-22,-18)}ZM${T(27,-38)}L${T(8,-38)} ${T(6,-14)} ${T(22,-18)}Z`,'#6d7f95','#0b0e16',1.4)+P(`M${T(-8,0)}H${T(8,0).split(' ')[0]}`,'none','#8ff0e4',2);
+ if(era==='modern'&&!back)out+=P(`M${T(0,-18)}L${T(0,22)}`,'none','#cfd3da',1.6)+P(`M${T(-13,2)}L${T(-4,2)}M${T(5,2)}L${T(13,2)}`,'none','#05070d',1.4);
+ // neck and head
+ const nk=up([0,-46]),hd=up([back?0:2,-66]);
+ out+=P(`M${nk[0]-7} ${nk[1]+3}L${hd[0]-7} ${hd[1]+12}L${hd[0]+8} ${hd[1]+12}L${nk[0]+8} ${nk[1]+3}Z`,mix(skin,'#3a1a26',.35),'#1c1216',1.1);
+ out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${a.pose==='Look back'?-.88:.88} .88)">`+head(a,r,{back})+'</g>';
+ // collar scarf wraps over the chin line
+ if(a.scarf)out+=P(`M${T(-15,-50)}Q${T(0,-38)} ${T(15,-50)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
+ out+=joint(sR,11.5,cloth)+arm(sR,R.aR,false,palm)+P(`M${f(sR[0]-9)} ${f(sR[1]-6)}Q${f(sR[0]+6)} ${f(sR[1]-13)} ${f(sR[0]+12)} ${f(sR[1]+3)}`,'none',line,1.6);
+ if(armed){const drawn=a.weapon==='drawn',p=drawn?up(R.aR[1]):up([-14,34]);out+=weapon(p,drawn?(BLADE[a.pose]??62):-128,era,drawn,trim)}
+ if(a.wounded){out+=P(`M${T(-18,-24)}Q${T(-2,-12)} ${T(-8,4)}Q${T(-16,2)} ${T(-18,-24)}ZM${T(8,2)}q6 9 -2 18q-5 -8 2 -18Z`,'#6f0f15','none',0,'opacity=".8"');for(let i=0;i<30;i++){const p=up([-22+r()*44,-38+r()*82]);out+=`<circle cx="${p[0]}" cy="${p[1]}" r="${f(.5+r()*1.8)}" fill="#7a1117" opacity=".85"/>`}}
+ return out+'</g>'}
+
+// First-person view: the reader's own arms in the foreground.
+export function povHands(kind,h,cloth='#27324a',skin='#d2a88e',era='ancient'){
+ const c=okColor(cloth,'#27324a'),k=okColor(skin,'#d2a88e'),line='#04060b';
+ const arm=(from,to,open)=>segment(from,to,190,92,c,line)+segment([from[0]+(to[0]-from[0])*.6,from[1]+(to[1]-from[1])*.6],to,112,92,'#1b1c27',line)+`<g transform="translate(${to[0]} ${to[1]}) rotate(${f(Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI)}) scale(6)">`+hand([0,0],[-1,0],k,open)+'</g>';
+ if(kind==='fists')return arm([20,h+90],[190,h-170],false)+arm([720,h+60],[545,h-130],false);
+ if(kind==='palm')return arm([760,h+90],[470,h-250],true);
+ if(kind==='sword')return `<g transform="translate(440 ${h-150}) rotate(-26) scale(4.6)">`+weapon([0,0],0,era,true,'#b99a5b')+'</g>'+arm([720,h+110],[452,h-135],false);
+ return ''}
