@@ -1,5 +1,5 @@
-import{renderFigure}from'./figure.js?v=1.10';
-import{hand}from'./art.js?v=1.10';
+import{renderFigure}from'./figure.js?v=1.11';
+import{hand}from'./art.js?v=1.11';
 // Background crowd chosen by a small forward uniform-cost GOAP, then drawn as flat inked extras.
 // Windows are [x, y, width, height]; y and height are fractions of panel height.
 const windows={school:[[457,.06,229,.35]],office:[[30,.06,320,.35],[370,.06,320,.35]],barracks:[[280,.08,160,.29]],
