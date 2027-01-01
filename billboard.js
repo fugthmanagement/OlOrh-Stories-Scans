@@ -39,3 +39,12 @@ export function renderBillboard(panel,text){const h=panel.height,W=720,ground=h*
  for(let i=0;i<7;i++)s+=watcher(60+i*100+((seed+i*37)%34)-17,h*(.74+((i+seed)%3)*.015),.68*u,i+seed+3);
  for(let i=0;i<4;i++)s+=watcher(90+i*180+((seed+i*53)%60)-30,h*(.93+(i%2)*.03),1.05*u,i*2+seed);
  return `<g data-billboard="${c.art}">${s}</g>`}
+// A closed guild meeting room: wall screen and one long table. No passers-by and no classroom desks.
+export const wantsMeeting=(panel,text)=>panel.background==="office"&&(["conference","status","phone"].includes(panel.motif)||/\b(conference room|report|summit|second screen|ABSENT)\b/i.test(text));
+export function renderMeeting(panel,text){const h=panel.height,W=720,floor=h*.6,absent=String(text).match(/[A-Z][A-Z' -]{4,} — ABSENT/),lines=absent?absent[0].split(" — "):["KOREAN FIRST GUILD",/summit/i.test(text)?"SUMMIT BRIEFING":"SECURE MEETING"];
+ let s=r(0,0,W,h,"#4b5a6b")+r(0,floor,W,h-floor,"#3a3f4b");for(let x=0;x<=W;x+=120)s+=r(x,0,3,floor,"#3f4d5d");
+ s+=screen(150,h*.17,420,h*.26,{art:"text",lines});
+ for(const x of [90,200,520,630])s+=r(x-30,h*.5,60,h*.14,"#232833","#10131a",3,14);
+ s+=p(`M110 ${h*.6}H610L760 ${h*.86}H-40Z`,"#6b5444")+p(`M-40 ${h*.86}H760v${h*.035}H-40Z`,"#4a3a30");
+ for(const x of [170,330,490])s+=p(`M${x} ${h*.68}h70l10 ${h*.035}h-86Z`,"#1c2430","#0c0f15",2);
+ return `<g data-meeting="${absent?"absent":"briefing"}">${s}</g>`}

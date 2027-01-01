@@ -1,2 +1,2 @@
-import test from'node:test';import assert from'node:assert/strict';import{wantsBillboard,screenContent}from'../billboard.js?v=1.11';
+import test from'node:test';import assert from'node:assert/strict';import{wantsBillboard,screenContent}from'../billboard.js?v=1.12';
 test('street screen passages become a building screen, indoor ones do not',()=>{assert.ok(wantsBillboard({background:'street',motif:'news',layers:[]},'giant screens above them'));assert.ok(!wantsBillboard({background:'office',motif:'news',layers:[]},'the screen'));assert.equal(screenContent('On one screen, a hunter split a troll').art,'fight');assert.deepEqual(screenContent('HUMANITY STANDS STRONG.').lines,['HUMANITY STANDS STRONG.'])});
