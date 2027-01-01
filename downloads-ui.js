@@ -1,4 +1,4 @@
-import{contentStatus,ensureNewer,fetchIndex,fetchBundle,installSnapshot,useBundled,usePrevious}from './content-store.js?v=1.9';
+import{contentStatus,ensureNewer,fetchIndex,fetchBundle,installSnapshot,useBundled,usePrevious}from './content-store.js?v=1.10';
 const $=x=>document.getElementById(x),mb=n=>((n||0)/1048576).toFixed(1)+' MB';
 export function initDownloads({save=()=>Promise.resolve(),reload=()=>location.reload()}={}){
  let index=null,ctrl=null,busy=false,pending=false,initial=null;

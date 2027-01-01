@@ -1,8 +1,8 @@
-import{readStoryJSON}from"./content-store.js?v=1.9";
-import{normalize,pageHeight,stories}from"./model.js?v=1.9";
-import{letterPage}from"./lettering.js?v=1.9";
-import{renderPage}from"./art.js?v=1.9";
-import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.9";
+import{readStoryJSON}from"./content-store.js?v=1.10";
+import{normalize,pageHeight,stories}from"./model.js?v=1.10";
+import{letterPage}from"./lettering.js?v=1.10";
+import{renderPage}from"./art.js?v=1.10";
+import{W,clamp,pageNo,initialHeights,sourceForPage,pageForSource,draftKey,validDraft,readProgress,migrateProgress,validManifest}from"./reader-scroll-core.js?v=1.10";
 const $=x=>document.getElementById(x),base="./adaptation-long/",version=new URL(import.meta.url).searchParams.get('v')||"1.7";
 const storageKey='olorh-story-progress',MAX_CACHE=3,MAX_ART=7,frame=()=>new Promise(r=>requestAnimationFrame(r));
 function validFile(name){return typeof name==='string'&&/^chapter[0-9]+(?:\.[0-9]+)?(?:-part[0-9]+|-project)?\.json$/.test(name)}

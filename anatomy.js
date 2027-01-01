@@ -36,7 +36,9 @@ function strip(points,widths,fill,shadow,light,far=false){
   let outline=`M${fmt(a1)}Q${fmt(aB)} ${fmt(mid(a1,b1,.83))}Q${fmt(b1)} ${fmt(mid(b1,d1,.18))}Q${fmt(bD)} ${fmt(d1)}Q${fmt(add(d,mul(v,w[2]*.17)))} ${fmt(d2)}Q${fmt(dB)} ${fmt(mid(d2,b2,.82))}Q${fmt(b2)} ${fmt(mid(b2,a2,.18))}Q${fmt(ba)} ${fmt(a2)}Q${fmt(roundStart)} ${fmt(a1)}Z`;
   let edge=`M${fmt(a2)}Q${fmt(ba)} ${fmt(b2)}Q${fmt(dB)} ${fmt(d2)}L${fmt(sub(d,mul(nd,w[2]*.18)))}Q${fmt(sub(b,mul(nb,w[1]*.23)))} ${fmt(sub(a,mul(na,w[0]*.29)))}Z`;
   let hilA=add(mid(a,b,.2),mul(na,w[0]*.45)),hilB=add(mid(a,b,.80),mul(na,w[1]*.48)),hilD=add(mid(b,d,.76),mul(nd,w[2]*.46));
-  let s=p(outline,fill,INK,2.6)+p(edge,shadow,"none",0)+p(`M${fmt(hilA)}Q${fmt(hilB)} ${fmt(add(b,mul(nb,w[1]*.4)))}Q${fmt(hilD)} ${fmt(hilD)}`,"none",light,1.5);
+  // No outline across the shoulder or hip root, so the limb flows out of the body; the silhouette ink still wraps the outside.
+  const open=`M${fmt(mid(a1,b1,.5))}L${fmt(mid(a1,b1,.83))}Q${fmt(b1)} ${fmt(mid(b1,d1,.18))}Q${fmt(bD)} ${fmt(d1)}Q${fmt(add(d,mul(v,w[2]*.17)))} ${fmt(d2)}Q${fmt(dB)} ${fmt(mid(d2,b2,.82))}Q${fmt(b2)} ${fmt(mid(b2,a2,.18))}L${fmt(mid(b2,a2,.5))}`;
+  let s=p(outline,fill,"none",0)+p(edge,shadow,"none",0)+p(open,"none",INK,2.1)+p(`M${fmt(hilA)}Q${fmt(hilB)} ${fmt(add(b,mul(nb,w[1]*.4)))}Q${fmt(hilD)} ${fmt(hilD)}`,"none",light,1.5);
   // Fold lines follow the bent joint, not separate robot-like circular pieces.
   const f1=add(b,mul(nb,w[1]*.74)),f2=sub(add(b,mul(v,9)),mul(nb,w[1]*.62)),f3=add(f1,mul(u,-10)),f4=add(f2,mul(v,14));
   return s+p(`M${fmt(f1)}Q${fmt(b)} ${fmt(f2)}M${fmt(f3)}L${fmt(mid(f3,f2,.33))}M${fmt(f4)}L${fmt(mid(f4,f1,.36))}`,"none",shadow,1.7);
