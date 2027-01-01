@@ -1,15 +1,16 @@
-import{downloadBlob}from"./native-export.js?v=1.7";
-import{readStoryJSON}from"./content-store.js?v=1.7";
-import{initDownloads}from"./downloads-ui.js?v=1.7";
-import{compileManuscript,parseManuscript}from"./compiler.js?v=1.7";
-import{storyStyles,storyStyleFor}from"./styles.js?v=1.7";
-import{formationActors,kitLayers,kits}from"./stage.js?v=1.7";
-import{W,MAX_LAYERS,MAX_PANELS,MAX_PAGES,stories,bgTypes,hairTypes,expressions,poses,shots,hands,cast,uid,clamp,layer,panel,scenePreset,freshProject,normalize,pageHeight}from'./model.js?v=1.7';
-import{esc,renderPage}from'./art.js?v=1.7';
-import{blueprints,categories,eras,genres,genreLabels,styleProfiles,heads,byId,chooseOptions,searchBlueprints,planGoal}from'./blueprints.js?v=1.7';
-import{motifIds}from'./motifs.js?v=1.7';
-import{initStoryGuide}from"./story-guide.js?v=1.7";
-import{initStoryReader}from'./story-reader.js?v=1.7';
+import{editPatch}from'./edit.js?v=1.8';
+import{downloadBlob}from"./native-export.js?v=1.8";
+import{readStoryJSON}from"./content-store.js?v=1.8";
+import{initDownloads}from"./downloads-ui.js?v=1.8";
+import{compileManuscript,parseManuscript}from"./compiler.js?v=1.8";
+import{storyStyles,storyStyleFor}from"./styles.js?v=1.8";
+import{formationActors,kitLayers,kits}from"./stage.js?v=1.8";
+import{W,MAX_LAYERS,MAX_PANELS,MAX_PAGES,stories,bgTypes,hairTypes,expressions,poses,shots,hands,cast,uid,clamp,layer,panel,scenePreset,freshProject,normalize,pageHeight}from'./model.js?v=1.8';
+import{esc,renderPage}from'./art.js?v=1.8';
+import{blueprints,categories,eras,genres,genreLabels,styleProfiles,heads,byId,chooseOptions,searchBlueprints,planGoal}from'./blueprints.js?v=1.8';
+import{motifIds}from'./motifs.js?v=1.8';
+import{initStoryGuide}from"./story-guide.js?v=1.8";
+import{initStoryReader}from'./story-reader.js?v=1.8';
 const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x));
 const option=(value,label=value)=>`<option value="${esc(value)}">${esc(label)}</option>`;
 let compiledIndex=[],compiledPreview=null;let project=freshProject(),pageIndex=0,panelIndex=0,layerIndex=-1,zoom=0,readerMode="novel",history=[],future=[],timer,drag=null,busy=false,dbPromise=null,saveChain=Promise.resolve(),revision=0;
@@ -26,7 +27,7 @@ function undo(redo=false){const from=redo?future:history,to=redo?history:future;
 function action(fn){snapshot();fn();validateSelection();changed();render()}
 function validateSelection(){pageIndex=Math.min(Math.max(0,pageIndex),project.pages.length-1);panelIndex=Math.min(Math.max(0,panelIndex),currPage().panels.length-1);layerIndex=Math.min(Math.max(-1,layerIndex),currPanel().layers.length-1)}
 function choose(p=pageIndex,pan=0,l=-1){pageIndex=p;panelIndex=pan;layerIndex=l;validateSelection();render()}
-async function catalogArc(story,chapter,arc){const a=await readStoryJSON(story==="maelstory"?`adaptation/chapter${chapter}.json`:`${story}/chap${chapter}/arc${arc}.json`,"?v=1.7").catch(()=>null);const p={...freshProject(),story,chapter,arc,title:a?.arc_title||a?.title||`Chapter ${chapter} · Arc ${arc}`,novel:Array.isArray(a?.content)?a.content.filter(x=>typeof x==="string").join("\n\n"):"",pages:[{id:uid(),title:"Page 1",gap:24,panels:[panel({background:"paper",title:"Opening panel"})]}]};return p}
+async function catalogArc(story,chapter,arc){const a=await readStoryJSON(story==="maelstory"?`adaptation/chapter${chapter}.json`:`${story}/chap${chapter}/arc${arc}.json`,"?v=1.8").catch(()=>null);const p={...freshProject(),story,chapter,arc,title:a?.arc_title||a?.title||`Chapter ${chapter} · Arc ${arc}`,novel:Array.isArray(a?.content)?a.content.filter(x=>typeof x==="string").join("\n\n"):"",pages:[{id:uid(),title:"Page 1",gap:24,panels:[panel({background:"paper",title:"Opening panel"})]}]};return p}
 async function openArc(story,chapter,arc){if(busy)return;busy=true;try{await save().catch(()=>null);let k=key({story,chapter,arc}),loaded=await get(k);project=loaded?normalize(loaded):await catalogArc(story,chapter,arc);pageIndex=panelIndex=0;layerIndex=-1;history=[];future=[];changed();render();toast("Opened chapter "+chapter+", arc "+arc)}catch(e){toast("Unable to open draft: "+e.message)}finally{busy=false}}
 function fields(obj,key,label,opts={}){let v=obj[key],body;if(opts.options){body=`<select data-prop="${key}" data-target="${opts.target||'layer'}">${opts.options.map(o=>Array.isArray(o)?option(...o):option(o)).join("")}</select>`}else if(opts.area){body=`<textarea rows="3" data-prop="${key}" data-target="${opts.target||'layer'}">${esc(v)}</textarea>`}else if(opts.type==="checkbox"){body=`<input type="checkbox" data-prop="${key}" data-target="${opts.target||'layer'}" ${v?"checked":""}>`}else body=`<input type="${opts.type||'text'}" data-prop="${key}" data-target="${opts.target||'layer'}" value="${esc(v)}" ${opts.min!==undefined?'min="'+opts.min+'"':""} ${opts.max!==undefined?'max="'+opts.max+'"':""} ${opts.step!==undefined?'step="'+opts.step+'"':""} maxlength="100">`;return `<label>${esc(label)}${body}</label>`}
 function row(kind,label,i,selected,showRemove=true){return `<div class="row ${selected?'selected':''}"><button class="select-row" data-row="${kind}" data-index="${i}">${esc(label)}</button><button title="Move up" data-row="${kind}-up" data-index="${i}" ${i===0?"disabled":""}>↑</button><button title="Move down" data-row="${kind}-down" data-index="${i}">↓</button>${showRemove?`<button title="Duplicate" data-row="${kind}-copy" data-index="${i}">⧉</button><button title="Delete" data-row="${kind}-delete" data-index="${i}">×</button>`:""}</div>`}
@@ -101,3 +102,5 @@ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $("story").innerHTML=stories.map(s=>option(s.id,s.title)).join("");$("chapter").innerHTML=Array.from({length:3},(_,i)=>option(i+1,"Chapter "+(i+1))).join("");$("arc").innerHTML=Array.from({length:7},(_,i)=>option(i+1,"Arc "+(i+1))).join("");function renderLibrary(){let chosen=$("library-category")?.value||"all";$("stories").innerHTML=stories.filter(s=>chosen==="all"||storyStyleFor[s.id]===chosen).map((s,i)=>`<article class="story-card"><div class="cover">0${i+1} / ${esc(s.title)}</div><h2>${esc(s.title)}</h2><span class="small">${esc(s.genres.join(" · "))}</span><div class="tag-cloud"><span>${esc(storyStyles[storyStyleFor[s.id]]?.label||"Original story")}</span></div><p>${s.id==="maelstory"?"Recovered manuscript · source-linked illustrated storyboard":"Original story in development · 3 chapters / 7 arcs each."}</p><button class="accent" data-open-story="${s.id}">${s.id==="maelstory"?"Open story":"Open studio"}</button></article>`) .join("")+compiledIndex.filter((r,i,a)=>chosen==="all"&&a.findIndex(x=>x.story===r.story)===i).map(r=>'<article class="story-card"><div class="cover">LOCAL / '+esc(r.storyTitle)+'</div><h2>'+esc(r.storyTitle)+'</h2><p>Compiled chapter · '+r.pageCount+' long pages</p><button class="accent" data-open-compiled="'+esc(r.story)+'">Open local chapter</button></article>').join("");if(!$("stories").innerHTML)$("stories").innerHTML='<p class="small">No original story in this category yet. Import a manuscript to begin.</p>'}
 if($("library-category")){$("library-category").innerHTML=option("all","All story categories")+Object.entries(storyStyles).map(([id,x])=>option(id,x.label)).join("");$("library-category").addEventListener("change",renderLibrary)}renderLibrary();
 (async()=>{try{let k=await get("$last");if(k){let found=await get(k);if(found)project=normalize(found)}let ri=await get("$compiled-index");compiledIndex=Array.isArray(ri)?ri:[];$("save-status").textContent="Local draft";render();if(["blueprints","story","compiler","guide","downloads"].includes(new URLSearchParams(location.search).get("view")))view(new URLSearchParams(location.search).get("view"))}catch(e){$("save-status").textContent="New draft";render();toast("Saved project unavailable. Starting a new draft.")}})();
+
+$("ask-edit").addEventListener("submit",e=>{e.preventDefault();if(currLayer()?.type!=="character")return toast("Select a character first");const patch=editPatch($("ask-edit-text").value);if(!Object.keys(patch).length)return toast("Try: black pants, white shoes, silver hair");action(()=>Object.assign(currLayer(),patch));toast("Changed "+Object.keys(patch).join(", "))});

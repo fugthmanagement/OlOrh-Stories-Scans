@@ -13,7 +13,7 @@ export function toneHex(h,mode,role="cloth"){
 }
 export function toneLayer(l){
  const m=l.render;if(m!=="mono"&&m!=="line")return l;
- return {...l,skin:toneHex(l.skin,m,"skin"),hair:toneHex(l.hair,m,"hair"),eyes:toneHex(l.eyes,m,"eyes"),outfit:toneHex(l.outfit,m),accent:toneHex(l.accent,m),sleeve:l.sleeve&&toneHex(l.sleeve,m)};
+ return {...l,skin:toneHex(l.skin,m,"skin"),hair:toneHex(l.hair,m,"hair"),eyes:toneHex(l.eyes,m,"eyes"),outfit:toneHex(l.outfit,m),accent:toneHex(l.accent,m),shoes:l.shoes&&toneHex(l.shoes,m),pants:l.pants&&toneHex(l.pants,m),sleeve:l.sleeve&&toneHex(l.sleeve,m)};
 }
 
 // Tone actual SVG paints too, including costume hardware and effect highlights. No image assets are recolored.

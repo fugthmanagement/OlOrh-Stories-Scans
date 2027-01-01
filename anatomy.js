@@ -41,9 +41,9 @@ function strip(points,widths,fill,shadow,light,far=false){
   const f1=add(b,mul(nb,w[1]*.74)),f2=sub(add(b,mul(v,9)),mul(nb,w[1]*.62)),f3=add(f1,mul(u,-10)),f4=add(f2,mul(v,14));
   return s+p(`M${fmt(f1)}Q${fmt(b)} ${fmt(f2)}M${fmt(f3)}L${fmt(mid(f3,f2,.33))}M${fmt(f4)}L${fmt(mid(f4,f1,.36))}`,"none",shadow,1.7);
 }
-function boot(l,knee,ankle,toe,far){const v=unit(sub(ankle,knee)),s=far?.9:1,side=toe<0?-1:1,x=ankle[0],y=ankle[1],a=[x-14*s,y-22*s],b=[x+14*s,y-22*s],toeX=x+toe*s+(side*25*s);let fill=l.outfitStyle==="space-suit"?"#404d5d":l.outfitStyle==="knight"?"#626d78":"#2f303b";return p(`M${fmt(a)}L${fmt(b)}Q${x+16*s} ${y-4*s} ${x+18*s} ${y+6*s}Q${toeX-side*9*s} ${y+7*s} ${toeX} ${y+12*s}Q${toeX+side*8*s} ${y+20*s} ${toeX-side*2*s} ${y+22*s}L${x-side*18*s} ${y+22*s}Q${x-side*25*s} ${y+18*s} ${x-side*18*s} ${y+6*s}Z`,fill,INK,2.6)+p(`M${x-side*16*s} ${y+14*s}Q${x} ${y+18*s} ${toeX} ${y+17*s}M${x-10*s} ${y-8*s}L${x+10*s} ${y-7*s}`,"none",tint(fill,.35),1.7)+p(`M${x-15*s} ${y+21*s}H${toeX}`,"none","#1e2430",3);}
+function boot(l,knee,ankle,toe,far){const v=unit(sub(ankle,knee)),s=far?.9:1,side=toe<0?-1:1,x=ankle[0],y=ankle[1],a=[x-14*s,y-22*s],b=[x+14*s,y-22*s],toeX=x+toe*s+(side*25*s);let fill=l.outfitStyle==="space-suit"?"#404d5d":l.outfitStyle==="knight"?"#626d78":"#2f303b";if(l.shoes)fill=l.shoes;return p(`M${fmt(a)}L${fmt(b)}Q${x+16*s} ${y-4*s} ${x+18*s} ${y+6*s}Q${toeX-side*9*s} ${y+7*s} ${toeX} ${y+12*s}Q${toeX+side*8*s} ${y+20*s} ${toeX-side*2*s} ${y+22*s}L${x-side*18*s} ${y+22*s}Q${x-side*25*s} ${y+18*s} ${x-side*18*s} ${y+6*s}Z`,fill,INK,2.6)+p(`M${x-side*16*s} ${y+14*s}Q${x} ${y+18*s} ${toeX} ${y+17*s}M${x-10*s} ${y-8*s}L${x+10*s} ${y-7*s}`,"none",tint(fill,.35),1.7)+p(`M${x-15*s} ${y+21*s}H${toeX}`,"none","#1e2430",3);}
 function leg(l,pts,toe,fill,far){let shade=tint(l.outfit,-.31),hl=tint(l.outfit,.29);
-let s=strip(pts,[31,22,14],fill,shade,hl,far)+boot(l,pts[1],pts[2],toe,far);
+if(l.pants){fill=far?tint(l.pants,-.2):l.pants;shade=tint(l.pants,-.31);hl=tint(l.pants,.29)}let s=strip(pts,[31,22,14],fill,shade,hl,far)+boot(l,pts[1],pts[2],toe,far);
 if(l.outfitStyle==="knight"){let k=pts[1],a=pts[2],v=unit(sub(a,k)),n=normal(v),k1=add(k,mul(n,17)),k2=sub(k,mul(n,17)),a1=add(mid(k,a,.8),mul(n,12)),a2=sub(mid(k,a,.8),mul(n,12));s+=p(`M${fmt(k1)}Q${fmt(add(k,mul(v,-19)))} ${fmt(k2)}L${fmt(a2)}Q${fmt(mid(k,a,.93))} ${fmt(a1)}Z`,"#9eacb9","#3a4653",2)+p(`M${fmt(mid(k,a,.13))}L${fmt(mid(k,a,.77))}`,"none","#d9e0e6",2)}
 if(l.outfitStyle==="space-suit"){let k=pts[1],a=pts[2],q=mid(k,a,.3);s+=p(`M${fmt(add(q,[-10,0]))}L${fmt(add(mid(k,a,.8),[-7,0]))}`,"none",l.accent,2.3)}
 return s}
@@ -79,6 +79,8 @@ export function renderAnatomy(l,id,hand,renderHead,prop){
  s+=`<g transform="scale(${bodyFlip} 1) rotate(${lean} 0 200)">`+positionedProp(l,id,prop,"back",arms[5])+arm(l,armFor(farSide),dark,true,hand,id,farSide);
  if(l.shot==="full"){s+=leg(l,legFor(farSide),toe(farSide),dark,true)+leg(l,legFor(nearSide),toe(nearSide),fill,false)}
  // The torso silhouette covers the hip/shoulder joints, so limbs read as connected anatomy.
+ const hx=bodyFlip*200*Math.sin(lean*Math.PI/180),hy=200*(1-Math.cos(lean*Math.PI/180)),headAt=inner=>`<g transform="translate(${hx} ${hy}) rotate(${lean*.1}) scale(${headScale})">${inner}</g>`;
+ s=s.replace(/(<g transform="scale\(-?1 1\) rotate\([^"]*\)">)/,m=>headAt(renderHead({...l,hairLayer:"back"},id+"bk"))+m);
  s+=`<g transform="scale(${turnW} 1) skewY(${yaw*.085})">`+torso(l,fill,bodyW)+p("M-17 -9L-17 20Q0 38 17 20L17 -9Z",url(id+"skin"),INK,2.2)+"</g>";
  // Front shoulder and forearm overlap the torso, with hand/palm in the same pose.
  s+=positionedProp(l,id,prop,"hand",armFor(nearSide)[2])+arm(l,armFor(nearSide),fill,false,hand,id,nearSide);
@@ -87,6 +89,6 @@ export function renderAnatomy(l,id,hand,renderHead,prop){
  if(l.pose==="reading"&&l.propStyle==="none")s+=p("M-54 111Q-17 98 0 119Q17 98 54 111L46 151Q15 139 0 158Q-15 139 -46 151Z","#e8d7ad",INK,2.3)+p("M0 119V158 M-40 121L-11 128 M40 121L11 128","none","#968775",1.3);
  s+="</g>"; // head independently turns/pitches/rolls, and remains realistic in relation to the body.
  // Render head at ~110px tall against ~620px neck-to-sole, approximately 6.8–7 head heights.
- const hx=bodyFlip*200*Math.sin(lean*Math.PI/180),hy=200*(1-Math.cos(lean*Math.PI/180)); s+=`<g transform="translate(${hx} ${hy}) rotate(${lean*.1}) scale(${headScale})">${renderHead(l,id)}</g></g>`;
+ s+=headAt(renderHead({...l,hairLayer:"front"},id))+"</g>";
  return s;
 }

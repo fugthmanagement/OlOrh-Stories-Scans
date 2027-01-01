@@ -1,5 +1,5 @@
 // Original manhwa-inspired draft head. The hair system and facial landmarks share the same head space.
-import{hairCatalog,hairBack,hairFront,hairFromBehind}from"./hair.js?v=1.7";
+import{hairCatalog,hairBack,hairFront,hairFromBehind}from"./hair.js?v=1.8";
 const ink="#27252d",p=(d,f="none",s=ink,w=1.25,extra="")=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`,e=(x,y,rx,ry,f,s="none",w=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,c=(x,y,r,f,s="none",w=0)=>e(x,y,r,r,f,s,w);
 const shade=(h,f)=>"#"+[1,3,5].map(i=>{let n=parseInt(h.slice(i,i+2),16);return Math.max(0,Math.min(255,Math.round(f<0?n*(1+f):n+(255-n)*f))).toString(16).padStart(2,"0")}).join("");
 const headShape={angular:{w:39,j:20},soft:{w:41,j:25},square:{w:43,j:30},slender:{w:35,j:16},round:{w:44,j:25}};
@@ -31,8 +31,9 @@ const expressionEye={calm:"almond",angry:"sharp",smile:"almond",shock:"wide",sad
 export function renderPortrait(l,id){
  let rawYaw=Math.max(-180,Math.min(180,+l.headYaw||0)),pitch=Math.max(-40,Math.min(40,+l.headPitch||0)),roll=+l.headRoll||0,sign=rawYaw<0?-1:1,yaw=Math.abs(rawYaw),v=Math.min(1,yaw/90),rear=yaw>115,pro=yaw>=70,shape=headShape[l.faceShape]||headShape.angular,w=shape.w,jaw=shape.j,eyeY=-57-pitch*.24,noseY=-36-pitch*.37,mouthY=-22-pitch*.43,chin=-8-pitch*.27,shift=v*16,skin=l.skin,baseHair=l.hair,skinF=`url(#${id}portraitSkin)`,hairF=`url(#${id}portraitHair)`,shadow=shade(skin,-.22),light=shade(skin,.35),eyeStyle=l.eyeStyle==="auto"?expressionEye[l.expression]||"almond":l.eyeStyle,mouthStyle=l.mouthStyle==="auto"?expressionMouth[l.expression]||"neutral":l.mouthStyle,hStyle=hairCatalog[l.hairStyle]?l.hairStyle:"short";
  let s=`<defs><linearGradient id="${id}portraitSkin" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="${light}"/><stop offset=".58" stop-color="${skin}"/><stop offset="1" stop-color="${shadow}"/></linearGradient><linearGradient id="${id}portraitHair" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="${shade(baseHair,.3)}"/><stop offset=".36" stop-color="${baseHair}"/><stop offset="1" stop-color="${shade(baseHair,-.39)}"/></linearGradient></defs><g data-head-yaw="${rawYaw}" data-head-pitch="${pitch}" data-portrait="webtoon" transform="rotate(${roll} 0 4) scale(${sign} 1) scale(1.45)">`;
+ if(l.hairLayer==="back")return s+(rear?"":hairBack(hStyle,hairF,v))+"</g>";
  if(rear){s+=p("M-35 -77Q-37 -111 0 -114Q37 -111 35 -77L31 -41Q23 -20 12 -10H-12Q-23 -20 -31 -41Z",skinF,ink,1.6)+hairFromBehind(hStyle,hairF);return s+"</g>"}
- s+=hairBack(hStyle,hairF,v);
+ if(l.hairLayer!=="front")s+=hairBack(hStyle,hairF,v);
  if(pro){
  let sx=w*.87;s+=p(`M-32 -77Q-39 -109 -2 -116Q30 -118 ${sx} -90L${sx-1} ${eyeY-9}L${sx+12} ${noseY-1}Q${sx+14} ${noseY+3} ${sx+3} ${noseY+5}L${sx+3} ${mouthY-5}L${sx+7} ${mouthY-1}L${sx+1} ${mouthY+3}Q${sx+5} ${chin-3} ${sx-12} ${chin}L-7 ${chin+1}Q-27 -17 -34 -44Z`,skinF,ink,1.65)+p("M-31 -66Q-45 -73 -44 -57Q-43 -45 -32 -44Z",skinF,ink,1.2)+p("M-39 -63Q-33 -66 -35 -52","none",shadow,.85)+p(`M-31 -47Q-20 -25 2 ${chin-3}L-8 ${chin+1}Q-28 -20 -31 -41Z`,shadow,"none",0,' opacity=".45"')+p(`M${sx-20} ${eyeY-10}Q${sx-12} ${eyeY-15} ${sx-3} ${eyeY-9}`,"none",ink,1.85)+eye(l,sx-11,eyeY,8.4,eyeStyle,1,false,id)+p(`M${sx+3} ${noseY+5}l-5 -.8`,"none",ink,1)+mouth(l,sx-1,mouthY,mouthStyle,4.7);
  }else{
