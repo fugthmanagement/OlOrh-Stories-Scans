@@ -34,15 +34,15 @@ export const RIG={
 export const POSES=Object.keys(RIG);
 export const EXPRESSIONS=['calm','angry','grit','shout','smirk','shocked','tired','tears','closed'];
 
-function segment(a,b,wa,wb,fill,line){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
- const pt=(p,w,s)=>`${f(p[0]+nx*w/2*s)} ${f(p[1]+ny*w/2*s)}`,mid=[a[0]+dx*.45,a[1]+dy*.45],mw=(wa+wb)/2*1.12;
- let out=P(`M${pt(a,wa,1)}Q${pt(mid,mw,1)} ${pt(b,wb,1)}L${pt(b,wb,-1)}Q${pt(mid,mw,-1)} ${pt(a,wa,-1)}Z`,fill,line,1.6);
- out+=P(`M${pt(a,wa*.7,-1)}Q${pt(mid,mw*.75,-1)} ${pt(b,wb*.7,-1)}L${pt(b,wb,-1)}Q${pt(mid,mw,-1)} ${pt(a,wa,-1)}Z`,'#05070d','none',0,'opacity=".42"');
- out+=P(`M${pt(a,wa*.72,1)}Q${pt(mid,mw*.74,1)} ${pt(b,wb*.72,1)}`,'none','#a9c4e8',.9,'opacity=".5"');
- for(const t of [.24,.62,.8]){const c=[a[0]+dx*t,a[1]+dy*t],w=wa+(wb-wa)*t;out+=P(`M${pt(c,w*.9,-1)}q${f(dx*.07+nx*w*.4)} ${f(dy*.07+ny*w*.4)} ${f(dx*.14+nx*w*.55)} ${f(dy*.14+ny*w*.55)}`,'none','#05070d',1.1,'opacity=".7"')}
+function shape(a,b,wa,wb){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+ const pt=(p,w,s)=>`${f(p[0]+nx*w/2*s)} ${f(p[1]+ny*w/2*s)}`,mid=[a[0]+dx*.45,a[1]+dy*.45],mw=(wa+wb)/2*1.1;
+ return `M${pt(a,wa,1)}Q${pt(mid,mw,1)} ${pt(b,wb,1)}L${pt(b,wb,-1)}Q${pt(mid,mw,-1)} ${pt(a,wa,-1)}Z`}
+function limb(points,widths,fill,line){
+ const parts=[];for(let i=0;i<points.length-1;i++)parts.push(shape(points[i],points[i+1],widths[i],widths[i+1]));
+ const dots=(stroke)=>points.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${f(widths[i]/2*.96)}" fill="${stroke?line:fill}"${stroke?` stroke="${line}" stroke-width="3"`:''}/>`).join('');
+ let out=parts.map(d=>P(d,line,line,3)).join('')+dots(true)+parts.map(d=>P(d,fill,'none',0)).join('')+dots(false);
+ const [a,b]=points.slice(-2);out+=P(shape(a,b,widths.at(-2)*.35,widths.at(-1)*.35),'#05070d','none',0,'opacity=".22"');
  return out}
-const joint=(p,r,fill)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}"/>`;
-
 function hand(p,prev,skin,open){const ang=Math.atan2(p[1]-prev[1],p[0]-prev[0])*180/Math.PI;
  let s=`<g transform="translate(${p[0]} ${p[1]}) rotate(${f(ang)})">`;
  if(open){s+=P('M-3 -7L6 -9 12 -10 19 -9 13 -6 22 -5 22 -2 14 -2 23 0 22 3 13 2 20 5 18 7 8 7 -3 6Z',skin,'#241a1c',1.1)+P('M1 -6q3 -8 9 -9q1 3 -3 5l-1 4',skin,'#241a1c',1)}
@@ -62,7 +62,7 @@ export function head(a,r,{back=false}={}){
  const rim=elder?'#ffffff':'#6f93c9',shade=mix(skin,'#4a2430',.45),long=a.hairStyle!=='short';
  let s='';
  // hair mass behind the head
- if(long)for(let i=0;i<22;i++){const side=i%2?1:-1,x=side*(9+r()*15),len=(elder?70:38)+r()*(elder?34:26),out=side*(24+r()*22);s+=lock(x,-14,out,len*.25,out*(.7+r()*.8)-8,len,4+r()*3,i%3?hair:mix(hair,'#000000',.22));if(i%2)s+=strand(x,-8,out*.85,len*.25,out-8,len*.86,rim,.5,.6)}
+ if(long)for(let i=0;i<12;i++){const side=i%2?1:-1,x=side*(9+r()*12),len=(elder?44:22)+r()*(elder?20:14),out=side*(23+r()*10);s+=lock(x,-14,out,len*.25,out*(.7+r()*.8)-8,len,4+r()*3,i%3?hair:mix(hair,'#000000',.22));}
  if(a.hairStyle==='tied'){for(let i=0;i<11;i++)s+=lock(0,-41,-14+i*2.8+(r()-.5)*8,-62-r()*8,-30+i*6+(r()-.5)*10,-46+Math.abs(i-5)*2+r()*14,3.2+r()*2,hair);s+=P('M-7 -42q7 -5 14 0l-1 7q-6 -4 -12 0Z','#8d2f2c','#14070a',1.2)}
  if(back){s+=P('M-23 -6Q-27 -36 0 -37Q28 -36 24 -4Q22 18 0 22Q-21 18 -23 -6Z',hair,'#05070d',1.3);for(let i=0;i<26;i++){const x=-22+i*1.75;s+=lock(x*.5,-32,x*1.15,-8,x*1.3+(r()-.5)*10,12+r()*22,3,i%4?hair:mix(hair,'#000000',.25));if(i%2)s+=strand(x*.45,-30,x,-10,x*1.2,12+r()*14,rim,.5,.6)}return s}
  s+=P('M-19 -3q-9 -6 -7 6q2 8 8 7M20 -3q8 -6 6 6q-2 8 -8 7',skin,'#241a1c',1.1);
@@ -125,8 +125,8 @@ export function figure(a,era,r){
  // Upper body rotates about the hips; arm joints are authored relative to an upright torso.
  const up=p=>{const x=p[0],y=p[1]+R.drop-hipY;return[f(x*Math.cos(lean)-y*Math.sin(lean)),f(hipY+x*Math.sin(lean)+y*Math.cos(lean))]};
  const sL=up([-19,-34]),sR=up([19,-34]),hL=[-9,hipY],hR=[10,hipY];
- const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return segment(h,k,25,17,c,line)+joint(k,8,c)+segment(k,an,19,11,c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+boot(k,an,boots,trim)};
- const arm=(sh,[e,h],far,open)=>{const E=up(e),H=up(h),c=far?mix(cloth,'#000000',.24):cloth,fore=[f(E[0]+(H[0]-E[0])*.55),f(E[1]+(H[1]-E[1])*.55)];return segment(sh,E,21,16,c,line)+joint(E,7.5,c)+segment(E,H,18,9,c,line)+segment(fore,H,13,10,'#1b1c27','#05070d')+P(`M${fore[0]} ${fore[1]}L${H[0]} ${H[1]}`,'none',trim,1.2,'stroke-dasharray="2 4"')+hand(H,E,skin,open)};
+ const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return limb([h,k,an],[24,17,11],c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+boot(k,an,boots,trim)};
+ const arm=(sh,[e,h],far,open)=>{const E=up(e),H=up(h),c=far?mix(cloth,'#000000',.24):cloth,fore=[f(E[0]+(H[0]-E[0])*.55),f(E[1]+(H[1]-E[1])*.55)];return limb([sh,E,H],[19,15,9],c,line)+limb([fore,H],[12,10],'#1b1c27','#05070d')+hand(H,E,skin,open)};
  const palm=a.pose==='Palm strike',armed=a.weapon==='drawn'||a.weapon==='sheathed';
  out+=arm(sL,R.aL,true,false)+leg(hL,R.lL,true)+leg(hR,R.lR,false);
  // robe skirt panels follow the thighs so the legs stay readable
@@ -134,12 +134,12 @@ export function figure(a,era,r){
  out+=panel(hL,R.lL[0],-1,mix(cloth,'#000000',.2))+panel(hR,R.lR[0],1,cloth);
  // torso: shoulders, chest and narrow waist
  const T=(x,y)=>up([x,y]).join(' ');
+ const closeUp=a.shot==='close';if(closeUp)out+=arm(sR,RIG.Stand.aR,false,false);
  out+=P(`M${T(-9,-46)}L${T(9,-46)}Q${T(23,-44)} ${T(26,-33)}L${T(19,-6)} ${T(13,22)} ${T(17,50)}Q${T(0,58)} ${T(-17,50)}L${T(-13,22)} ${T(-20,-6)} ${T(-26,-33)}Q${T(-23,-44)} ${T(-9,-46)}Z`,cloth,line,1.8);
  out+=P(`M${T(-26,-33)}L${T(-20,-6)} ${T(-13,22)} ${T(-17,50)} ${T(-6,52)} ${T(-6,10)} ${T(-14,-26)}Z`,'#05070d','none',0,'opacity=".45"');
- out+=P(`M${T(13,-40)}Q${T(22,-30)} ${T(16,-6)}`,'none','#a9c4e8',1.1,'opacity=".55"');
+ 
  if(back){out+=P(`M${T(0,-44)}Q${T(3,0)} ${T(0,48)}M${T(-17,-30)}Q${T(-6,-18)} ${T(-4,0)}M${T(17,-30)}Q${T(6,-18)} ${T(4,0)}`,'none','#05070d',1.5,'opacity=".75"')}
  else{out+=P(`M${T(-9,-46)}L${T(1,-18)} ${T(9,-46)}Z`,skin,line,1)+P(`M${T(-12,-46)}L${T(-5,-47)} ${T(10,-12)} ${T(-8,24)} ${T(-13,20)} ${T(3,-10)}Z`,trim,'#0b0e16',1.2)+P(`M${T(11,-46)}L${T(5,-47)} ${T(-1,-29)} ${T(3,-22)}Z`,trim,'#0b0e16',1.2)}
- out+=joint(sL,11,mix(cloth,'#000000',.24));
  for(let i=0;i<9;i++){const x=-15+i*3.7;out+=P(`M${T(x,27)}q${f((r()-.5)*7)} -8 ${f((r()-.5)*9)} -${f(10+r()*12)}`,'none','#05070d',.8,'opacity=".6"')}
  // sash and its trailing ends
  out+=P(`M${T(-15,23)}Q${T(0,29)} ${T(15,23)}L${T(16,37)}Q${T(0,43)} ${T(-16,37)}Z`,ancient?'#7e2a2d':'#232633','#0b0e16',1.4)+P(`M${T(-14,28)}Q${T(0,33)} ${T(14,28)}M${T(-15,33)}Q${T(0,38)} ${T(15,33)}`,'none','#05070d',.8,'opacity=".7"');
@@ -153,7 +153,7 @@ export function figure(a,era,r){
  out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${a.pose==='Look back'?-.88:.88} .88)">`+head(a,r,{back})+'</g>';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-50)}Q${T(0,-38)} ${T(15,-50)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
- out+=joint(sR,11.5,cloth)+arm(sR,R.aR,false,palm)+P(`M${f(sR[0]-9)} ${f(sR[1]-6)}Q${f(sR[0]+6)} ${f(sR[1]-13)} ${f(sR[0]+12)} ${f(sR[1]+3)}`,'none',line,1.6);
+ if(!closeUp)out+=arm(sR,R.aR,false,palm);
  if(armed){const drawn=a.weapon==='drawn',p=drawn?up(R.aR[1]):up([-14,34]);out+=weapon(p,drawn?(BLADE[a.pose]??62):-128,era,drawn,trim)}
  if(a.wounded){out+=P(`M${T(-18,-24)}Q${T(-2,-12)} ${T(-8,4)}Q${T(-16,2)} ${T(-18,-24)}ZM${T(8,2)}q6 9 -2 18q-5 -8 2 -18Z`,'#6f0f15','none',0,'opacity=".8"');for(let i=0;i<30;i++){const p=up([-22+r()*44,-38+r()*82]);out+=`<circle cx="${p[0]}" cy="${p[1]}" r="${f(.5+r()*1.8)}" fill="#7a1117" opacity=".85"/>`}}
  return out+'</g>'}
@@ -161,7 +161,7 @@ export function figure(a,era,r){
 // First-person view: the reader's own arms in the foreground.
 export function povHands(kind,h,cloth='#27324a',skin='#d2a88e',era='ancient'){
  const c=okColor(cloth,'#27324a'),k=okColor(skin,'#d2a88e'),line='#04060b';
- const arm=(from,to,open)=>segment(from,to,190,92,c,line)+segment([from[0]+(to[0]-from[0])*.6,from[1]+(to[1]-from[1])*.6],to,112,92,'#1b1c27',line)+`<g transform="translate(${to[0]} ${to[1]}) rotate(${f(Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI)}) scale(6)">`+hand([0,0],[-1,0],k,open)+'</g>';
+ const arm=(from,to,open)=>limb([from,to],[190,92],c,line)+limb([[from[0]+(to[0]-from[0])*.6,from[1]+(to[1]-from[1])*.6],to],[112,92],'#1b1c27',line)+`<g transform="translate(${to[0]} ${to[1]}) rotate(${f(Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI)}) scale(6)">`+hand([0,0],[-1,0],k,open)+'</g>';
  if(kind==='fists')return arm([20,h+90],[190,h-170],false)+arm([720,h+60],[545,h-130],false);
  if(kind==='palm')return arm([760,h+90],[470,h-250],true);
  if(kind==='sword')return `<g transform="translate(440 ${h-150}) rotate(-26) scale(4.6)">`+weapon([0,0],0,era,true,'#b99a5b')+'</g>'+arm([720,h+110],[452,h-135],false);

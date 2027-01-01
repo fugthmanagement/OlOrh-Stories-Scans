@@ -7,12 +7,15 @@ export const ERAS={
  modern:{label:'Modern',sky:['#446881','#d6e1e2'],ground:'#3b464e',outfit:'street jacket',travel:'motorcar',weapon:'training baton',architecture:'concrete checkpoint'},
  future:{label:'Future',sky:['#352c63','#aaa4d5'],ground:'#34354f',outfit:'utility armor',travel:'hover car',weapon:'light staff',architecture:'metal station'}
 };
-export const BACKGROUNDS=['Mountain pass','Pine forest','Sect gate','Stone bridge','Courtyard','Village road','Night sky','Ink black','Blood moon'];
+export const BACKGROUNDS=['Mountain pass','Pine forest','Sect gate','Stone bridge','Courtyard','Village road','Night sky','Ink black','Blood moon','Burning village','Training cave','Alliance hall'];
 export const VIEWS=['none','fists','palm','sword'];
 export const CAST=[
  {name:'Jin Ha',skin:'#d1ad94',hair:'#222536',cloth:'#343e53',trim:'#cdb38a',face:0,hairStyle:'tied',tags:['traveler','martial artist','young adult']},
  {name:'Elder Seo',skin:'#b69a81',hair:'#d9dce0',cloth:'#39494b',trim:'#bda77a',face:1,hairStyle:'long',tags:['elder','teacher','white hair']},
- {name:'Black Pine guard',skin:'#bc9d86',hair:'#28282b',cloth:'#4a5355',trim:'#a45547',face:2,hairStyle:'short',tags:['sect','uniform','guard']}
+ {name:'Black Pine guard',skin:'#bc9d86',hair:'#28282b',cloth:'#4a5355',trim:'#a45547',face:2,hairStyle:'short',tags:['sect','uniform','guard']},
+ {name:'Captain Mok',skin:'#b08c76',hair:'#1c1a1f',cloth:'#3a2326',trim:'#c0973f',face:3,hairStyle:'tied',tags:['captain','villain','scar']},
+ {name:'Lord Baek',skin:'#c9a58c',hair:'#14121a',cloth:'#191419',trim:'#d2a64f',face:2,hairStyle:'long',tags:['lord','villain','alliance']},
+ {name:'Yun Hwa',skin:'#dbb7a0',hair:'#201820',cloth:'#6b2f3d',trim:'#e3c9a0',face:0,hairStyle:'long',tags:['mother','memory']}
 ];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const hue=(s,f='#344455')=>/^#[a-f\d]{6}$/i.test(s||'')?s:f;
@@ -31,7 +34,26 @@ function dramatic(m,h,r,id){
  for(let i=0;i<26;i++){const x=r()*760-20,y=r()*h;art+=path(`M${x} ${y}q${40+r()*90} ${-30+r()*60} ${90+r()*140} ${-20+r()*40}`,'none',blood?'#12020a':'#03070f',6+r()*26,`opacity="${.25+r()*.4}"`)}
  return art;
 }
+function special(m,h,r){
+ const base=h*.7,fire=m==='Burning village',hall=m==='Alliance hall';
+ let art=`<rect width="720" height="${h}" fill="${fire?'#3a0d08':hall?'#1a0f14':'#0d1116'}"/>`;
+ if(fire){art+=ellipse(360,base,460,h*.4,'#d9531c','opacity=".55"')+ellipse(360,base,260,h*.24,'#ffb347','opacity=".45"');
+  for(let i=0;i<7;i++){const x=i*115-30+r()*30,w=90+r()*50,t=base-70-r()*110;art+=path(`M${x} ${base+40}V${t+50}L${x+w/2} ${t}L${x+w} ${t+50}V${base+40}Z`,'#160806','#050202',3);
+   for(let j=0;j<6;j++){const fx=x+r()*w,fy=t+20+r()*50,z=18+r()*40;art+=path(`M${fx} ${fy}q${-z*.6} ${-z*.5} 0 ${-z*1.6}q${z*.1} ${z*.6} ${z*.5} ${z*.8}q${z*.3} ${z*.5} ${-z*.5} ${z*.8}Z`,pick(r,['#ff7a1f','#ffb02e','#e23b12']),'none',0,'opacity=".9"')}}
+  for(let i=0;i<70;i++)art+=ellipse(r()*720,r()*h,1+r()*3,1+r()*3,'#ffd27a',`opacity="${.3+r()*.6}"`)}
+ else if(hall){for(let i=0;i<6;i++){const x=i<3?20+i*95:490+(i-3)*95;art+=path(`M${x} 0h34V${base+30}h-34Z`,'#4a1418','#0a0405',3)+path(`M${x+6} 0V${base}`,'none','#a8393a',3)}
+  art+=path(`M250 ${base-190}H470V${base}H250Z`,'#2a1a1e','#d2a64f',3)+path(`M290 ${base-150}Q360 ${base-230} 430 ${base-150}L410 ${base}H310Z`,'#6d1a20','#d2a64f',3)+ellipse(360,base-165,34,34,'#d2a64f')+ellipse(360,base-165,22,22,'#1a0f14');
+  for(const x of [215,505])art+=ellipse(x,base-120,16,22,'#ff9d3c')+ellipse(x,base-120,60,70,'#ff9d3c','opacity=".14"')}
+ else{let d=`M0 0H720V${h}`;for(let x=720;x>=0;x-=40)d+=`L${x} ${h*.08+r()*h*.16}`;art+=ellipse(360,base-120,230,260,'#31566a','opacity=".5"')+path(d+'L0 '+h*.9+'Z','none');
+  let top='M0 0H720';for(let x=720;x>=0;x-=36)top+=`L${x} ${40+r()*h*.2}`;art+=path(top+'Z','#1c242b','#05070a',3);
+  for(const [x,s] of [[0,1],[720,-1]])art+=path(`M${x} 0L${x+s*110} ${h*.2} ${x+s*70} ${h*.45} ${x+s*130} ${base} ${x+s*90} ${h}H${x}Z`,'#222b33','#05070a',3);
+  for(let i=0;i<5;i++){const x=150+r()*420,y=base-40-r()*180;art+=path(`M${x} ${y}l10 -30 12 28 -10 12Z`,'#7fe3ff','#0a2a36',2)+ellipse(x+11,y-8,40,40,'#7fe3ff','opacity=".12"')}}
+ art+=path(`M0 ${base+30}Q360 ${base-6} 720 ${base+30}V${h}H0Z`,fire?'#1b0c08':hall?'#2b1a1d':'#1b2228','#05070a',3);
+ for(let i=0;i<60;i++){const t=r(),x=r()*720,y=base+35+t*(h-base-40),w=12+t*50;art+=path(`M${x} ${y}l${w*.4} ${-4-t*6} ${w*.6} ${3+t*4}`,'none',hall?'#7c5a3a':'#46525c',1+t,'opacity=".6"')}
+ return art;
+}
 function terrain(scene,h,r,era,id,preview=false){
+ if(['Burning village','Training cave','Alliance hall'].includes(scene.background))return special(scene.background,h,r);
  if(['Night sky','Ink black','Blood moon'].includes(scene.background))return dramatic(scene.background,h,r,id)+(scene.backgroundArt&&/^data:image\/png;base64,[\w+/=]+$/.test(scene.backgroundArt)?`<image href="${scene.backgroundArt}" width="720" height="${h}" preserveAspectRatio="xMidYMid slice"/>`:'');
  const w=720, base=h*.73, m=scene.background, sky=era.sky, forest=m==='Pine forest',gate=m==='Sect gate'||m==='Courtyard'||m==='Village road',bridge=m==='Stone bridge';
  let art=`<rect width="720" height="${h}" fill="url(#${id}sky)"/>`;
@@ -89,9 +111,10 @@ function pine(x,y,z,r){let out=`<g transform="translate(${x} ${y}) scale(${z})">
 function transport(era,x,y){let s=`<g transform="translate(${x} ${y})">`;if(era==='modern'||era==='future'){s+=path('M-105 0l14-30 42-8 25-32h61l40 35 26 10v25Z',era==='future'?'#727ea9':'#849498','#222d36',3)+path('M-28 -63h60l32 28h-110Z','#c4d7db','#394c59',2);for(const a of [-65,70])s+=ellipse(a,0,20,20,'#222b33')+ellipse(a,0,9,9,'#a6afb5')}else{s+=path('M-80 -30H55V4H-80Z','#887055','#302b28',3)+path('M-84 -30Q-70 -90 48 -75L58 -30Z','#c4b38d','#4e493d',3)+ellipse(-47,4,24,24,'#594a39','stroke="#d0ba8c" stroke-width="4"')+ellipse(31,4,24,24,'#594a39','stroke="#d0ba8c" stroke-width="4"')+path('M58 -10L92 -25 116 -42Q128 -89 151 -73L170 -54 154 -36 140 -43 132 -14 139 24 131 24 120 -8 107 28 99 27 105 -10 87 -9Z','#766354','#302b28',2)}return s+'</g>'}
 function wrap(s,max=31){const rows=[''];for(const word of String(s||'').split(/\s+/)){if(rows.at(-1)&&rows.at(-1).length+word.length>max)rows.push(word);else rows[rows.length-1]+=(rows.at(-1)?' ':'')+word}return rows.slice(0,6)}
 function ragged(x,y,w,h,r){const pts=[];const edge=(ax,ay,bx,by)=>{const n=Math.max(4,Math.round(Math.hypot(bx-ax,by-ay)/14));for(let i=0;i<n;i++){const t=i/n;pts.push((ax+(bx-ax)*t+(r()-.5)*5).toFixed(1)+' '+(ay+(by-ay)*t+(r()-.5)*5).toFixed(1))}};edge(x,y,x+w,y);edge(x+w,y,x+w,y+h);edge(x+w,y+h,x,y+h);edge(x,y+h,x,y);return 'M'+pts.join('L')+'Z'}
-function lettering(text,kind,h,r){if(!text)return '';const lines=wrap(String(text).toUpperCase(),24),lh=37,w=Math.min(660,Math.max(260,Math.max(...lines.map(x=>x.length))*20+64)),hh=lines.length*lh+36,x=(720-w)/2,y=kind==='bottom'?h-hh-26:26;
+function lettering(text,kind,h,r,who){if(!text)return '';const lines=wrap(String(text).toUpperCase(),24),lh=37,w=Math.min(660,Math.max(260,Math.max(...lines.map(x=>x.length))*20+64)),hh=lines.length*lh+36,x=(720-w)/2,y=kind==='bottom'?h-hh-26:26;
  const box=kind==='speech'?`M${x+42} ${y}H${x+w-42}Q${x+w} ${y} ${x+w} ${y+hh/2}Q${x+w} ${y+hh} ${x+w-42} ${y+hh}H${x+42}Q${x} ${y+hh} ${x} ${y+hh/2}Q${x} ${y} ${x+42} ${y}Z`:ragged(x,y,w,hh,r);
- return '<g>'+(kind==='speech'?path(`M${x+w*.56} ${y+hh-8}l34 40 -6 -44`,'#fff','#08090d',4):'')+path(box,'#fff','#08090d',4.5)+`<text text-anchor="middle" font-family="'Comic Neue','Arial Narrow',Arial,sans-serif" font-size="30" font-weight="800" font-style="italic" fill="#08090d">`+lines.map((l,i)=>`<tspan x="360" y="${y+46+i*lh}">${E(l)}</tspan>`).join('')+'</text></g>'}
+ return '<g>'+(kind==='speech'?path(`M${x+w*.56} ${y+hh-8}l34 40 -6 -44`,'#fff','#08090d',4):'')+path(box,'#fff','#08090d',4.5)+`<text text-anchor="middle" font-family="'Comic Neue','Arial Narrow',Arial,sans-serif" font-size="30" font-weight="800" font-style="italic" fill="#08090d">`+lines.map((l,i)=>`<tspan x="360" y="${y+46+i*lh}">${E(l)}</tspan>`).join('')+'</text>'+(who?nametag(who,x,y):'')+'</g>'}
+function nametag(who,x,y){const t=String(who).slice(0,18).toUpperCase(),w=t.length*13+30,left=Math.max(12,x+10);return `<rect x="${left}" y="${y-18}" width="${w}" height="30" rx="7" fill="#08090d" stroke="#fff" stroke-width="2"/><text x="${left+w/2}" y="${y+4}" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#ffd98a">${E(t)}</text>`}
 function sfx(text,h){if(!text)return '';const t=E(String(text).slice(0,14).toUpperCase());return `<g font-family="Impact,'Arial Black',sans-serif" font-style="italic" font-weight="900" paint-order="stroke" stroke="#08090d" stroke-width="11" stroke-linejoin="round" fill="#fff"><text x="26" y="${h*.6}" font-size="62" transform="rotate(-16 100 ${h*.6})">${t}</text></g>`}
 let serial=0;
 export function renderScene(scene,{preview=false}={}){
@@ -107,7 +130,7 @@ export function renderScene(scene,{preview=false}={}){
  if(scene.effect==='wind'||scene.effect==='slash')for(let i=0;i<58;i++){let x=r()*720,y=r()*h;art+=line(x,y,x+22+r()*60,y-8-r()*15,i%3?'#e4ece5':'#e5b784',.7+r()*1.2,.18+r()*.4)}
  if(scene.effect==='impact'){for(let i=0;i<36;i++){let angle=r()*Math.PI*2,rad=45+r()*135;art+=line(360+Math.cos(angle)*rad,h*.53+Math.sin(angle)*rad,360+Math.cos(angle)*(rad+30),h*.53+Math.sin(angle)*(rad+30),'#eac68f',2,.8)}}
  art+=`<rect width="720" height="${h}" fill="url(#${id}vignette)" pointer-events="none"/><rect width="720" height="${h}" filter="url(#${id}grain)" opacity=".10" pointer-events="none"/>`;
- if(!preview)art+=sfx(scene.sfx,h)+lettering(scene.text,scene.lettering,h,r);
+ if(!preview)art+=sfx(scene.sfx,h)+lettering(scene.text,scene.lettering,h,r,scene.speaker);
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}" role="img" aria-label="${E(scene.title||scene.background)}"><defs><linearGradient id="${id}sky" x2=".1" y2="1"><stop stop-color="${era.sky[0]}"/><stop offset="1" stop-color="${era.sky[1]}"/></linearGradient><radialGradient id="${id}fog"><stop stop-color="#eef5ef" stop-opacity=".9"/><stop offset="1" stop-color="#d5e3e0" stop-opacity="0"/></radialGradient><radialGradient id="${id}vignette"><stop offset=".48" stop-color="#101a2a" stop-opacity="0"/><stop offset="1" stop-color="#101a2a" stop-opacity=".45"/></radialGradient><filter id="${id}grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".66" numOctaves="3" seed="${(+scene.seed||1)%100}" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter></defs>${art}</svg>`;
 }
 export function makeActor(preset=0,props={}){return {...CAST[preset%CAST.length],id:'a'+Math.random().toString(36).slice(2),pose:'Stand',x:360,y:410,scale:1.9,shot:'full',facing:'right',weapon:'sheathed',...props}}

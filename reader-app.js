@@ -1,4 +1,4 @@
-import {renderScene,makeScene,makeActor} from './cheonmah-art.js?v=2.2';
+import {renderScene,makeScene,makeActor} from './cheonmah-art.js';
 import {addWorkspaceUpdateControls} from './workspace-update.js';
 import {readStoryJSON,contentStatus} from './content-store.js?v=1.17';
 import {renderPage} from './art.js?v=1.17';
@@ -16,7 +16,7 @@ function icoButton(key,label,fn){const b=button('',fn,'ra-icon-button',key);b.se
 const titleOf=s=>s.id==='maelstory'?'Mael Story / Cheon Ito Kabouke':s.title;
 const chapterLabel=n=>'Ch. '+(Number.isInteger(+n)?String(n).padStart(3,'0'):n);
 const PROFILES={
- cheonmah:{palette:['#141d25','#456b74','#c6d9cd','#eed4a5'],motif:'mountain',subtitle:'The Bell Beyond the Pass',description:'A lone traveler crosses the Black Pine pass. A closed gate, a stranded medicine cart and a bell that rings at the wrong hour begin an original wuxia story.'},
+ cheonmah:{palette:['#141d25','#456b74','#c6d9cd','#eed4a5'],motif:'mountain',subtitle:'Birth of the Heavenly Demon',description:'A lone traveler crosses the Black Pine pass. A closed gate, a stranded medicine cart and a bell that rings at the wrong hour begin an original wuxia story.'},
  maelstory:{palette:['#11162e','#274a82','#82d8d8','#f0e5b4'],motif:'city',subtitle:'The World After the Gates',description:'A world transformed by Gates believes the hunter era is stable. While the Ten Stars debate his absence, Mael tests artificial status windows in abandoned countries, and Cheon’s hidden authority begins to surface.'},
  beginning:{palette:['#151a31','#9b4b3f','#f2bc77','#f5ead3'],motif:'mountain',subtitle:'An original universe',description:'An original Action, System and Hunter universe in development.'},
  worlds_after:{palette:['#132527','#35666c','#baf0c9','#e2d28d'],motif:'ruins',subtitle:'The world that remains',description:'An original Apocalypse, Worldbuilding and Hunter universe in development.'},
@@ -49,7 +49,7 @@ export function initReadingApp({stories,compiled,loadDraft,openPublished,closePu
  function getRows(){
   const published=manifest?.chapters?.map(c=>({chapter:c.chapter,title:c.title,pageCount:+c.pageCount||0,paragraphCount:+c.paragraphCount||0}))||[];
   const rows=stories.map(s=>({...s,chapters:s.id==='maelstory'?published:[],status:s.id==='maelstory'?'Ongoing':'Draft',description:PROFILES[s.id]?.description||'Original story in development.',source:s.id==='maelstory'?'published':'draft'}));
-  rows.unshift({id:'cheonmah',title:'Cheon-Mah',genres:['Wuxia','Martial Arts','Adventure'],source:'visual',status:'Ongoing',description:PROFILES.cheonmah.description,chapters:[{chapter:1,title:'The Bell Beyond the Pass',pageCount:3,paragraphCount:0}]});
+  rows.unshift({id:'cheonmah',title:'Cheon-Mah',genres:['Wuxia','Martial Arts','Adventure'],source:'visual',status:'Ongoing',description:PROFILES.cheonmah.description,chapters:[['Birth of the Heavenly Demon',43],['The Road to the Alliance',6],['The Alliance Hall',6],['Heavenly Demon',6]].map(([title,pageCount],i)=>({chapter:i+1,title,pageCount,paragraphCount:0}))});
   const by=new Map(rows.map(x=>[x.id,x]));for(const r of compiled()||[]){
    if(!r||!r.story||!r.parts?.length)continue;const id=String(r.story);let s=by.get(id);if(!s||s.source==='published'){const localId='local:'+id; s=by.get(localId);if(!s){s={id:localId,title:r.storyTitle||'Local story',genres:[r.category||'Original'],source:'local',status:'Local draft',description:'Your saved original chapter, stored on this device.',chapters:[]};rows.push(s);by.set(localId,s)}}else if(s.source==='draft'){s={...s,source:'local',status:'Local draft',chapters:[]};rows[rows.findIndex(x=>x.id===s.id)]=s;by.set(s.id,s)}
    if(!s.chapters.some(c=>String(c.chapter)===String(r.chapter)))s.chapters.push({...r,chapter:r.chapter,local:true});
@@ -118,7 +118,7 @@ export function initReadingApp({stories,compiled,loadDraft,openPublished,closePu
  function theme(){state.readerTheme=state.readerTheme==='dark'?'light':'dark';save();document.body.classList.toggle('ra-reading-dark',state.readerTheme==='dark')}
  function page(n){if(!reading)return;const value=Math.max(1,Math.min(reading.count||1,Math.round(+n)||1));if(reading.s.source==='published')window.dispatchEvent(new CustomEvent('olorh-reader-jump',{detail:{page:value}}));else{const a=localRoot.querySelector('[data-local-page="'+value+'"]');if(a){a.scrollIntoView({block:'start',behavior:'instant'});localCurrent=value;syncReader({chapter:reading.chapter,mode:localMode,page:value,count:reading.count})}}}
  async function read(s,ch,mode='comic',resume=true){
-  if(s.source==='visual'){persistRecent(s.id,{chapter:1,mode:'comic',page:1,offset:0});location.href='cheonmah.html#read';return}
+  if(s.source==='visual'){persistRecent(s.id,{chapter:1,mode:'comic',page:1,offset:0});location.href='cheonmah.html?chapter='+(Number(chapter)||1)+'#read';return}
   rememberRoute();$('ra-reader-menu').hidden=true;if(reading){stopLocal();closePublished()}closeWorkspace();const c=s.chapters.find(x=>String(x.chapter)===String(ch))||s.chapters[0];if(!c)return;reading={s,chapter:c.chapter,mode:c.pageCount?mode:'novel',page:1,count:c.pageCount||c.paragraphCount||1,offset:0};selected=s;screenName='reading';document.body.dataset.readerScreen='reading';document.body.classList.add('ra-reading');document.body.classList.toggle('ra-reading-dark',state.readerTheme==='dark');shell.hidden=true;nav.hidden=true;chrome.hidden=false;toggleChrome(true);const saved=resume&&String(recent(s.id)?.chapter)===String(c.chapter)&&recent(s.id)?.mode===reading.mode?recent(s.id):null;
   if(s.source==='published'){syncReader({chapter:c.chapter,mode:reading.mode,page:saved?.page||1,count:reading.count});await openPublished({chapter:c.chapter,mode:reading.mode,resume,initialPage:saved?.page,initialOffset:saved?.offset});return}
   await readLocal(s,c,reading.mode,saved);
