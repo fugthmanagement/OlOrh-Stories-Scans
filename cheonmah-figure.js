@@ -22,7 +22,7 @@ export const RIG={
  'Palm strike':pose([[-36,10],[-40,34]],[[46,-28],[76,-38]],[[-40,100],[-68,160]],[[40,94],[46,160]],{drop:18,lean:12}),
  Block:pose([[-6,-14],[22,-46]],[[42,-16],[24,-52]],[[-30,104],[-46,160]],[[28,102],[36,160]],{drop:12,lean:-8}),
  'High kick':pose([[-42,-6],[-60,14]],[[26,6],[38,-22]],[[-8,106],[-18,160]],[[52,46],[98,12]],{lean:-22}),
- 'Low sweep':pose([[-40,14],[-54,44]],[[34,22],[40,56]],[[-36,92],[-14,140]],[[48,96],[94,154]],{drop:50,lean:18}),
+ 'Low sweep':pose([[-40,14],[-54,44]],[[34,22],[40,56]],[[-40,104],[-30,158]],[[48,96],[94,154]],{drop:50,lean:18}),
  'Flying kick':pose([[-44,-26],[-68,-34]],[[36,-2],[58,-20]],[[-24,94],[-56,80]],[[46,66],[92,72]],{lean:-10,drop:-14}),
  Jump:pose([[-40,-36],[-50,-66]],[[40,-34],[52,-64]],[[-36,80],[-24,122]],[[34,72],[40,116]],{drop:-22}),
  'Knocked back':pose([[-18,-40],[-6,-68]],[[46,-22],[66,-48]],[[10,96],[42,128]],[[36,88],[76,108]],{lean:-36,drop:6}),
@@ -57,8 +57,12 @@ function hand(p,prev,skin,open){const hang=!open&&Math.abs(Math.atan2(p[1]-prev[
  if(open){s+=P('M-3 -7L6 -9 12 -10 19 -9 13 -6 22 -5 22 -2 14 -2 23 0 22 3 13 2 20 5 18 7 8 7 -3 6Z',skin,'#241a1c',1.1)+P('M1 -6q3 -8 9 -9q1 3 -3 5l-1 4',skin,'#241a1c',1)}
  else{s+=P('M-3 -7L6 -8 12 -6 13 5 8 8 -3 6Z',skin,'#241a1c',1.2)+P('M7 -7l1 13M10 -6l1 10M-1 -3q6 1 5 7','none','#5a3a36',.8)}
  return s+'</g>'}
-function boot(k,a,color,trim){const air=a[1]<150;const ang=air?Math.atan2(a[1]-k[1],a[0]-k[0])*180/Math.PI-90+35:0;
- return `<g transform="translate(${a[0]} ${a[1]}) rotate(${f(ang)})">`+P('M-7 -17L7 -17 9 -3 19 0Q24 2 22 6L-7 7Q-11 2 -9 -5Z',color,'#06080e',1.6)+P('M-8 -11L8 -8','none',trim,1.8)+'</g>'}
+// The foot turns with the shin: flat when planted, pointed in the air, folded back when kneeling.
+export function footAngle(k,a){const shin=Math.atan2(a[1]-k[1],a[0]-k[0])*180/Math.PI;
+ if(a[1]>=148)return{angle:k[1]>=140&&a[0]<k[0]?70:0,flip:false};
+ const raw=shin-90+40;return{angle:((raw+540)%360)-180,flip:false}}
+function boot(k,a,color,trim,outward=false){const {angle,flip}=footAngle(k,a),mirror=flip||(outward&&a[1]>=148&&a[0]<-8);
+ return `<g transform="translate(${a[0]} ${a[1]}) rotate(${f(angle)})${mirror?' scale(-1 1)':''}">`+P('M-7 -15Q0 -18 7 -15L9 -4Q14 -1 19 1Q23 4 21 6L-6 7Q-10 3 -8 -5Z',color,'#06080e',1.5)+P('M-7 -10Q0 -8 8 -11','none',trim,1.6)+'</g>'}
 
 // Tapered hair lock: root, curve control, tip.
 const lock=(x,y,cx,cy,tx,ty,w,fill,line='#05070d')=>P(`M${f(x-w)} ${f(y)}Q${f(cx-w*.7)} ${f(cy)} ${f(tx)} ${f(ty)}Q${f(cx+w*.7)} ${f(cy+2)} ${f(x+w)} ${f(y)}Z`,fill,line,.7);
@@ -203,7 +207,7 @@ export function figure(a,era,r){
  // Upper body rotates about the hips; arm joints are authored relative to an upright torso.
  const up=p=>{const x=p[0],y=p[1]+R.drop-hipY;return[f(x*Math.cos(lean)-y*Math.sin(lean)),f(hipY+x*Math.sin(lean)+y*Math.cos(lean))]};
  const sL=up([-19,-34]),sR=up([19,-34]),hL=[-9,hipY],hR=[10,hipY];
- const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return limb([h,k,an],[24,17,15],c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+boot(k,an,boots,trim)};
+ const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return limb([h,k,an],[24,17,15],c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+(R.lotus?'':boot(k,an,boots,trim,!SIDEWAYS.includes(a.pose)))};
  const arm=(sh,[e,h],far,open)=>{const E=up(e),H=up(h),c=far?mix(cloth,'#000000',.24):cloth,fore=[f(E[0]+(H[0]-E[0])*.55),f(E[1]+(H[1]-E[1])*.55)];if(a.build==='muscular'){const sk=far?mix(skin,'#3a1a26',.28):skin,bulge=P(`M${f(sh[0]*.55+E[0]*.45-4)} ${f(sh[1]*.55+E[1]*.45-9)}q11 9 1 20M${f(E[0]-3)} ${f(E[1]+6)}q7 8 3 17`,'none',mix(skin,'#3a1a26',.55),1.6);return limb([sh,E,H],[31,21,11],sk,line)+bulge+limb([fore,H],[15,12],'#1b1c27','#05070d')+hand(H,E,sk,open)}return limb([sh,E,H],[19,15,9],c,line)+limb([fore,H],[12,10],'#1b1c27','#05070d')+hand(H,E,skin,open)};
  const palm=a.pose==='Palm strike',armed=a.weapon==='drawn'||a.weapon==='sheathed';
  out+=arm(sL,R.aL,true,false)+leg(hL,R.lL,true)+leg(hR,R.lR,false);

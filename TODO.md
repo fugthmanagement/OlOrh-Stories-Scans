@@ -1,6 +1,6 @@
 # Patch list (2027-01-02) — owner request. Each number is its own push. [x] = pushed.
 - [x] 0. Rounder female skull, softer hero jaw (e75dad2)
-- [ ] 1. Feet follow the legs (kicks, jumps, kneeling, front stance)
+- [x] 1. Feet follow the legs (kicks, jumps, kneeling, front stance)
 - [ ] 2. True lotus (cross-legged) sitting pose
 - [ ] 3. Beautiful faces: soft face outline, expressive eyes, neck (men, women, kids)
 - [ ] 4. Flowing hair and softer line blending
