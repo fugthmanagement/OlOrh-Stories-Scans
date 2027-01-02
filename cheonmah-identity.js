@@ -9,7 +9,10 @@ export const GEAR=['band','fringe','helmet','straw','knot','bald'];
 const RANGE={w:[.9,1.12],jaw:[.82,1.22],chin:[.86,1.14],eye:[.76,1.2],tilt:[-2.5,2.5],gap:[.86,1.16],brow:[.6,1.7],nose:[.72,1.4],mouth:[.74,1.3],tall:[.93,1.07],bulk:[.92,1.14]};
 const HAIR_COLORS=['#15131a','#222536','#2b1d14','#3a2a24','#4a3626','#101018','#33302f'];
 export function rollFace(seed){const r=rand(seed),d={};for(const[k,[a,b]]of Object.entries(RANGE))d[k]=Math.round((a+(b-a)*r())*100)/100;
- d.beard=BEARDS[Math.floor(r()*BEARDS.length)];d.mole=r()<.22?Math.floor(r()*4)+1:0;d.freckles=r()<.12;d.skin=Math.round((r()*.34-.12)*100)/100;d.gear=Math.floor(r()*GEAR.length);d.hairColor=HAIR_COLORS[Math.floor(r()*HAIR_COLORS.length)];return d}
+ d.beard=BEARDS[Math.floor(r()*BEARDS.length)];d.mole=r()<.22?Math.floor(r()*4)+1:0;d.freckles=r()<.12;d.skin=Math.round((r()*.34-.12)*100)/100;d.gear=Math.floor(r()*GEAR.length);d.hairColor=HAIR_COLORS[Math.floor(r()*HAIR_COLORS.length)];d.shoe=SHOES[Math.floor(r()*SHOES.length)];return d}
+export const SHOES=['boot','cloth','sandal','bare','greave'];
+const NAMED_SHOES={Sheonma:'cloth','Elder Seo':'sandal','Captain Mok':'greave','Lord Baek':'boot','Yun Hwa':'cloth',Bo:'bare',Mina:'sandal',Wol:'boot','Han Seol':'boot'};
+export const shoeOf=a=>a.footwear||NAMED_SHOES[a.name]||faceOf(a).shoe||'boot';
 // Named cast: designed by hand so the leads never resemble each other.
 const calm={beard:'none',mole:0,freckles:false,skin:0};
 const NAMED={

@@ -10,7 +10,7 @@ const CHILDREN=['bo','mina'];
 const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',sheonma:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother',bo:'bo',mina:'mina',wol:'wol',han:'han','han seol':'han',spirit:'spirit',shadow:'spirit','shadow master':'spirit'};
 export const PLACES={mountain:'Mountain pass',forest:'Pine forest',gate:'Sect gate',bridge:'Stone bridge',courtyard:'Courtyard',village:'Village road',night:'Night sky',black:'Ink black',blood:'Blood moon',fire:'Burning village',cave:'Training cave',hall:'Alliance hall'};
 // word -> [pose, effect, sound, hits someone]
-export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand'],sheathes:['Stand'],surrounds:['Guard'],walks:['Walk','wind'],runs:['Sprint','wind','TAT TAT'],charges:['Sprint','wind','TAT TAT',1],kneels:['Kneel'],bows:['Bow'],waits:['Arms crossed'],turns:['Look back'],
+export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand'],sheathes:['Stand'],surrounds:['Guard'],walks:['Walk','wind'],runs:['Sprint','wind','TAT TAT'],charges:['Sprint','wind','TAT TAT',1],kneels:['Kneel'],crouches:['Crouch'],stoops:['Bend down'],bows:['Bow'],waits:['Arms crossed'],turns:['Look back'],
  punches:['Lunge punch','impact','PAAK',1],kicks:['High kick','impact','FWIP',1],strikes:['Palm strike','impact','BOOM',1],sweeps:['Low sweep','wind','SWEEP',1],blocks:['Block','impact','TOK',1],guards:['Guard'],
  leaps:['Jump','wind','HUP'],flies:['Flying kick','impact','KWAA',1],slashes:['Slash','slash','KAANG',1],draws:['Draw','','SHIING'],raises:['Sword high','','HUMM'],falls:['Knocked back','','THUD'],staggers:['Stagger'],attacks:['Sprint','wind','RAAH',1]};
 const MOODS=['calm','angry','grit','shout','smirk','shocked','tired','tears','closed'];
@@ -108,7 +108,7 @@ export function directChapter(story,number=1){
   page.beats.forEach((raw,j)=>{
    const b={...raw};if(isStateBeat(b)){remember(ledger,b);return}if(b.rank){rank[b.who]=b.rank;b.mood='calm'}if(b.say&&(b.listener||last)&&(b.listener||last)!==b.who&&!b.thought)b.other=b.listener||last;
    // State first: what this beat changes stays true for the panels after it.
-   if(b.do==='lies'||b.do==='sits'||b.do==='kneels')posture[b.who]=ACTIONS[b.do][0];else if(b.do&&b.who&&b.do!=='surrounds')delete posture[b.who];
+   if(['lies','sits','kneels','crouches'].includes(b.do))posture[b.who]=ACTIONS[b.do][0];else if(b.do&&b.who&&b.do!=='surrounds')delete posture[b.who];
    if(b.do==='takes')owns.add(b.who);if(b.do==='draws'){owns.add(b.who);drawn.add(b.who)}if(b.do==='sheathes')drawn.delete(b.who);if(SWORD.includes(b.do)){owns.add(b.who);drawn.add(b.who)}
    if(b.who&&!b.count&&!seen.includes(b.who))seen.push(b.who);
    const cast=(seen.length?[...seen]:[...new Set(everyone)].filter(w=>w!=='soldier').slice(0,3)).slice(-4);
