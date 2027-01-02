@@ -7,9 +7,9 @@ export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5};
 const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother'};
 export const PLACES={mountain:'Mountain pass',forest:'Pine forest',gate:'Sect gate',bridge:'Stone bridge',courtyard:'Courtyard',village:'Village road',night:'Night sky',black:'Ink black',blood:'Blood moon',fire:'Burning village',cave:'Training cave',hall:'Alliance hall'};
 // word -> [pose, effect, sound, hits someone]
-export const ACTIONS={stands:['Stand'],walks:['Walk','wind'],runs:['Sprint','wind','TAT TAT'],charges:['Sprint','wind','TAT TAT',1],kneels:['Kneel'],bows:['Bow'],waits:['Arms crossed'],turns:['Look back'],
- punches:['Lunge punch','impact','PAAK',1],kicks:['High kick','slash','FWIP',1],strikes:['Palm strike','impact','BOOM',1],sweeps:['Low sweep','wind','SWEEP',1],blocks:['Block','impact','TOK',1],guards:['Guard'],
- leaps:['Jump','wind','HUP'],flies:['Flying kick','slash','KWAA',1],slashes:['Slash','slash','KAANG',1],draws:['Draw','wind','SHIING'],raises:['Sword high','wind','HUMM'],falls:['Knocked back','impact','THUD'],staggers:['Stagger'],attacks:['Sprint','wind','RAAH',1]};
+export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand'],sheathes:['Stand'],surrounds:['Guard'],walks:['Walk','wind'],runs:['Sprint','wind','TAT TAT'],charges:['Sprint','wind','TAT TAT',1],kneels:['Kneel'],bows:['Bow'],waits:['Arms crossed'],turns:['Look back'],
+ punches:['Lunge punch','impact','PAAK',1],kicks:['High kick','impact','FWIP',1],strikes:['Palm strike','impact','BOOM',1],sweeps:['Low sweep','wind','SWEEP',1],blocks:['Block','impact','TOK',1],guards:['Guard'],
+ leaps:['Jump','wind','HUP'],flies:['Flying kick','impact','KWAA',1],slashes:['Slash','slash','KAANG',1],draws:['Draw','','SHIING'],raises:['Sword high','','HUMM'],falls:['Knocked back','','THUD'],staggers:['Stagger'],attacks:['Sprint','wind','RAAH',1]};
 const MOODS=['calm','angry','grit','shout','smirk','shocked','tired','tears','closed'];
 const SWORD=['slashes','draws','raises'];
 const NAMES=Object.keys(ALIAS).sort((a,b)=>b.length-a.length).join('|');
@@ -34,19 +34,34 @@ export function parseStory(text,title='My story'){
 
 const stand=(h,scale,low)=>Math.round(h-(low?170:55)-165*scale);
 function person(who,props){const a=makeActor(WHO[who],props);if(who==='soldier')a.name='Black Pine soldier';return a}
+const GROUND=820;
+// Characters placed on one shared floor, each in the posture the story left them in.
+function stage(b,s,list,scale=2.1){const xs={1:[360],2:[220,510],3:[150,370,580],4:[110,280,450,620],5:[90,225,360,495,630]}[list.length]||[];
+ return list.map((w,i)=>{const down=s.posture[w]==='Lying',x=down?360:xs[i];return person(w,{x,y:GROUND-170*scale+(down?34:0),scale,facing:down?'right':x>360?'left':'right',weapon:'none',...s.look(w),expression:w===b.who&&b.mood?b.mood:s.posture[w]==='Lying'&&s.dead.has(w)?'closed':'calm'})})}
+function ring(b,s){const who=b.who,n=Math.min(8,b.count||6),target=b.to||'jin';
+ const spots=[[150,430,1.15],[360,405,1.05],[570,430,1.15],[70,520,1.65],[650,520,1.65],[120,760,2.7],[610,770,2.7],[255,400,1]].slice(0,n);
+ const men=groupActor(person(who,{pose:'Guard',expression:'angry',...s.look(who),weapon:s.drawn.has(who)?'drawn':'none'}),Math.max(2,n)).slice(0,n);
+ men.forEach((a,i)=>{const [x,y,scale]=spots[i];Object.assign(a,{x,y,scale,facing:x>360?'left':'right',view:scale>2.5?'back':'side'})});
+ return[...men,person(target,{x:360,y:560,scale:1.9,pose:'Guard',expression:'grit',...s.look(target),weapon:s.drawn.has(target)?'drawn':'none'})]}
 // Every shot lists the goals it can satisfy, its price, and how it builds the panel.
 const SHOTS={
- wide:{goals:['place'],cost:1,build:()=>({height:760,actors:[]})},
- black:{goals:['place'],cost:3,build:()=>({height:440,background:'Ink black',actors:[]})},
- close:{goals:['face'],cost:1,build:(b,s)=>({height:900,breath:true,actors:[person(b.who,{x:360,y:900,scale:7.4,shot:'close',expression:b.mood,weapon:'none',...s.look(b.who)})]})},
- reply:{goals:['face'],cost:2,need:b=>b.other,build:(b,s)=>({height:1000,actors:[person(b.who,{x:465,y:520,scale:2.2,facing:'left',expression:b.mood,pose:'Stand',weapon:'none',...s.look(b.who)}),person(b.other,{x:150,y:1010,scale:4.6,view:'back',shot:'close',weapon:'none',...s.look(b.other)})]})},
- crowd:{goals:['crowd'],cost:1,build:(b,s)=>({height:880,actors:groupActor(person(b.who,{y:520,scale:2.4,pose:b.do?ACTIONS[b.do][0]:'Guard',expression:b.mood||'angry',weapon:'drawn',...s.look(b.who)}),b.count||6)})},
- solo:{goals:['body'],cost:1,build:(b,s)=>{const h=1000,k=2.8;return{height:h,actors:[person(b.who,{pose:ACTIONS[b.do][0],x:360,y:stand(h,k,true),scale:k,expression:s.mood(b),...s.look(b.who),weapon:SWORD.includes(b.do)?'drawn':'none'})]}}},
- side:{goals:['contact'],cost:1,need:b=>b.to,build:(b,s)=>{const y=stand(980,2.15),w=SWORD.includes(b.do)?'drawn':'none';return{height:980,actors:[person(b.who,{x:225,y:y+30,scale:2.5,facing:'right',view:'side',pose:ACTIONS[b.do][0],expression:'shout',...s.look(b.who),weapon:w}),person(b.to,{x:545,y:y-40,scale:1.85,facing:'left',view:'side',pose:s.reaction(b.do),expression:'grit',...s.look(b.to),weapon:w})]}}},
- shoulder:{goals:['contact'],cost:1.4,need:b=>b.to,build:(b,s)=>({height:1000,actors:[person(b.who,{x:465,y:520,scale:2.2,facing:'left',pose:ACTIONS[b.do][0],expression:'shout',...s.look(b.who),weapon:SWORD.includes(b.do)?'drawn':'none'}),person(b.to,{x:150,y:1010,scale:4.6,view:'back',shot:'close',weapon:'none',...s.look(b.to)})]})},
- eyes:{goals:['contact'],cost:1.6,need:b=>b.to==='jin',build:(b,s)=>({height:1040,pov:SWORD.includes(b.do)?'sword':b.do==='strikes'?'palm':'fists',povCloth:CAST[0].cloth,povSkin:CAST[0].skin,actors:[person(b.who,{x:360,y:480,scale:3,facing:'left',pose:ACTIONS[b.do][0],expression:'shout',...s.look(b.who),weapon:SWORD.includes(b.do)?'drawn':'none'})]})}
+ wide:{goals:['place'],cost:1,build:(b,s)=>({height:900,actors:stage({},s,s.cast,1.55)})},
+ ring:{goals:['ring'],cost:1,build:(b,s)=>({height:1060,actors:ring(b,s)})},
+ tableau:{goals:['tableau'],cost:1,build:(b,s)=>({height:960,actors:stage(b,s,s.pair(b),2)})},
+ tableauNear:{goals:['tableau'],cost:1.2,build:(b,s)=>({height:960,camera:{z:1.55,x:300,y:640,tilt:-4},actors:stage(b,s,s.pair(b),2)})},
+ close:{goals:['face'],cost:1,build:(b,s)=>({height:900,breath:true,actors:[person(b.who,{x:360,y:s.kid(b.who)?640:900,scale:7.4,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
+ eyesClose:{goals:['face'],cost:1.7,build:(b,s)=>({height:640,camera:{z:1.9,x:360,y:250,tilt:3},actors:[person(b.who,{x:360,y:s.kid(b.who)?420:720,scale:6.6,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
+ reply:{goals:['face'],cost:1.5,need:b=>b.other,build:(b,s)=>({height:1000,actors:[person(b.who,{x:465,y:520,scale:2.2,facing:'left',pose:'Stand',weapon:'none',...s.look(b.who),expression:b.mood}),person(b.other,{x:150,y:1010,scale:4.6,view:'back',shot:'close',weapon:'none',...s.look(b.other)})]})},
+ two:{goals:['face'],cost:1.8,need:b=>b.other,build:(b,s)=>({height:900,actors:stage(b,s,[b.other,b.who],2.2)})},
+ crowd:{goals:['crowd'],cost:1,build:(b,s)=>({height:880,actors:groupActor(person(b.who,{y:520,scale:2.4,pose:b.do?ACTIONS[b.do][0]:'Guard',expression:b.mood||'angry',...s.look(b.who),weapon:s.drawn.has(b.who)?'drawn':'none'}),b.count||6)})},
+ solo:{goals:['body'],cost:1,build:(b,s)=>{const h=1000,k=2.8;return{height:h,actors:[person(b.who,{x:360,y:stand(h,k,true),scale:k,expression:s.mood(b),...s.look(b.who),pose:ACTIONS[b.do][0]})]}}},
+ high:{goals:['body'],cost:1.4,build:(b,s)=>({height:900,camera:{z:1.18,x:360,y:470,tilt:-7},actors:[person(b.who,{x:360,y:420,scale:2,expression:s.mood(b),...s.look(b.who),pose:ACTIONS[b.do][0]})]})},
+ side:{goals:['contact'],cost:1,need:b=>b.to,build:(b,s)=>{const y=stand(980,2.15);return{height:980,actors:[person(b.who,{x:225,y:y+30,scale:2.5,facing:'right',view:'side',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]}),person(b.to,{x:545,y:y-40,scale:1.85,facing:'left',view:'side',expression:'grit',...s.look(b.to),pose:s.reaction(b.do)})]}}},
+ shoulder:{goals:['contact'],cost:1.4,need:b=>b.to,build:(b,s)=>({height:1000,camera:{z:1.12,x:360,y:520,tilt:6},actors:[person(b.who,{x:465,y:520,scale:2.2,facing:'left',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]}),person(b.to,{x:150,y:1010,scale:4.6,view:'back',shot:'close',...s.look(b.to),weapon:'none'})]})},
+ eyes:{goals:['contact'],cost:1.6,need:b=>b.to==='jin',build:(b,s)=>({height:1040,pov:SWORD.includes(b.do)?'sword':b.do==='strikes'?'palm':'fists',povCloth:s.look('jin').cloth,povSkin:CAST[0].skin,actors:[person(b.who,{x:360,y:480,scale:3,facing:'left',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]})]})}
 };
-const goalOf=b=>b.tell?'place':b.count?'crowd':b.say?'face':b.to?'contact':'body';
+const OUTFIT={village:['#8a6234','#e0c99a'],travel:['#3d5247','#c9b184'],train:['#4a5a7a','#d5c59a'],demon:['#17101c','#c9303c']};
+const goalOf=b=>b.tell?'place':b.do==='surrounds'?'ring':b.low?'tableau':b.count?'crowd':b.say?'face':b.to?'contact':'body';
 // Dynamic programming over the page: cheapest sequence of shots where each one meets its beat's goal.
 export function planShots(beats){
  let paths=[{cost:0,shots:[]}];
@@ -58,15 +73,34 @@ export function planShots(beats){
 
 export function directChapter(story,number=1){
  const n=Math.max(1,Math.min(story.chapters.length,Math.trunc(+number)||1)),chapter=story.chapters[n-1];
- let seed=n*10000;const wounded=new Set(),scarf=new Set();
+ let seed=n*10000;const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord']),drawn=new Set();
  const pages=chapter.pages.map((page,pi)=>{
   (page.hurt||[]).forEach(w=>wounded.add(w));(page.heal||[]).forEach(w=>wounded.delete(w));if(page.scarf)scarf.add('jin');
-  let last;const beats=page.beats.map(b=>{const other=b.say&&last&&last!==b.who?last:undefined;if(b.who)last=b.to||b.who;return{...b,other}});
-  const look=w=>({...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'&&scarf.has('jin')?{scarf:'#8f2e2c'}:{})});
-  const tools={look,mood:b=>['falls','staggers'].includes(b.do)?'grit':['stands','walks','waits','bows','turns'].includes(b.do)?'calm':'shout',reaction:d=>d==='blocks'?'Lunge punch':['strikes','flies'].includes(d)?'Launched':['punches','slashes'].includes(d)?'Knocked back':d==='kicks'?'Block':d==='sweeps'?'Jump':'Guard'};
-  const scenes=planShots(beats).map((shot,j)=>{const b=beats[j],act=b.do?ACTIONS[b.do]:[],built=SHOTS[shot].build(b,tools);
-   const s=makeScene({background:PLACES[page.place],title:page.title+' · '+(j+1),text:b.tell||b.say||'',speaker:b.say?person(b.who,{}).name:'',lettering:b.say?'speech':'caption',effect:act[1]||'none',sfx:act[2]||'',...built,seed:++seed});
-   s.actors.forEach((a,k)=>{a.id=`c${n}p${pi}s${j}a${k}`;if(a.groupId)a.groupId=`c${n}p${pi}s${j}g`});return s});
+  const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
+  if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
+  const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
+  const look=w=>({...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
+  let last;
+  const scenes=[],history=[];
+  page.beats.forEach((raw,j)=>{
+   const b={...raw};if(b.say&&last&&last!==b.who)b.other=last;
+   // State first: what this beat changes stays true for the panels after it.
+   if(b.do==='lies'||b.do==='sits'||b.do==='kneels')posture[b.who]=ACTIONS[b.do][0];else if(b.do&&b.who&&b.do!=='surrounds')delete posture[b.who];
+   if(b.do==='takes')owns.add(b.who);if(b.do==='draws'){owns.add(b.who);drawn.add(b.who)}if(b.do==='sheathes')drawn.delete(b.who);if(SWORD.includes(b.do)){owns.add(b.who);drawn.add(b.who)}
+   if(b.who&&!b.count&&!seen.includes(b.who))seen.push(b.who);
+   const cast=(seen.length?[...seen]:[...new Set(everyone)].filter(w=>w!=='soldier').slice(0,2)).slice(-4);
+   b.low=!!(b.say&&(posture[b.who]||(b.other&&posture[b.other])));
+   const pair=q=>[...new Set([q.who,q.other||cast.find(w=>w!==q.who)].filter(Boolean))].sort(w=>posture[w]==='Lying'?-1:1);
+   const tools={look,posture,dead,drawn,cast,pair,kid:w=>kid&&w==='jin',mood:q=>['falls','staggers'].includes(q.do)?'grit':['punches','kicks','strikes','sweeps','slashes','flies','charges','attacks'].includes(q.do)?'shout':'calm',reaction:d=>d==='blocks'?'Lunge punch':['strikes','flies'].includes(d)?'Launched':['punches','slashes'].includes(d)?'Knocked back':d==='kicks'?'Block':d==='sweeps'?'Jump':'Guard'};
+   // Choose this shot by what was already used, so the camera keeps moving.
+   const goal=goalOf(b),options=Object.entries(SHOTS).filter(([,x])=>x.goals.includes(goal)&&(!x.need||x.need(b)));
+   const key=options.map(([k,x])=>[k,x.cost+(history.at(-1)===k?2.5:0)+(history.at(-2)===k?1:0)+history.filter(h=>h===k).length*.15]).sort((p,q)=>p[1]-q[1])[0][0];history.push(key);
+   const act=b.do?ACTIONS[b.do]:[],built=SHOTS[key].build(b,tools);
+   const s=makeScene({background:PLACES[page.place],title:page.title+' · '+(j+1),text:b.tell||b.say||'',speaker:b.say?person(b.who,{}).name:'',lettering:b.say?'speech':'caption',effect:b.to||act[1]==='wind'?act[1]||'none':'none',sfx:act[2]||'',...built,seed:++seed});
+   if(b.say==='She did not breathe again.'||/did not breathe again/.test(b.tell||''))dead.add('mother');
+   s.actors.forEach((a,k)=>{a.id=`c${n}p${pi}s${j}a${k}`;if(a.groupId)a.groupId=`c${n}p${pi}s${j}g`});scenes.push(s);
+   if(b.do==='falls')posture[b.who]='Lying';
+   if(b.who)last=b.to||b.who});
   return{title:String(pi+1).padStart(2,'0')+' · '+page.title,scenes};
  });
  return changeEra({format:'olorh-visual-story-v1',title:story.title,chapter:n,chapterTitle:chapter.title,era:'ancient',assets:[],pages},'ancient');

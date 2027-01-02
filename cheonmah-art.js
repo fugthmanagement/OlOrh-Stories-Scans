@@ -140,6 +140,20 @@ function backdrop(scene,h,r){const white=scene.effect==='impact'&&scene.seed%2==
 function cel(id,rim,deep){const one=(name,dx)=>`<filter id="${id}${name}" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="ink"/><feMorphology in="ink" operator="dilate" radius="2.4" result="grown"/><feOffset in="grown" dx="1" dy="1.4" result="fat"/><feMerge result="sil"><feMergeNode in="fat"/><feMergeNode in="grown"/></feMerge><feFlood flood-color="#180818"/><feComposite in2="sil" operator="in" result="line"/><feOffset in="ink" dx="${dx}" dy="0" result="o1"/><feComposite in="ink" in2="o1" operator="out" result="b1"/><feFlood flood-color="${deep}" flood-opacity=".34"/><feComposite in2="b1" operator="in" result="shade"/><feTurbulence type="fractalNoise" baseFrequency=".02 .45" seed="3" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 .07 0 0 0 0 .02 0 0 0 0 .08 0 0 0 6 -3.3" result="strokes"/><feComposite in="strokes" in2="b1" operator="in" result="hatch"/><feOffset in="ink" dx="0" dy="3" result="o2"/><feComposite in="ink" in2="o2" operator="out" result="b2"/><feFlood flood-color="${rim}" flood-opacity=".5"/><feComposite in2="b2" operator="in" result="light"/><feMerge><feMergeNode in="line"/><feMergeNode in="ink"/><feMergeNode in="shade"/><feMergeNode in="hatch"/><feMergeNode in="light"/></feMerge></filter>`;return one('celR',10)+one('celL',-10)}
 const LIGHT={'Mountain pass':['#2f7fd6','#ffb46a','#bfe4ff'],'Pine forest':['#0f8a78','#f2d36b','#c8ffd8'],'Sect gate':['#5a63d8','#ff9d6a','#d8dcff'],'Stone bridge':['#1f86c4','#ffc27a','#c4efff'],'Courtyard':['#3d74d0','#ff9f5a','#ffe0bd'],'Village road':['#2b95d0','#ffc861','#fff0c4'],'Night sky':['#241c8a','#3f7bd8','#8fc4ff'],'Ink black':['#140f30','#5a2a78','#c9a4ff'],'Blood moon':['#7a0620','#ff4a3a','#ff9a8a'],'Burning village':['#8a1030','#ff8a1e','#ffc46a'],'Training cave':['#0a4a80','#21d0c8','#8ffff0'],'Alliance hall':['#6a1838','#e89a3a','#ffd9a0']};
 const wash=(id,h,mode,o)=>`<rect width="720" height="${h}" fill="url(#${id}grade)" style="mix-blend-mode:${mode}" opacity="${o}" pointer-events="none"/>`;
+// Mid-ground set dressing so no panel is an empty field.
+function props(scene,h,r){const b=scene.background,y=h*.73;let s='';const box=(x,yy,w,ht,c)=>path(`M${x} ${yy}h${w}v${ht}h${-w}Z`,c,'#1a0d14',2);
+ if(b==='Village road'||b==='Burning village'){const hot=b==='Burning village';for(const [x,z] of [[10,1.15],[150,.75],[500,.8],[610,1.2]]){const w=110*z,t=y-85*z;s+=box(x,t,w,85*z,hot?'#3a1a16':'#9a6f4a')+path(`M${x-18*z} ${t+4}L${x+w/2} ${t-55*z}L${x+w+18*z} ${t+4}Z`,hot?'#1f0d10':'#5a3a30','#1a0d14',2)+box(x+w*.38,y-45*z,w*.24,45*z,'#2a1712');if(hot)for(let i=0;i<6;i++){const fx=x+r()*w,fy=t-10-r()*30;s+=path(`M${fx} ${fy}q-18 -20 2 -52q4 24 16 30q8 16 -8 26Z`,i%2?'#ff9a2a':'#ffd45c','none',0,'opacity=".9"')}}}
+ else if(b==='Alliance hall'||b==='Sect gate'||b==='Courtyard'){for(const x of [24,132,560,668]){s+=box(x,y-230,28,230,'#6a2430')+box(x-8,y-240,44,16,'#2a1018');s+=ellipse(x+14,y-180,17,22,'#ffb347')+ellipse(x+14,y-180,30,36,'#ffb347','opacity=".18"')}}
+ else if(b==='Stone bridge'){for(let x=0;x<=720;x+=80)s+=box(x-6,y-60,12,60,'#4a4650');s+=path(`M0 ${y-52}Q360 ${y-20} 720 ${y-52}`,'none','#6a4a30',7)}
+ else if(b!=='Training cave'){for(const x of [40,110,620,690])s+=path(`M${x-34} ${y+8}q4 -46 30 -50q36 2 40 50Z`,'#4a5560','#141a24',2.5)}
+ return s}
+// Dark foreground shapes at the edges give every panel depth.
+function frame(scene,h,r){const b=scene.background;let s='';const c={'Pine forest':'#06201c','Burning village':'#1c0508','Training cave':'#04121c','Night sky':'#07061c','Alliance hall':'#1c0710'}[b]||'#0d1a1c';
+ for(const side of [0,1]){const X=v=>side?720-v:v;
+  if(b==='Training cave')s+=path(`M${X(-10)} 0L${X(120)} 0L${X(46)} ${h*.24}L${X(30)} ${h*.09}L${X(-10)} ${h*.4}ZM${X(-10)} ${h}L${X(34)} ${h*.7}L${X(76)} ${h}Z`,c,'none',0);
+  else if(b==='Burning village'||b==='Alliance hall')s+=path(`M${X(-10)} 0H${X(26)}L${X(38)} ${h}H${X(-10)}ZM${X(-10)} ${h*.05}L${X(150)} -10H${X(205)}L${X(-10)} ${h*.11}Z`,c,'none',0);
+  else{for(let i=0;i<26;i++){const x=r()*110,y=r()*h*.17;s+=path(`M${X(x)} ${y}q${(side?-1:1)*22} -14 ${(side?-1:1)*52} 8q${(side?1:-1)*24} 14 ${(side?1:-1)*52} -8Z`,c,'none',0)}for(let i=0;i<14;i++){const x=r()*70,y=h-r()*40;s+=path(`M${X(x-16)} ${h}L${X(x)} ${y-30}L${X(x+12)} ${h}Z`,c,'none',0)}}}
+ return s}
 let serial=0;
 export function renderScene(scene,{preview=false}={}){
  const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial);
@@ -149,10 +163,12 @@ export function renderScene(scene,{preview=false}={}){
  if(!preview)art=`<g filter="url(#${id}far)">${art}</g>`+wash(id,h,'overlay',.9)+wash(id,h,'soft-light',.6);
  const key=ERAS[scene.era]?scene.era:'ancient';
  const fight=!preview&&(scene.effect==='impact'||scene.effect==='slash');
+ if(!preview)art+=props(scene,h,r);
  if(fight)art+=backdrop(scene,h,r);
  for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=preview?figure(a,key,rng((+scene.seed||1)+a.face*97+7)):`<g filter="url(#${id}${a.facing==='left'?'celL':'celR'})">${figure(a,key,rng((+scene.seed||1)+a.face*97+7))}</g>`;
  if(fight&&(scene.actors||[]).length)art+=clash(scene,h,r);
- if(!preview)art+=vfx(scene,h,r);
+ if(!preview)art+=vfx(scene,h,r)+frame(scene,h,r);
+ const cam=scene.camera;if(cam&&!preview)art=`<g transform="translate(360 ${h/2}) rotate(${+cam.tilt||0}) scale(${+cam.z||1}) translate(${-(+cam.x||360)} ${-(+cam.y||h/2)})">${art}</g>`;
  if(VIEWS.includes(scene.pov)&&scene.pov!=='none')art+=povHands(scene.pov,h,scene.povCloth,scene.povSkin,key);
  if(scene.breath){const a=(scene.actors||[])[0];if(a)for(let i=0;i<14;i++)art+=ellipse((a.x+(i%2?1:-1)*(8+r()*38)*a.scale).toFixed(1),(a.y-56*a.scale+r()*16*a.scale).toFixed(1),(3+r()*10)*a.scale*.5,(2+r()*5)*a.scale*.5,'#eaf4ff',`opacity="${(.03+r()*.07).toFixed(2)}"`)}
  if(scene.effect==='slash'){

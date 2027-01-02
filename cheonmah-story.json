@@ -3,34 +3,74 @@
  "title": "Cheon-Mah",
  "chapters": [
   {
-   "title": "Birth of the Heavenly Demon",
+   "title": "The Red Scarf",
    "pages": [
     {
-     "title": "The night of fire",
-     "place": "fire",
+     "title": "Harvest night",
+     "place": "village",
      "beats": [
       {
-       "tell": "Ten years ago, Black Pine soldiers burned Willow Village. A boy named Jin Ha was eight."
-      },
-      {
-       "who": "mother",
-       "mood": "shout",
-       "say": "Soldiers! Run, Jin! Do not look back!"
-      },
-      {
-       "who": "soldier",
-       "do": "charges",
-       "count": 6
+       "tell": "Willow Village. The last night of the harvest. Jin Ha is eight years old."
       },
       {
        "who": "jin",
        "mood": "shocked",
-       "say": "Mother, who are those men?"
+       "say": "Mother, there are men on the road. They have torches."
+      },
+      {
+       "who": "soldier",
+       "do": "walks",
+       "count": 4
+      },
+      {
+       "who": "mother",
+       "mood": "calm",
+       "say": "Did they see you?"
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "I don't think so."
+      },
+      {
+       "who": "mother",
+       "mood": "grit",
+       "say": "Good. Stay behind me."
+      }
+     ],
+     "kid": [
+      null
+     ],
+     "wear": [
+      "village"
+     ]
+    },
+    {
+     "title": "What they came for",
+     "place": "fire",
+     "beats": [
+      {
+       "tell": "By the time she barred the door, the roofs were burning."
       },
       {
        "who": "mok",
        "mood": "smirk",
-       "say": "Yun Hwa. Lord Baek wants your book."
+       "say": "Yun Hwa. Eight years is a long time to hide in a rice village."
+      },
+      {
+       "who": "mother",
+       "mood": "angry",
+       "say": "Take the grain and go, Mok."
+      },
+      {
+       "who": "mok",
+       "mood": "calm",
+       "say": "Lord Baek doesn't want grain. He wants what your teacher gave you."
+      },
+      {
+       "who": "mother",
+       "mood": "calm",
+       "say": "Jin. When I move, run to the well."
       },
       {
        "who": "mother",
@@ -38,285 +78,227 @@
        "to": "mok"
       },
       {
-       "who": "mother",
-       "mood": "grit",
-       "say": "There is no book. Tell your lord he burned us for nothing."
+       "who": "mok",
+       "do": "draws"
       },
       {
        "who": "mok",
-       "mood": "angry",
-       "say": "Then you are no use to him."
-      },
-      {
-       "tell": "Mok raised his sword. Jin watched from behind the well."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The last words @ fire",
-     "place": "mountain",
-     "beats": [
-      {
-       "tell": "When the soldiers left, Jin crawled back to her."
-      },
-      {
-       "who": "mother",
-       "mood": "tired",
-       "say": "Listen to me, my son. Find Elder Seo on the mountain."
-      },
-      {
-       "who": "jin",
-       "mood": "tears",
-       "say": "Mother, get up. Please get up!"
-      },
-      {
-       "who": "jin",
-       "mood": "tears",
-       "say": "Who is Elder Seo?"
-      },
-      {
-       "who": "mother",
-       "mood": "calm",
-       "say": "My teacher. He taught me the Empty Palm, and I taught it to you."
-      },
-      {
-       "tell": "Her hand opened. The palm was empty."
-      },
-      {
-       "who": "jin",
-       "mood": "shout",
-       "say": "MOTHER!"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The long road",
-     "place": "mountain",
-     "beats": [
-      {
-       "tell": "Ten years later, Jin Ha climbs the Black Pine mountain."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "jin",
-       "mood": "tired",
-       "say": "Nine days on foot. One man to find. Elder Seo."
-      },
-      {
-       "tell": "He wears his mother's red scarf. He has not taken it off since that night."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The closed gate",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "guards",
-       "count": 5
-      },
-      {
-       "who": "soldier",
-       "mood": "angry",
-       "say": "Stop! Black Pine has closed this mountain."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "I am looking for Elder Seo. Please let me pass."
-      },
-      {
-       "who": "soldier",
-       "mood": "smirk",
-       "say": "The old hermit? Nobody goes up to him."
-      },
-      {
-       "who": "soldier",
-       "mood": "shout",
-       "say": "Then crawl back down!"
-      },
-      {
-       "who": "soldier",
        "do": "slashes",
-       "to": "jin"
+       "to": "mother"
       },
       {
-       "who": "jin",
-       "do": "blocks",
-       "to": "soldier"
+       "who": "mother",
+       "do": "falls"
       }
      ],
-     "scarf": true
-    },
-    {
-     "title": "The Empty Palm",
-     "place": "bridge",
-     "beats": [
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "soldier"
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "What was that hand?"
-      },
-      {
-       "who": "soldier",
-       "do": "charges",
-       "count": 4
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "tell": "An old man had been watching from the gate."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Boy. Who taught you that palm?"
-      },
-      {
-       "who": "jin",
-       "mood": "shocked",
-       "say": "Are you Elder Seo?"
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Come inside. We will talk over tea."
-      }
+     "kid": [
+      null
      ],
-     "scarf": true
+     "wear": [
+      "village"
+     ]
     },
     {
-     "title": "One cup of tea",
-     "place": "courtyard",
+     "title": "The well",
+     "place": "fire",
      "beats": [
       {
-       "who": "jin",
-       "mood": "calm",
-       "say": "My mother taught me. Her name was Yun Hwa."
+       "who": "mother",
+       "do": "lies"
       },
-      {
-       "who": "elder",
-       "mood": "closed",
-       "say": "I do not know that name."
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "You are lying. With her last breath she told me you were her teacher."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Drink your tea, and go home."
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "Soldiers burned my home. I have no home to go to."
-      },
-      {
-       "who": "elder",
-       "mood": "closed",
-       "say": "That is not my concern."
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "Then I will kneel until it is."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Three days kneeling",
-     "place": "night",
-     "beats": [
       {
        "who": "jin",
        "do": "kneels"
       },
       {
-       "tell": "The first night, it rained. Jin did not move."
+       "tell": "Mok did not find what he wanted. He left her where she fell."
       },
       {
        "who": "jin",
-       "do": "bows"
+       "mood": "tears",
+       "say": "Mother, get up. The fire is coming."
       },
       {
-       "tell": "The second night, his knees bled. Still the old man said nothing."
+       "who": "mother",
+       "mood": "tired",
+       "say": "I can't, little one. Listen instead."
+      },
+      {
+       "who": "mother",
+       "mood": "tired",
+       "say": "There is an old man on Black Pine Mountain. His name is Seo."
+      },
+      {
+       "who": "jin",
+       "mood": "tears",
+       "say": "I don't want an old man. I want you."
+      },
+      {
+       "who": "mother",
+       "mood": "calm",
+       "say": "I know. Take my scarf, so you don't go alone."
+      },
+      {
+       "who": "mother",
+       "mood": "closed",
+       "say": "Breathe, Jin. Slowly. Like I taught you."
+      },
+      {
+       "tell": "She did not breathe again."
+      }
+     ],
+     "kid": [
+      null
+     ],
+     "wear": [
+      "village"
+     ]
+    },
+    {
+     "title": "Ten years",
+     "place": "mountain",
+     "beats": [
+      {
+       "tell": "Ten years later. The road up Black Pine Mountain."
+      },
+      {
+       "who": "jin",
+       "do": "walks"
       },
       {
        "who": "jin",
        "mood": "tired",
-       "say": "Elder, the man who killed her served a Lord Baek. Who is he?"
+       "say": "Seven villages said the old man was dead."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "The eighth said he still buys salt on the first of the month."
+      },
+      {
+       "who": "jin",
+       "do": "sits"
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "Today is the first. So I wait."
+      }
+     ],
+     "scarf": true,
+     "wear": [
+      "travel"
+     ]
+    },
+    {
+     "title": "The salt buyer",
+     "place": "forest",
+     "beats": [
+      {
+       "tell": "At dusk an old man came down the path with an empty sack."
       },
       {
        "who": "elder",
-       "do": "turns"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "No answer",
-     "place": "courtyard",
-     "beats": [
+       "do": "walks"
+      },
       {
        "who": "jin",
-       "mood": "shout",
-       "say": "Answer me!"
+       "mood": "calm",
+       "say": "Are you Seo?"
       },
       {
        "who": "elder",
        "mood": "calm",
-       "say": "Ask about Lord Baek and you will die. The dead need no answers."
+       "say": "I am a man who needs salt."
       },
       {
        "who": "jin",
+       "mood": "calm",
+       "say": "My mother was Yun Hwa."
+      },
+      {
+       "who": "elder",
+       "mood": "shocked",
+       "say": "Say that name quietly."
+      },
+      {
+       "who": "elder",
+       "mood": "closed",
+       "say": "Is she alive?"
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "No."
+      },
+      {
+       "who": "elder",
+       "mood": "tired",
+       "say": "Then go home, boy. There is nothing on this mountain for you."
+      }
+     ],
+     "scarf": true,
+     "wear": [
+      "travel"
+     ]
+    },
+    {
+     "title": "Three nights",
+     "place": "night",
+     "beats": [
+      {
+       "tell": "Jin followed him to his door and knelt there."
+      },
+      {
+       "who": "jin",
+       "do": "kneels"
+      },
+      {
+       "tell": "One night. Then two. It rained through both."
+      },
+      {
+       "who": "elder",
        "mood": "angry",
-       "say": "Then I will make you tell me!"
+       "say": "Kneeling does not move me."
       },
       {
        "who": "jin",
-       "do": "charges",
-       "to": "elder"
+       "mood": "grit",
+       "say": "Then don't move. I'm not moving either."
+      },
+      {
+       "tell": "On the third night the old man came out carrying two bowls."
+      },
+      {
+       "who": "elder",
+       "mood": "calm",
+       "say": "Eat. A dead student is a lot of work to bury."
+      }
+     ],
+     "scarf": true,
+     "wear": [
+      "travel"
+     ]
+    },
+    {
+     "title": "The first lesson",
+     "place": "courtyard",
+     "beats": [
+      {
+       "who": "elder",
+       "mood": "calm",
+       "say": "Your mother learned one thing from me that mattered. Hit me."
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "Hit you?"
       },
       {
        "who": "elder",
        "mood": "smirk",
-       "say": "Try. Land one blow and I will answer one question."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The first blow",
-     "place": "courtyard",
-     "beats": [
+       "say": "Are your ears as slow as your feet?"
+      },
       {
        "who": "jin",
        "do": "punches",
@@ -329,755 +311,221 @@
       },
       {
        "who": "elder",
-       "mood": "calm",
-       "say": "Too slow."
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
        "do": "sweeps",
        "to": "jin"
       },
       {
        "who": "jin",
        "do": "falls"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Forty times down",
-     "place": "night",
-     "beats": [
+      },
       {
-       "who": "jin",
-       "do": "staggers"
+       "who": "elder",
+       "mood": "calm",
+       "say": "You hit like a man who wants someone else dead. That makes you easy to read."
       },
       {
        "who": "jin",
        "mood": "grit",
        "say": "Again."
-      },
-      {
-       "who": "elder",
-       "do": "strikes",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "falls"
-      },
-      {
-       "tell": "By sunrise, Jin had fallen forty times."
-      },
-      {
-       "who": "elder",
-       "mood": "angry",
-       "say": "You fight like a man who wants to die!"
       }
      ],
      "scarf": true,
-     "hurt": [
-      "jin"
+     "wear": [
+      "train"
      ]
     },
     {
-     "title": "The forty-first",
-     "place": "courtyard",
+     "title": "The breath",
+     "place": "cave",
      "beats": [
       {
-       "tell": "This time Jin did not charge. He waited, and he watched the old man breathe."
-      },
-      {
-       "who": "jin",
-       "do": "guards"
-      },
-      {
-       "who": "elder",
-       "do": "punches",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "elder"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "mood": "shocked",
-       "say": "You tore my sleeve."
-      },
-      {
-       "who": "jin",
-       "mood": "smirk",
-       "say": "Then you owe me one answer."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The old man's debt",
-     "place": "courtyard",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "tired",
-       "say": "A promise is a promise. Yun Hwa was my student. She was like a daughter to me."
-      },
-      {
-       "who": "jin",
-       "mood": "shocked",
-       "say": "Your student?"
+       "tell": "A year passed in the cave under the house."
       },
       {
        "who": "elder",
        "mood": "calm",
-       "say": "I taught her a secret art. Lord Baek burned your village to get it."
+       "say": "Sit. Breathe until your hands are warm."
+      },
+      {
+       "who": "jin",
+       "do": "sits"
       },
       {
        "who": "jin",
        "mood": "angry",
-       "say": "What secret?"
+       "say": "I've been sitting for a month."
       },
       {
        "who": "elder",
        "mood": "calm",
-       "say": "The Heavenly Demon Art. In the old tongue, the art of Cheonma."
-      }
-     ],
-     "scarf": true,
-     "heal": [
-      "jin"
-     ]
-    },
-    {
-     "title": "There is no book",
-     "place": "cave",
-     "beats": [
-      {
-       "tell": "Beneath the mountain, the old man showed him a cave of blue stones."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Lord Baek hunts a book. There never was one."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "The art lives in the body. Your mother put it in yours."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Then teach me the rest."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "It has five steps. Most people break on the first."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "I will not break."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Step one: breathe",
-     "place": "cave",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Step one. Breathe until the stones answer you."
-      },
-      {
-       "who": "jin",
-       "do": "kneels"
-      },
-      {
-       "tell": "One week. Nothing. Two weeks. Nothing."
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "I cannot feel anything."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "You are breathing with your anger. Breathe with your belly."
-      },
-      {
-       "who": "jin",
-       "do": "waits"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The stones glow",
-     "place": "cave",
-     "beats": [
-      {
-       "tell": "On the twentieth day, the blue stones began to hum."
-      },
-      {
-       "who": "jin",
-       "do": "raises"
-      },
-      {
-       "who": "jin",
-       "mood": "shocked",
-       "say": "Heat... in my hands."
-      },
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "That is your inner force. Now do not blow up my cave."
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "blocks",
-       "to": "jin"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Step two: the Empty Palm",
-     "place": "cave",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Step two. The palm is soft until the last moment."
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "mood": "angry",
-       "say": "No! Like water pouring. Not like a hammer."
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "elder"
-      },
-      {
-       "who": "jin",
-       "mood": "smirk",
-       "say": "Like that?"
-      },
-      {
-       "who": "elder",
-       "mood": "shocked",
-       "say": "Yes. Exactly like that."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Step three: Falling Pine",
-     "place": "forest",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Step three. Your leg is a falling tree. Let its weight do the work."
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "blocks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "leaps"
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "elder"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Step four: Crossing Heaven",
-     "place": "mountain",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Step four. Leave the ground."
-      },
-      {
-       "who": "jin",
-       "do": "leaps"
-      },
-      {
-       "who": "jin",
-       "do": "falls"
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "One more time."
-      },
-      {
-       "who": "jin",
-       "do": "leaps"
-      },
-      {
-       "who": "jin",
-       "do": "flies",
-       "to": "elder"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The sword",
-     "place": "courtyard",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "A soldier left this sword. Pick it up."
-      },
-      {
-       "who": "jin",
-       "do": "draws"
-      },
-      {
-       "who": "elder",
-       "mood": "angry",
-       "say": "A sword is not a stick. Again!"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "blocks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "elder"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The water barrel",
-     "place": "cave",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Carry the river up the mountain. Both buckets. No spilling."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "This is not fighting."
-      },
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "Your legs disagree with you."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "jin",
-       "do": "kneels"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The falling leaves",
-     "place": "forest",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Strike every leaf before it touches the ground."
-      },
-      {
-       "who": "jin",
-       "do": "strikes"
-      },
-      {
-       "who": "jin",
-       "do": "punches"
-      },
-      {
-       "who": "jin",
-       "do": "kicks"
-      },
-      {
-       "who": "jin",
-       "mood": "tired",
-       "say": "I missed three."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Then the fourth blade kills you."
-      },
-      {
-       "who": "jin",
-       "do": "strikes"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The first visitor",
-     "place": "bridge",
-     "beats": [
-      {
-       "tell": "A Black Pine scout found the cave path in the second spring."
-      },
-      {
-       "who": "soldier",
-       "mood": "smirk",
-       "say": "So the boy lives. Lord Baek will pay well for this."
-      },
-      {
-       "who": "jin",
-       "do": "runs"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
-      },
-      {
-       "who": "soldier",
-       "do": "draws"
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "Spare me! I only carry messages."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Then carry one. Tell them to leave this mountain."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Master against student",
-     "place": "mountain",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "Show me all four steps. Hold nothing back."
-      },
-      {
-       "who": "jin",
-       "do": "charges",
-       "to": "elder"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "blocks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "flies",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "elder"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Winter",
-     "place": "mountain",
-     "beats": [
-      {
-       "tell": "Snow came, then spring, then snow again. Two years passed."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "jin",
-       "do": "raises"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "leaps"
-      },
-      {
-       "who": "elder",
-       "mood": "tired",
-       "say": "Yun Hwa, your son is twenty now. He is almost better than me."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Torches below",
-     "place": "night",
-     "beats": [
-      {
-       "tell": "Then one night, torches began to climb the mountain."
-      },
-      {
-       "who": "soldier",
-       "do": "walks",
-       "count": 8
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "Black Pine soldiers."
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "That voice. It is the man from the fire."
-      },
-      {
-       "who": "mok",
-       "mood": "shout",
-       "say": "Old man! My scout saw the boy. Bring out Yun Hwa's son!"
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Stay inside, Jin. Your training is not finished."
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "I will not hide a second time."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The old man stands",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "You will not touch my student."
-      },
-      {
-       "who": "soldier",
-       "do": "charges",
-       "count": 6
-      },
-      {
-       "who": "elder",
-       "do": "strikes",
-       "to": "soldier"
-      },
-      {
-       "who": "elder",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "who": "mok",
-       "do": "raises"
-      },
-      {
-       "who": "mok",
-       "mood": "smirk",
-       "say": "You are old, Seo."
-      },
-      {
-       "who": "mok",
-       "do": "slashes",
-       "to": "elder"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "White hair, red snow",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "elder",
-       "do": "staggers"
-      },
-      {
-       "who": "elder",
-       "mood": "grit",
-       "say": "Kh... Jin, run!"
-      },
-      {
-       "who": "jin",
-       "mood": "shout",
-       "say": "Get away from him!"
-      },
-      {
-       "who": "jin",
-       "do": "leaps"
-      },
-      {
-       "who": "jin",
-       "do": "flies",
-       "to": "mok"
-      },
-      {
-       "who": "mok",
-       "do": "falls"
-      }
-     ],
-     "scarf": true,
-     "hurt": [
-      "elder"
-     ]
-    },
-    {
-     "title": "The face from the fire",
-     "place": "blood",
-     "beats": [
-      {
-       "who": "mok",
-       "mood": "shocked",
-       "say": "Those eyes... you are the woman's boy."
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "You killed my mother."
-      },
-      {
-       "who": "mok",
-       "mood": "smirk",
-       "say": "On Lord Baek's order. She begged me to spare you."
+       "say": "You've been sitting with Mok. Ask him to leave."
       },
       {
        "who": "jin",
        "mood": "closed",
-       "say": "Say her name."
+       "say": "How?"
       },
       {
-       "who": "mok",
-       "mood": "angry",
-       "say": "I do not remember it."
+       "who": "elder",
+       "mood": "calm",
+       "say": "Remember what she told you. Not how she looked."
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "Slowly."
+      },
+      {
+       "tell": "The blue stones began to hum."
+      },
+      {
+       "who": "elder",
+       "mood": "shocked",
+       "say": "There. Don't touch it. Let it come to you."
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
     },
     {
-     "title": "One borrowed sword",
+     "title": "Steel",
      "place": "courtyard",
      "beats": [
+      {
+       "tell": "Two more years. The boy grew into the training clothes."
+      },
+      {
+       "who": "elder",
+       "mood": "calm",
+       "say": "This sword was hers. Take it."
+      },
+      {
+       "who": "jin",
+       "do": "takes"
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Why now?"
+      },
+      {
+       "who": "elder",
+       "mood": "tired",
+       "say": "Because scouts were at the salt market yesterday."
+      },
       {
        "who": "jin",
        "do": "draws"
       },
       {
-       "who": "mok",
+       "who": "jin",
        "do": "slashes",
+       "to": "elder"
+      },
+      {
+       "who": "elder",
+       "do": "blocks",
        "to": "jin"
       },
       {
-       "who": "jin",
-       "do": "blocks",
-       "to": "mok"
+       "who": "elder",
+       "mood": "smirk",
+       "say": "Better. She needed four years to make me step back."
+      }
+     ],
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Night They Came Back",
+   "pages": [
+    {
+     "title": "Torches",
+     "place": "night",
+     "beats": [
+      {
+       "tell": "The torches came up the mountain a week later."
       },
       {
        "who": "soldier",
-       "do": "charges",
-       "count": 7
+       "do": "walks",
+       "count": 6
+      },
+      {
+       "who": "mok",
+       "mood": "smirk",
+       "say": "Seo. The salt seller told us about your guest."
+      },
+      {
+       "who": "elder",
+       "mood": "calm",
+       "say": "It was a poor year for his loyalty."
+      },
+      {
+       "who": "mok",
+       "mood": "calm",
+       "say": "Give me the boy and you die in your bed."
       },
       {
        "who": "jin",
-       "do": "slashes",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
+       "mood": "angry",
+       "say": "I'm standing right here."
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "Recognition",
+     "place": "gate",
+     "beats": [
+      {
+       "who": "mok",
+       "mood": "shocked",
+       "say": "That scarf."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "You remember it."
+      },
+      {
+       "who": "mok",
+       "mood": "smirk",
+       "say": "I remember she begged."
+      },
+      {
+       "who": "jin",
+       "mood": "grit",
+       "say": "She didn't. I was there."
+      },
+      {
+       "who": "soldier",
+       "do": "draws"
+      },
+      {
+       "who": "jin",
+       "do": "draws"
+      },
+      {
+       "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 7
+      }
+     ],
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
     },
     {
      "title": "Surrounded",
@@ -1085,56 +533,132 @@
      "beats": [
       {
        "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 7
+      },
+      {
+       "who": "elder",
+       "mood": "shout",
+       "say": "Don't count them! Take the nearest one!"
+      },
+      {
+       "who": "jin",
+       "do": "slashes",
+       "to": "soldier"
+      },
+      {
+       "who": "soldier",
        "do": "slashes",
        "to": "jin"
       },
       {
        "who": "jin",
-       "mood": "grit",
-       "say": "There are too many."
-      },
-      {
-       "who": "elder",
-       "mood": "shout",
-       "say": "Breathe, boy! With your belly!"
+       "do": "blocks",
+       "to": "soldier"
       },
       {
        "who": "jin",
-       "do": "waits"
+       "do": "sweeps",
+       "to": "soldier"
       },
       {
-       "tell": "The blue heat rose from his belly to his hands."
+       "who": "soldier",
+       "mood": "shocked",
+       "say": "He's too fast in the dark!"
+      },
+      {
+       "who": "jin",
+       "do": "kicks",
+       "to": "soldier"
       }
      ],
      "scarf": true,
-     "hurt": [
-      "jin"
+     "wear": [
+      "train"
      ]
     },
     {
-     "title": "The first demon",
-     "place": "black",
+     "title": "The old man",
+     "place": "gate",
      "beats": [
       {
-       "who": "jin",
-       "mood": "closed",
-       "say": "Step five."
+       "who": "mok",
+       "do": "slashes",
+       "to": "elder"
       },
       {
        "who": "elder",
-       "mood": "shocked",
-       "say": "No one taught you step five!"
+       "do": "staggers"
       },
       {
        "who": "jin",
-       "do": "raises"
+       "mood": "shout",
+       "say": "Master!"
       },
       {
-       "tell": "Dark fire poured off him. The soldiers dropped their swords."
+       "who": "elder",
+       "mood": "grit",
+       "say": "It's a cut. Look at him, not at me."
+      },
+      {
+       "who": "mok",
+       "mood": "smirk",
+       "say": "You taught the mother and now the son. Neither one could save you."
+      }
+     ],
+     "hurt": [
+      "elder"
+     ],
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "Mok",
+     "place": "bridge",
+     "beats": [
+      {
+       "tell": "Jin walked Mok back to the middle of the rope bridge."
+      },
+      {
+       "who": "mok",
+       "do": "slashes",
+       "to": "jin"
       },
       {
        "who": "jin",
-       "do": "attacks",
+       "do": "blocks",
+       "to": "mok"
+      },
+      {
+       "who": "jin",
+       "do": "strikes",
+       "to": "mok"
+      },
+      {
+       "who": "mok",
+       "do": "kicks",
+       "to": "jin"
+      },
+      {
+       "who": "jin",
+       "do": "falls"
+      },
+      {
+       "who": "mok",
+       "mood": "angry",
+       "say": "Stay down!"
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "Slowly."
+      },
+      {
+       "who": "jin",
+       "do": "strikes",
        "to": "mok"
       },
       {
@@ -1142,136 +666,128 @@
        "do": "falls"
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
     },
     {
-     "title": "The bridge",
+     "title": "Her name",
      "place": "bridge",
      "beats": [
       {
-       "who": "elder",
-       "mood": "tired",
-       "say": "He will be back with an army. We have to leave."
-      },
-      {
-       "tell": "Mok fled to call for more men. Jin carried the old man across the bridge."
+       "who": "mok",
+       "do": "lies"
       },
       {
        "who": "jin",
-       "do": "runs"
+       "mood": "angry",
+       "say": "Who sent you to my village?"
       },
       {
-       "who": "soldier",
-       "do": "attacks",
-       "count": 6
-      },
-      {
-       "who": "soldier",
-       "mood": "shout",
-       "say": "Cut the ropes! Do not let them cross!"
-      },
-      {
-       "who": "elder",
+       "who": "mok",
        "mood": "tired",
-       "say": "Put me down, and watch my feet."
+       "say": "You know who. Lord Baek."
       },
       {
-       "who": "elder",
-       "do": "strikes",
-       "to": "soldier"
+       "who": "jin",
+       "mood": "calm",
+       "say": "Say her name."
+      },
+      {
+       "who": "mok",
+       "mood": "tears",
+       "say": "Yun Hwa."
+      },
+      {
+       "tell": "Jin put the sword away. It was harder than drawing it."
+      },
+      {
+       "who": "jin",
+       "do": "sheathes"
       }
      ],
-     "scarf": true
-    },
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What the Old Man Owed",
+   "pages": [
     {
-     "title": "Back to back",
-     "place": "bridge",
-     "beats": [
-      {
-       "who": "jin",
-       "do": "punches",
-       "to": "soldier"
-      },
-      {
-       "who": "elder",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "Not terrible."
-      },
-      {
-       "who": "jin",
-       "mood": "smirk",
-       "say": "Is that praise, old man?"
-      },
-      {
-       "who": "soldier",
-       "do": "charges",
-       "count": 4
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The second truth",
+     "title": "The wound",
      "place": "cave",
      "beats": [
       {
        "who": "elder",
+       "do": "lies"
+      },
+      {
+       "who": "jin",
+       "do": "kneels"
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Why does Baek want a dead woman's lessons?"
+      },
+      {
+       "who": "elder",
        "mood": "tired",
-       "say": "There is one more thing. Lord Baek is my sworn brother."
+       "say": "Because I promised them to him first."
       },
       {
        "who": "jin",
        "mood": "shocked",
-       "say": "Your brother?"
+       "say": "You know him?"
       },
       {
        "who": "elder",
        "mood": "tired",
-       "say": "I told him about the art. One night, over wine."
+       "say": "He was my sworn brother. I chose her instead."
       },
       {
        "who": "jin",
        "mood": "angry",
-       "say": "So my village burned because of you."
-      },
-      {
-       "tell": "The old man did not look away."
+       "say": "And he burned a village to take back your promise."
       },
       {
        "who": "elder",
        "mood": "closed",
-       "say": "Yes. That is why I could not answer you."
+       "say": "Yes."
       }
      ],
-     "scarf": true,
      "heal": [
-      "jin",
       "elder"
+     ],
+     "scarf": true,
+     "wear": [
+      "train"
      ]
     },
     {
-     "title": "Fight me",
+     "title": "Anger",
      "place": "mountain",
      "beats": [
       {
-       "who": "jin",
-       "mood": "shout",
-       "say": "Draw your hand, old man!"
+       "tell": "Jin did not speak to him for nine days."
+      },
+      {
+       "who": "elder",
+       "do": "walks"
       },
       {
        "who": "elder",
        "mood": "calm",
-       "say": "If you must hate someone, start with me."
+       "say": "If you need to hate someone, I am closer than he is."
+      },
+      {
+       "who": "jin",
+       "mood": "angry",
+       "say": "Don't make it easy."
       },
       {
        "who": "jin",
@@ -1284,304 +800,62 @@
        "to": "jin"
       },
       {
-       "who": "elder",
-       "do": "punches",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "elder"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The last lesson",
-     "place": "mountain",
-     "beats": [
-      {
-       "who": "elder",
-       "do": "kneels"
-      },
-      {
-       "who": "jin",
-       "do": "raises"
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Do it. I will not block."
-      },
-      {
-       "tell": "Jin held his hand above the old man for a long time."
-      },
-      {
        "who": "jin",
        "mood": "tears",
-       "say": "She called you father. I will not."
-      },
-      {
-       "who": "jin",
-       "do": "turns"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "A name",
-     "place": "night",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "The one who finishes the five steps takes the name."
+       "say": "She trusted you."
       },
       {
        "who": "elder",
-       "do": "bows"
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Cheonma. The Heavenly Demon."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Then Lord Baek will hear it."
-      },
-      {
-       "tell": "The boy from Willow Village was gone. Cheonma walked down the mountain."
+       "mood": "tears",
+       "say": "She did."
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "train"
+     ]
     },
     {
-     "title": "The Black Pine fort",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "tired",
-       "say": "Go to Baek if you must. My leg is hurt. I will follow."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Mok first. He has crawled back to his fort."
-      },
-      {
-       "tell": "The Black Pine fort stood at the foot of the mountain."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "soldier",
-       "mood": "shout",
-       "say": "Who goes there?"
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Cheonma. Tell Captain Mok I have come."
-      },
-      {
-       "who": "soldier",
-       "do": "guards",
-       "count": 8
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Through the gate",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "attacks",
-       "count": 8
-      },
-      {
-       "who": "jin",
-       "do": "leaps"
-      },
-      {
-       "who": "jin",
-       "do": "flies",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "punches",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The yard",
+     "title": "The choice",
      "place": "courtyard",
      "beats": [
       {
-       "who": "soldier",
-       "do": "charges",
-       "count": 6
-      },
-      {
-       "who": "jin",
-       "do": "draws"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "soldier"
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "He moves like smoke!"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Mok waits",
-     "place": "fire",
-     "beats": [
-      {
-       "who": "mok",
-       "mood": "smirk",
-       "say": "I hear you call yourself a demon now."
+       "who": "elder",
+       "mood": "calm",
+       "say": "You can leave. Baek will never find a man with no name."
       },
       {
        "who": "jin",
        "mood": "calm",
-       "say": "You made me one."
+       "say": "He'll find another village."
       },
       {
-       "who": "mok",
-       "do": "raises"
-      },
-      {
-       "who": "mok",
-       "do": "slashes",
-       "to": "jin"
+       "who": "elder",
+       "mood": "calm",
+       "say": "Then learn the last step. Do not strike while you want to."
       },
       {
        "who": "jin",
-       "do": "blocks",
-       "to": "mok"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Captain against demon",
-     "place": "fire",
-     "beats": [
-      {
-       "who": "mok",
-       "do": "kicks",
-       "to": "jin"
+       "mood": "smirk",
+       "say": "When do I strike, then?"
       },
       {
-       "who": "jin",
-       "do": "falls"
-      },
-      {
-       "who": "mok",
-       "mood": "shout",
-       "say": "Stay down like your mother!"
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "Her name was Yun Hwa."
-      },
-      {
-       "who": "jin",
-       "do": "attacks",
-       "to": "mok"
-      },
-      {
-       "who": "mok",
-       "do": "blocks",
-       "to": "jin"
+       "who": "elder",
+       "mood": "smirk",
+       "say": "When you'd be just as willing not to."
       }
      ],
      "scarf": true,
-     "hurt": [
-      "jin"
+     "wear": [
+      "train"
      ]
     },
     {
-     "title": "Yun Hwa",
-     "place": "blood",
-     "beats": [
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "mok"
-      },
-      {
-       "who": "mok",
-       "do": "falls"
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "Say it."
-      },
-      {
-       "who": "mok",
-       "mood": "tears",
-       "say": "Yun Hwa... her name was Yun Hwa."
-      },
-      {
-       "tell": "Jin broke Mok's sword and let him live, so that he could tell the world who did this."
-      }
-     ],
-     "scarf": true
-    }
-   ]
-  },
-  {
-   "title": "The Road to the Alliance",
-   "pages": [
-    {
-     "title": "The hungry village",
+     "title": "The road",
      "place": "village",
      "beats": [
       {
-       "tell": "On the road south, Jin passed villages that lived in fear of Lord Baek."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
+       "tell": "On the road south, Baek's collectors were taking the winter rice."
       },
       {
        "who": "soldier",
@@ -1591,107 +865,21 @@
       {
        "who": "soldier",
        "mood": "angry",
-       "say": "No one eats until the tax is paid."
+       "say": "Half the store. Lord's orders."
       },
       {
        "who": "jin",
        "mood": "calm",
-       "say": "Then you will go hungry first."
-      },
-      {
-       "who": "jin",
-       "do": "punches",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Four collectors",
-     "place": "village",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "charges",
-       "count": 4
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "soldier"
-      },
-      {
-       "tell": "The villagers opened their doors again."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Rain on the bridge",
-     "place": "bridge",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "guards",
-       "count": 8
+       "say": "Leave it."
       },
       {
        "who": "soldier",
-       "mood": "shout",
-       "say": "Lord Baek's bridge! Turn back, demon!"
-      },
-      {
-       "who": "jin",
-       "do": "runs"
-      },
-      {
-       "who": "jin",
-       "do": "leaps"
-      },
-      {
-       "who": "jin",
-       "do": "flies",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "punches",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The forest trap",
-     "place": "forest",
-     "beats": [
-      {
-       "tell": "Arrows of the Alliance waited among the pines."
-      },
-      {
-       "who": "jin",
-       "mood": "closed",
-       "say": "Breathe with the belly."
+       "mood": "smirk",
+       "say": "And who are you?"
       },
       {
        "who": "soldier",
-       "do": "charges",
-       "count": 6
+       "do": "draws"
       },
       {
        "who": "jin",
@@ -1703,295 +891,51 @@
        "to": "soldier"
       },
       {
-       "who": "soldier",
-       "do": "slashes",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "A student of his own",
-     "place": "night",
-     "beats": [
-      {
-       "tell": "A girl from the village had followed him for three days."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Go home. This road is not for you."
-      },
-      {
-       "who": "jin",
-       "do": "turns"
-      },
-      {
-       "who": "jin",
-       "mood": "tired",
-       "say": "I said the same thing once to nobody who would listen."
-      },
-      {
-       "who": "jin",
-       "do": "kneels"
-      },
-      {
-       "tell": "He left her his bread, and the first step. Breathe."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The Alliance gate",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "guards",
-       "count": 10
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "It is him. It is Cheonma."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Open the gate."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "soldier"
-      },
-      {
-       "tell": "The gate of the Martial Alliance broke in half."
-      }
-     ],
-     "scarf": true
-    }
-   ]
-  },
-  {
-   "title": "The Alliance Hall",
-   "pages": [
-    {
-     "title": "The road to the hall",
-     "place": "village",
-     "beats": [
-      {
-       "tell": "Past the broken gate, Lord Baek waited in the great hall of the Alliance."
-      },
-      {
-       "tell": "News ran faster than horses. A demon was coming to the Martial Alliance."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "soldier",
-       "do": "guards",
-       "count": 5
-      },
-      {
-       "who": "soldier",
-       "mood": "angry",
-       "say": "Turn back! Lord Baek has a thousand men, and you are one."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Then he has a thousand chances to step aside."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Night climb",
-     "place": "night",
-     "beats": [
-      {
-       "who": "jin",
-       "do": "runs"
-      },
-      {
-       "who": "jin",
-       "do": "leaps"
-      },
-      {
-       "who": "soldier",
-       "do": "attacks",
-       "count": 4
-      },
-      {
        "who": "jin",
        "do": "sweeps",
        "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "runs"
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "travel"
+     ]
     },
     {
-     "title": "The hundred guards",
-     "place": "hall",
+     "title": "A name",
+     "place": "village",
      "beats": [
       {
        "who": "soldier",
-       "do": "charges",
-       "count": 10
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "punches",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "flies",
-       "to": "soldier"
+       "do": "lies"
       },
       {
        "who": "soldier",
-       "do": "falls",
-       "count": 10
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The lord's chair",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "lord",
-       "mood": "smirk",
-       "say": "So this is Seo's new pet."
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "You burned a village for a book that never existed."
-      },
-      {
-       "who": "lord",
        "mood": "shocked",
-       "say": "Never existed?"
+       "say": "What are you?"
       },
       {
        "who": "jin",
        "mood": "calm",
-       "say": "My mother was the book. Now the art is in me."
+       "say": "Tell your lord a student of Seo is coming."
       },
       {
-       "who": "lord",
-       "mood": "angry",
-       "say": "Then I will cut it out of you."
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "First exchange",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "lord",
-       "do": "slashes",
-       "to": "jin"
+       "who": "soldier",
+       "mood": "shocked",
+       "say": "The old man's demon..."
       },
       {
        "who": "jin",
-       "do": "blocks",
-       "to": "lord"
+       "mood": "calm",
+       "say": "If that gets his attention, use it."
       },
       {
-       "who": "jin",
-       "do": "kicks",
-       "to": "lord"
-      },
-      {
-       "who": "lord",
-       "do": "blocks",
-       "to": "jin"
-      },
-      {
-       "who": "lord",
-       "do": "strikes",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "falls"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "The lord's strength",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "lord",
-       "mood": "smirk",
-       "say": "I have trained forty years."
-      },
-      {
-       "who": "jin",
-       "do": "staggers"
-      },
-      {
-       "who": "lord",
-       "do": "attacks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "He is faster than the old man."
-      },
-      {
-       "who": "lord",
-       "do": "kicks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "falls"
+       "tell": "By spring the whole south had a name for him. Cheonma."
       }
      ],
      "scarf": true,
-     "hurt": [
-      "jin"
+     "wear": [
+      "travel"
      ]
     }
    ]
@@ -2000,105 +944,124 @@
    "title": "Heavenly Demon",
    "pages": [
     {
-     "title": "The old voice",
-     "place": "black",
+     "title": "The hall",
+     "place": "gate",
      "beats": [
       {
-       "tell": "In the dark behind his eyes, Jin heard two voices."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Breathe with your belly, boy."
-      },
-      {
-       "who": "mother",
-       "mood": "calm",
-       "say": "Your palm is empty, Jin. Do not fill it with hate."
-      },
-      {
-       "who": "jin",
-       "mood": "closed",
-       "say": "I understand."
-      },
-      {
-       "who": "jin",
-       "do": "waits"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Rising",
-     "place": "blood",
-     "beats": [
-      {
-       "who": "jin",
-       "do": "raises"
-      },
-      {
-       "who": "lord",
-       "mood": "shocked",
-       "say": "What is that fire?"
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Step five."
-      },
-      {
-       "who": "lord",
-       "do": "charges",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "lord"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "lord"
-      }
-     ],
-     "scarf": true
-    },
-    {
-     "title": "Crossing Heaven",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "jin",
-       "do": "leaps"
-      },
-      {
-       "who": "jin",
-       "do": "flies",
-       "to": "lord"
-      },
-      {
-       "who": "lord",
-       "do": "falls"
-      },
-      {
-       "who": "lord",
-       "mood": "grit",
-       "say": "Guards! Kill him!"
+       "tell": "Lord Baek's hall. One year after the bridge."
       },
       {
        "who": "soldier",
-       "do": "waits",
-       "count": 10
+       "do": "guards",
+       "count": 8
       },
       {
-       "tell": "Not one guard moved. They had heard everything."
+       "who": "soldier",
+       "mood": "shout",
+       "say": "Stop there!"
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "I came for one man. Go home to your families."
+      },
+      {
+       "who": "soldier",
+       "do": "draws"
+      },
+      {
+       "who": "jin",
+       "do": "draws"
+      },
+      {
+       "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 8
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "demon"
+     ]
     },
     {
-     "title": "The last palm",
+     "title": "Through them",
+     "place": "hall",
+     "beats": [
+      {
+       "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 7
+      },
+      {
+       "who": "jin",
+       "do": "sweeps",
+       "to": "soldier"
+      },
+      {
+       "who": "jin",
+       "do": "kicks",
+       "to": "soldier"
+      },
+      {
+       "who": "jin",
+       "do": "slashes",
+       "to": "soldier"
+      },
+      {
+       "who": "soldier",
+       "mood": "shocked",
+       "say": "He isn't even killing us."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Then stop getting up."
+      }
+     ],
+     "scarf": true,
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "Brother",
+     "place": "hall",
+     "beats": [
+      {
+       "who": "lord",
+       "mood": "calm",
+       "say": "You have her eyes. Seo must find that hard."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "He does."
+      },
+      {
+       "who": "lord",
+       "mood": "angry",
+       "say": "That art was mine. He swore it to me."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Then you had a quarrel with one old man. You burned forty houses."
+      },
+      {
+       "who": "lord",
+       "do": "draws"
+      }
+     ],
+     "scarf": true,
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "The last step",
      "place": "hall",
      "beats": [
       {
@@ -2108,8 +1071,27 @@
       },
       {
        "who": "jin",
-       "do": "sweeps",
+       "do": "blocks",
        "to": "lord"
+      },
+      {
+       "who": "lord",
+       "do": "kicks",
+       "to": "jin"
+      },
+      {
+       "who": "jin",
+       "do": "falls"
+      },
+      {
+       "who": "lord",
+       "mood": "smirk",
+       "say": "Where is your calm now?"
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "Slowly."
       },
       {
        "who": "jin",
@@ -2117,91 +1099,101 @@
        "to": "lord"
       },
       {
+       "who": "jin",
+       "do": "sweeps",
+       "to": "lord"
+      },
+      {
        "who": "lord",
        "do": "falls"
-      },
-      {
-       "who": "lord",
-       "mood": "tears",
-       "say": "Brother Seo... forgive me."
-      },
-      {
-       "who": "elder",
-       "mood": "tired",
-       "say": "Do not ask me, brother. Ask the boy."
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "demon"
+     ]
     },
     {
-     "title": "Judgment",
+     "title": "Not yet",
      "place": "hall",
      "beats": [
       {
-       "tell": "Elder Seo limped through the broken doors. He had followed his student."
+       "who": "lord",
+       "do": "lies"
+      },
+      {
+       "who": "lord",
+       "mood": "grit",
+       "say": "Finish it."
+      },
+      {
+       "who": "jin",
+       "mood": "angry",
+       "say": "I want to."
+      },
+      {
+       "tell": "He held the blade there a long time."
       },
       {
        "who": "jin",
        "mood": "calm",
-       "say": "I will not forgive you. But you will live, and kneel before every village you harmed."
+       "say": "So I won't."
       },
       {
-       "who": "lord",
-       "do": "kneels"
+       "who": "jin",
+       "do": "sheathes"
       },
       {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "The demon spared him."
-      },
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "Even a demon can show mercy. Remember that."
-      },
-      {
-       "tell": "And so the story of Cheonma began."
+       "who": "jin",
+       "mood": "calm",
+       "say": "You'll rebuild Willow Village with your own hands. Every house."
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "demon"
+     ]
     },
     {
      "title": "Home",
      "place": "village",
      "beats": [
       {
-       "tell": "In spring, Willow Village was built again."
+       "tell": "The next spring there was smoke over Willow Village again. Cooking smoke."
       },
       {
-       "who": "jin",
+       "who": "elder",
        "do": "walks"
       },
       {
-       "who": "jin",
-       "do": "kneels"
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Mother, I said your name in front of all of them."
-      },
-      {
        "who": "elder",
        "mood": "calm",
-       "say": "Come, Cheonma. The tea is getting cold."
+       "say": "The rice is late."
+      },
+      {
+       "who": "jin",
+       "do": "sits"
       },
       {
        "who": "jin",
        "mood": "smirk",
-       "say": "Two cups this time?"
+       "say": "The mason is slow. He used to be a lord."
       },
       {
        "who": "elder",
        "mood": "smirk",
-       "say": "Two cups."
+       "say": "Breathe, Cheonma."
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "Slowly."
       }
      ],
-     "scarf": true
+     "scarf": true,
+     "wear": [
+      "travel"
+     ]
     }
    ]
   }

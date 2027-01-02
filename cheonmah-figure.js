@@ -34,6 +34,8 @@ export const RIG={
  'Rising slash':pose([[-40,8],[-62,30]],[[46,-52],[62,-94]],[[-46,100],[-72,158]],[[42,90],[48,160]],{lean:8,drop:14}),
  'Dive strike':pose([[-48,-52],[-72,-70]],[[48,-6],[78,14]],[[-48,62],[-88,60]],[[46,84],[34,128]],{lean:38,drop:-16}),
  Launched:pose([[-44,-44],[-66,-22]],[[30,-58],[58,-72]],[[-6,92],[30,120]],[[46,60],[86,80]],{lean:-52,drop:-8,rot:-24}),
+ Lying:pose([[-30,4],[-30,34]],[[30,0],[8,24]],[[-12,104],[-16,160]],[[16,104],[12,160]],{down:true}),
+ Sit:pose([[-30,16],[-6,44]],[[30,14],[12,46]],[[-44,116],[12,138]],[[50,108],[4,150]],{drop:62,lean:4}),
  'Arms crossed':pose([[-27,10],[14,2]],[[27,14],[-14,8]],[[-19,104],[-30,160]],[[17,103],[20,160]],{lean:-5}),
  'Look back':pose([[-24,4],[-22,38]],[[28,2],[34,34]],[[-18,104],[-28,158]],[[16,104],[22,160]],{lean:-3})
 };
@@ -68,6 +70,7 @@ const merge=(pieces,line='#05070d',w=2.4)=>{const re=/<path d="([^"]+)" fill="([
 
 // Each character type has its own skull, eyes, brows and hairline.
 const SHAPES={
+ child:{w:1.06,jaw:15,jy:10,chin:19,cw:5,eye:1.35,tilt:0,brow:.5},
  hero:{w:1,jaw:17.5,jy:12,chin:23,cw:5,eye:1,tilt:0,brow:1},
  elder:{w:1,jaw:18,jy:13,chin:24,cw:5,eye:.75,tilt:1,brow:1},
  female:{w:.93,jaw:13,jy:11,chin:22,cw:2.5,eye:1.22,tilt:-1,brow:.45},
@@ -184,13 +187,13 @@ const BLADE={'Rising slash':32,'Lunge punch':96,Slash:58,'Sword high':-52,Guard:
 
 const SIDEWAYS=['Walk','Walk step','Run','Sprint','Bow','Look back'];
 export function figure(a,era,r){
- const R=RIG[a.pose]||RIG.Stand,cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=okColor(a.skin,'#d2a88e'),back=a.view==='back';
- const scale=+a.scale||1,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
+ const R=RIG[a.pose]||RIG.Stand,kid=a.age==='child',cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=okColor(a.skin,'#d2a88e'),back=a.view==='back';
+ const scale=(+a.scale||1)*(kid?.64:1),feet=kid?(+a.scale||1)*.36*170:0,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
  const ancient=era==='ancient'||era==='medieval';
- let out=`<g transform="translate(${+a.x||360} ${+a.y||380}) scale(${f(scale*turn*(a.shape==='female'?88:a.shape==='brute'?112:100))/100} ${scale})${R.rot?` rotate(${R.rot} 0 40)`:''}">`;
+ let out=`<g transform="translate(${+a.x||360} ${(+a.y||380)+feet}) scale(${f(scale*turn*(a.shape==='female'?88:a.shape==='brute'?112:100))/100} ${scale})${R.rot?` rotate(${R.rot} 0 40)`:''}${R.down&&a.shot!=='close'?' translate(0 112) rotate(-90 0 40)':''}">`;
  if(a.art&&/^data:image\/png;base64,[\w+/=]+$/.test(a.art))return out+`<image href="${a.art}" x="-100" y="-110" width="200" height="290"/></g>`;
  const air=a.pose==='Jump'||a.pose==='Flying kick';
- if(a.shot!=='close')out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#1a1c22" opacity="${air?.1:.16}"/>`+(air?'':`<ellipse cx="2" cy="163" rx="40" ry="5" fill="#101218" opacity=".3"/>`);
+ if(a.shot!=='close'&&!R.down)out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#1a1c22" opacity="${air?.1:.16}"/>`+(air?'':`<ellipse cx="2" cy="163" rx="40" ry="5" fill="#101218" opacity=".3"/>`);
  const hipY=48+R.drop,lean=R.lean*Math.PI/180;
  // Upper body rotates about the hips; arm joints are authored relative to an upright torso.
  const up=p=>{const x=p[0],y=p[1]+R.drop-hipY;return[f(x*Math.cos(lean)-y*Math.sin(lean)),f(hipY+x*Math.sin(lean)+y*Math.cos(lean))]};
@@ -224,11 +227,11 @@ export function figure(a,era,r){
  const nk=up([0,-46]),hd=up([back?0:side?4:2,-66]);
  const nl=`M${nk[0]-12} ${nk[1]+4}Q${nk[0]-8} ${nk[1]-2} ${hd[0]-9} ${hd[1]+8}`,nr=`M${nk[0]+12} ${nk[1]+4}Q${nk[0]+8} ${nk[1]-2} ${hd[0]+9} ${hd[1]+8}`;
  out+=P(`${nl}L${hd[0]+9} ${hd[1]+8}Q${nk[0]+8} ${nk[1]-2} ${nk[0]+12} ${nk[1]+4}L${T(1,-30)}Z`,back?mix(skin,'#3a1a26',.2):skin,'none',0)+P(`M${hd[0]-9} ${hd[1]+8}L${hd[0]+9} ${hd[1]+8}L${hd[0]+8} ${hd[1]+23}Q${hd[0]} ${hd[1]+28} ${hd[0]-8} ${hd[1]+20}Z`,mix(skin,'#3a1a26',.35),'none',0,'opacity=".6"')+P(nl+nr,'none','#2a1a1e',1.3);
- out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2))}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .84)">`+(side?sideHead(a,r):head(a,r,{back}))+'</g>';
+ out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2))}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*(kid?1.4:1)*100)/100} ${kid?1.18:.84})">`+(side?sideHead(a,r):head(a,r,{back}))+'</g>';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-46)}Q${T(0,-35)} ${T(15,-46)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp&&!back)out+=arm(sR,R.aR,false,palm);
- if(armed){const drawn=a.weapon==='drawn',p=drawn?up(R.aR[1]):up([-14,34]);out+=weapon(p,drawn?(BLADE[a.pose]??62):-128,era,drawn,trim)}
+ if(armed&&!R.down){const drawn=a.weapon==='drawn',p=drawn?up(R.aR[1]):up([-14,34]);out+=weapon(p,drawn?(BLADE[a.pose]??62):-128,era,drawn,trim)}
  if(a.wounded){out+=P(`M${T(-18,-24)}Q${T(-2,-12)} ${T(-8,4)}Q${T(-16,2)} ${T(-18,-24)}ZM${T(8,2)}q6 9 -2 18q-5 -8 2 -18Z`,'#6f0f15','none',0,'opacity=".8"');for(let i=0;i<30;i++){const p=up([-22+r()*44,-38+r()*82]);out+=`<circle cx="${p[0]}" cy="${p[1]}" r="${f(.5+r()*1.8)}" fill="#7a1117" opacity=".85"/>`}}
  return out+'</g>'}
 

@@ -1,445 +1,228 @@
-# Birth of the Heavenly Demon
-## The night of fire [scarf] @ fire
-> Ten years ago, Black Pine soldiers burned Willow Village. A boy named Jin Ha was eight.
-mother (shout): Soldiers! Run, Jin! Do not look back!
-soldiers x6 charges
-jin (shocked): Mother, who are those men?
-mok (smirk): Yun Hwa. Lord Baek wants your book.
+# The Red Scarf
+## Harvest night [kid, wear village] @ village
+> Willow Village. The last night of the harvest. Jin Ha is eight years old.
+jin (shocked): Mother, there are men on the road. They have torches.
+soldiers x4 walks
+mother (calm): Did they see you?
+jin (tired): I don't think so.
+mother (grit): Good. Stay behind me.
+## What they came for [kid, wear village] @ fire
+> By the time she barred the door, the roofs were burning.
+mok (smirk): Yun Hwa. Eight years is a long time to hide in a rice village.
+mother (angry): Take the grain and go, Mok.
+mok (calm): Lord Baek doesn't want grain. He wants what your teacher gave you.
+mother (calm): Jin. When I move, run to the well.
 mother strikes mok
-mother (grit): There is no book. Tell your lord he burned us for nothing.
-mok (angry): Then you are no use to him.
-> Mok raised his sword. Jin watched from behind the well.
-## The last words @ fire [scarf]
-> When the soldiers left, Jin crawled back to her.
-mother (tired): Listen to me, my son. Find Elder Seo on the mountain.
-jin (tears): Mother, get up. Please get up!
-jin (tears): Who is Elder Seo?
-mother (calm): My teacher. He taught me the Empty Palm, and I taught it to you.
-> Her hand opened. The palm was empty.
-jin (shout): MOTHER!
-## The long road [scarf] @ mountain
-> Ten years later, Jin Ha climbs the Black Pine mountain.
-jin walks
-jin (tired): Nine days on foot. One man to find. Elder Seo.
-> He wears his mother's red scarf. He has not taken it off since that night.
-jin walks
-## The closed gate [scarf] @ gate
-soldiers x5 guards
-soldier (angry): Stop! Black Pine has closed this mountain.
-jin (calm): I am looking for Elder Seo. Please let me pass.
-soldier (smirk): The old hermit? Nobody goes up to him.
-soldier (shout): Then crawl back down!
-soldier slashes jin
-jin blocks soldier
-## The Empty Palm [scarf] @ bridge
-jin strikes soldier
-soldier (shocked): What was that hand?
-soldiers x4 charges
-jin sweeps soldier
-jin kicks soldier
-> An old man had been watching from the gate.
-elder (calm): Boy. Who taught you that palm?
-jin (shocked): Are you Elder Seo?
-elder (calm): Come inside. We will talk over tea.
-## One cup of tea [scarf] @ courtyard
-jin (calm): My mother taught me. Her name was Yun Hwa.
-elder (closed): I do not know that name.
-jin (angry): You are lying. With her last breath she told me you were her teacher.
-elder (calm): Drink your tea, and go home.
-jin (grit): Soldiers burned my home. I have no home to go to.
-elder (closed): That is not my concern.
-jin (grit): Then I will kneel until it is.
-## Three days kneeling [scarf] @ night
+mok draws
+mok slashes mother
+mother falls
+## The well [kid, wear village] @ fire
+mother lies
 jin kneels
-> The first night, it rained. Jin did not move.
-jin bows
-> The second night, his knees bled. Still the old man said nothing.
-jin (tired): Elder, the man who killed her served a Lord Baek. Who is he?
-elder turns
-## No answer [scarf] @ courtyard
-jin (shout): Answer me!
-elder (calm): Ask about Lord Baek and you will die. The dead need no answers.
-jin (angry): Then I will make you tell me!
-jin charges elder
-elder (smirk): Try. Land one blow and I will answer one question.
-## The first blow [scarf] @ courtyard
+> Mok did not find what he wanted. He left her where she fell.
+jin (tears): Mother, get up. The fire is coming.
+mother (tired): I can't, little one. Listen instead.
+mother (tired): There is an old man on Black Pine Mountain. His name is Seo.
+jin (tears): I don't want an old man. I want you.
+mother (calm): I know. Take my scarf, so you don't go alone.
+mother (closed): Breathe, Jin. Slowly. Like I taught you.
+> She did not breathe again.
+## Ten years [scarf, wear travel] @ mountain
+> Ten years later. The road up Black Pine Mountain.
+jin walks
+jin (tired): Seven villages said the old man was dead.
+jin (calm): The eighth said he still buys salt on the first of the month.
+jin sits
+jin (closed): Today is the first. So I wait.
+## The salt buyer [scarf, wear travel] @ forest
+> At dusk an old man came down the path with an empty sack.
+elder walks
+jin (calm): Are you Seo?
+elder (calm): I am a man who needs salt.
+jin (calm): My mother was Yun Hwa.
+elder (shocked): Say that name quietly.
+elder (closed): Is she alive?
+jin (tired): No.
+elder (tired): Then go home, boy. There is nothing on this mountain for you.
+## Three nights [scarf, wear travel] @ night
+> Jin followed him to his door and knelt there.
+jin kneels
+> One night. Then two. It rained through both.
+elder (angry): Kneeling does not move me.
+jin (grit): Then don't move. I'm not moving either.
+> On the third night the old man came out carrying two bowls.
+elder (calm): Eat. A dead student is a lot of work to bury.
+## The first lesson [scarf, wear train] @ courtyard
+elder (calm): Your mother learned one thing from me that mattered. Hit me.
+jin (shocked): Hit you?
+elder (smirk): Are your ears as slow as your feet?
 jin punches elder
 elder blocks jin
-elder (calm): Too slow.
-jin kicks elder
 elder sweeps jin
 jin falls
-## Forty times down [scarf, hurt jin] @ night
-jin staggers
+elder (calm): You hit like a man who wants someone else dead. That makes you easy to read.
 jin (grit): Again.
-elder strikes jin
-jin falls
-> By sunrise, Jin had fallen forty times.
-elder (angry): You fight like a man who wants to die!
-## The forty-first [scarf] @ courtyard
-> This time Jin did not charge. He waited, and he watched the old man breathe.
-jin guards
-elder punches jin
-jin blocks elder
-jin strikes elder
-elder (shocked): You tore my sleeve.
-jin (smirk): Then you owe me one answer.
-## The old man's debt [scarf, heal jin] @ courtyard
-elder (tired): A promise is a promise. Yun Hwa was my student. She was like a daughter to me.
-jin (shocked): Your student?
-elder (calm): I taught her a secret art. Lord Baek burned your village to get it.
-jin (angry): What secret?
-elder (calm): The Heavenly Demon Art. In the old tongue, the art of Cheonma.
-## There is no book [scarf] @ cave
-> Beneath the mountain, the old man showed him a cave of blue stones.
-elder (calm): Lord Baek hunts a book. There never was one.
-elder (calm): The art lives in the body. Your mother put it in yours.
-jin (calm): Then teach me the rest.
-elder (calm): It has five steps. Most people break on the first.
-jin (calm): I will not break.
-## Step one: breathe [scarf] @ cave
-elder (calm): Step one. Breathe until the stones answer you.
-jin kneels
-> One week. Nothing. Two weeks. Nothing.
-jin (grit): I cannot feel anything.
-elder (calm): You are breathing with your anger. Breathe with your belly.
-jin waits
-## The stones glow [scarf] @ cave
-> On the twentieth day, the blue stones began to hum.
-jin raises
-jin (shocked): Heat... in my hands.
-elder (smirk): That is your inner force. Now do not blow up my cave.
-jin strikes elder
-elder blocks jin
-## Step two: the Empty Palm [scarf] @ cave
-elder (calm): Step two. The palm is soft until the last moment.
-jin strikes elder
-elder (angry): No! Like water pouring. Not like a hammer.
-jin strikes elder
-jin (smirk): Like that?
-elder (shocked): Yes. Exactly like that.
-## Step three: Falling Pine [scarf] @ forest
-elder (calm): Step three. Your leg is a falling tree. Let its weight do the work.
-jin kicks elder
-elder blocks jin
-jin sweeps elder
-elder leaps
-jin kicks elder
-## Step four: Crossing Heaven [scarf] @ mountain
-elder (calm): Step four. Leave the ground.
-jin leaps
-jin falls
-jin (grit): One more time.
-jin leaps
-jin flies elder
-## The sword [scarf] @ courtyard
-elder (calm): A soldier left this sword. Pick it up.
+## The breath [scarf, wear train] @ cave
+> A year passed in the cave under the house.
+elder (calm): Sit. Breathe until your hands are warm.
+jin sits
+jin (angry): I've been sitting for a month.
+elder (calm): You've been sitting with Mok. Ask him to leave.
+jin (closed): How?
+elder (calm): Remember what she told you. Not how she looked.
+jin (closed): Slowly.
+> The blue stones began to hum.
+elder (shocked): There. Don't touch it. Let it come to you.
+## Steel [scarf, wear train] @ courtyard
+> Two more years. The boy grew into the training clothes.
+elder (calm): This sword was hers. Take it.
+jin takes
+jin (calm): Why now?
+elder (tired): Because scouts were at the salt market yesterday.
 jin draws
-elder (angry): A sword is not a stick. Again!
 jin slashes elder
 elder blocks jin
-jin slashes elder
-## The water barrel [scarf] @ cave
-elder (calm): Carry the river up the mountain. Both buckets. No spilling.
-jin walks
-jin (grit): This is not fighting.
-elder (smirk): Your legs disagree with you.
-jin walks
-jin kneels
-## The falling leaves [scarf] @ forest
-elder (calm): Strike every leaf before it touches the ground.
-jin strikes
-jin punches
-jin kicks
-jin (tired): I missed three.
-elder (calm): Then the fourth blade kills you.
-jin strikes
-## The first visitor [scarf] @ bridge
-> A Black Pine scout found the cave path in the second spring.
-soldier (smirk): So the boy lives. Lord Baek will pay well for this.
-jin runs
-jin sweeps soldier
-soldier draws
-jin kicks soldier
-soldier (shocked): Spare me! I only carry messages.
-jin (calm): Then carry one. Tell them to leave this mountain.
-## Master against student [scarf] @ mountain
-elder (smirk): Show me all four steps. Hold nothing back.
-jin charges elder
-jin strikes elder
-elder blocks jin
-jin sweeps elder
-elder flies jin
-jin blocks elder
-## Winter [scarf] @ mountain
-> Snow came, then spring, then snow again. Two years passed.
-jin walks
-jin raises
-jin slashes elder
-elder leaps
-elder (tired): Yun Hwa, your son is twenty now. He is almost better than me.
-## Torches below [scarf] @ night
-> Then one night, torches began to climb the mountain.
-soldiers x8 walks
-jin (angry): Black Pine soldiers.
-jin (grit): That voice. It is the man from the fire.
-mok (shout): Old man! My scout saw the boy. Bring out Yun Hwa's son!
-elder (calm): Stay inside, Jin. Your training is not finished.
-jin (grit): I will not hide a second time.
-## The old man stands [scarf] @ gate
-elder (calm): You will not touch my student.
-soldiers x6 charges
-elder strikes soldier
-elder kicks soldier
-mok raises
-mok (smirk): You are old, Seo.
-mok slashes elder
-## White hair, red snow [scarf, hurt elder] @ gate
-elder staggers
-elder (grit): Kh... Jin, run!
-jin (shout): Get away from him!
-jin leaps
-jin flies mok
-mok falls
-## The face from the fire [scarf] @ blood
-mok (shocked): Those eyes... you are the woman's boy.
-jin (angry): You killed my mother.
-mok (smirk): On Lord Baek's order. She begged me to spare you.
-jin (closed): Say her name.
-mok (angry): I do not remember it.
-## One borrowed sword [scarf] @ courtyard
-jin draws
-mok slashes jin
-jin blocks mok
-soldiers x7 charges
-jin slashes soldier
-jin sweeps soldier
-## Surrounded [scarf, hurt jin] @ courtyard
-soldier slashes jin
-jin (grit): There are too many.
-elder (shout): Breathe, boy! With your belly!
-jin waits
-> The blue heat rose from his belly to his hands.
-## The first demon [scarf] @ black
-jin (closed): Step five.
-elder (shocked): No one taught you step five!
-jin raises
-> Dark fire poured off him. The soldiers dropped their swords.
-jin attacks mok
-mok falls
-## The bridge [scarf] @ bridge
-elder (tired): He will be back with an army. We have to leave.
-> Mok fled to call for more men. Jin carried the old man across the bridge.
-jin runs
-soldiers x6 attacks
-soldier (shout): Cut the ropes! Do not let them cross!
-elder (tired): Put me down, and watch my feet.
-elder strikes soldier
-## Back to back [scarf] @ bridge
-jin punches soldier
-elder kicks soldier
-elder (smirk): Not terrible.
-jin (smirk): Is that praise, old man?
-soldiers x4 charges
-jin strikes soldier
-## The second truth [scarf, heal jin, heal elder] @ cave
-elder (tired): There is one more thing. Lord Baek is my sworn brother.
-jin (shocked): Your brother?
-elder (tired): I told him about the art. One night, over wine.
-jin (angry): So my village burned because of you.
-> The old man did not look away.
-elder (closed): Yes. That is why I could not answer you.
-## Fight me [scarf] @ mountain
-jin (shout): Draw your hand, old man!
-elder (calm): If you must hate someone, start with me.
-jin punches elder
-elder blocks jin
-elder punches jin
-jin strikes elder
-## The last lesson [scarf] @ mountain
-elder kneels
-jin raises
-elder (calm): Do it. I will not block.
-> Jin held his hand above the old man for a long time.
-jin (tears): She called you father. I will not.
-jin turns
-## A name [scarf] @ night
-elder (calm): The one who finishes the five steps takes the name.
-elder bows
-elder (calm): Cheonma. The Heavenly Demon.
-jin (calm): Then Lord Baek will hear it.
-> The boy from Willow Village was gone. Cheonma walked down the mountain.
+elder (smirk): Better. She needed four years to make me step back.
 
-## The Black Pine fort [scarf] @ gate
-elder (tired): Go to Baek if you must. My leg is hurt. I will follow.
-jin (calm): Mok first. He has crawled back to his fort.
-> The Black Pine fort stood at the foot of the mountain.
-jin walks
-soldier (shout): Who goes there?
-jin (calm): Cheonma. Tell Captain Mok I have come.
-soldiers x8 guards
-## Through the gate [scarf] @ gate
-soldiers x8 attacks
-jin leaps
-jin flies soldier
-jin punches soldier
-jin kicks soldier
-jin sweeps soldier
-## The yard [scarf] @ courtyard
-soldiers x6 charges
+# The Night They Came Back
+## Torches [scarf, wear train] @ night
+> The torches came up the mountain a week later.
+soldiers x6 walks
+mok (smirk): Seo. The salt seller told us about your guest.
+elder (calm): It was a poor year for his loyalty.
+mok (calm): Give me the boy and you die in your bed.
+jin (angry): I'm standing right here.
+## Recognition [scarf, wear train] @ gate
+mok (shocked): That scarf.
+jin (calm): You remember it.
+mok (smirk): I remember she begged.
+jin (grit): She didn't. I was there.
+soldiers draws
 jin draws
+soldiers x7 surrounds jin
+## Surrounded [scarf, wear train] @ courtyard
+soldiers x7 surrounds jin
+elder (shout): Don't count them! Take the nearest one!
 jin slashes soldier
-soldier (shocked): He moves like smoke!
+soldier slashes jin
 jin blocks soldier
-jin strikes soldier
-## Mok waits [scarf] @ fire
-mok (smirk): I hear you call yourself a demon now.
-jin (calm): You made me one.
-mok raises
+jin sweeps soldier
+soldier (shocked): He's too fast in the dark!
+jin kicks soldier
+## The old man [hurt elder, scarf, wear train] @ gate
+mok slashes elder
+elder staggers
+jin (shout): Master!
+elder (grit): It's a cut. Look at him, not at me.
+mok (smirk): You taught the mother and now the son. Neither one could save you.
+## Mok [scarf, wear train] @ bridge
+> Jin walked Mok back to the middle of the rope bridge.
 mok slashes jin
 jin blocks mok
-## Captain against demon [scarf, hurt jin] @ fire
+jin strikes mok
 mok kicks jin
 jin falls
-mok (shout): Stay down like your mother!
-jin (grit): Her name was Yun Hwa.
-jin attacks mok
-mok blocks jin
-## Yun Hwa [scarf] @ blood
+mok (angry): Stay down!
+jin (closed): Slowly.
 jin strikes mok
 mok falls
-jin (angry): Say it.
-mok (tears): Yun Hwa... her name was Yun Hwa.
-> Jin broke Mok's sword and let him live, so that he could tell the world who did this.
+## Her name [scarf, wear train] @ bridge
+mok lies
+jin (angry): Who sent you to my village?
+mok (tired): You know who. Lord Baek.
+jin (calm): Say her name.
+mok (tears): Yun Hwa.
+> Jin put the sword away. It was harder than drawing it.
+jin sheathes
 
-# The Road to the Alliance
-## The hungry village [scarf] @ village
-> On the road south, Jin passed villages that lived in fear of Lord Baek.
-jin walks
+# What the Old Man Owed
+## The wound [heal elder, scarf, wear train] @ cave
+elder lies
+jin kneels
+jin (calm): Why does Baek want a dead woman's lessons?
+elder (tired): Because I promised them to him first.
+jin (shocked): You know him?
+elder (tired): He was my sworn brother. I chose her instead.
+jin (angry): And he burned a village to take back your promise.
+elder (closed): Yes.
+## Anger [scarf, wear train] @ mountain
+> Jin did not speak to him for nine days.
+elder walks
+elder (calm): If you need to hate someone, I am closer than he is.
+jin (angry): Don't make it easy.
+jin punches elder
+elder blocks jin
+jin (tears): She trusted you.
+elder (tears): She did.
+## The choice [scarf, wear train] @ courtyard
+elder (calm): You can leave. Baek will never find a man with no name.
+jin (calm): He'll find another village.
+elder (calm): Then learn the last step. Do not strike while you want to.
+jin (smirk): When do I strike, then?
+elder (smirk): When you'd be just as willing not to.
+## The road [scarf, wear travel] @ village
+> On the road south, Baek's collectors were taking the winter rice.
 soldiers x4 guards
-soldier (angry): No one eats until the tax is paid.
-jin (calm): Then you will go hungry first.
-jin punches soldier
-## Four collectors [scarf] @ village
-soldiers x4 charges
-jin kicks soldier
-jin sweeps soldier
-jin strikes soldier
-> The villagers opened their doors again.
-## Rain on the bridge [scarf] @ bridge
-soldiers x8 guards
-soldier (shout): Lord Baek's bridge! Turn back, demon!
-jin runs
-jin leaps
-jin flies soldier
-jin blocks soldier
-jin punches soldier
-## The forest trap [scarf] @ forest
-> Arrows of the Alliance waited among the pines.
-jin (closed): Breathe with the belly.
-soldiers x6 charges
+soldier (angry): Half the store. Lord's orders.
+jin (calm): Leave it.
+soldier (smirk): And who are you?
+soldiers draws
 jin draws
 jin slashes soldier
-soldier slashes jin
-jin blocks soldier
-## A student of his own [scarf] @ night
-> A girl from the village had followed him for three days.
-jin (calm): Go home. This road is not for you.
-jin turns
-jin (tired): I said the same thing once to nobody who would listen.
-jin kneels
-> He left her his bread, and the first step. Breathe.
-## The Alliance gate [scarf] @ gate
-soldiers x10 guards
-soldier (shocked): It is him. It is Cheonma.
-jin (calm): Open the gate.
-jin walks
-jin strikes soldier
-> The gate of the Martial Alliance broke in half.
-
-# The Alliance Hall
-## The road to the hall [scarf] @ village
-> Past the broken gate, Lord Baek waited in the great hall of the Alliance.
-> News ran faster than horses. A demon was coming to the Martial Alliance.
-jin walks
-soldiers x5 guards
-soldier (angry): Turn back! Lord Baek has a thousand men, and you are one.
-jin (calm): Then he has a thousand chances to step aside.
-## Night climb [scarf] @ night
-jin runs
-jin leaps
-soldiers x4 attacks
 jin sweeps soldier
-jin strikes soldier
-jin runs
-## The hundred guards [scarf] @ hall
-soldiers x10 charges
-jin kicks soldier
-jin punches soldier
-jin slashes soldier
-jin flies soldier
-soldiers x10 falls
-## The lord's chair [scarf] @ hall
-lord (smirk): So this is Seo's new pet.
-jin (angry): You burned a village for a book that never existed.
-lord (shocked): Never existed?
-jin (calm): My mother was the book. Now the art is in me.
-lord (angry): Then I will cut it out of you.
-## First exchange [scarf] @ hall
-lord slashes jin
-jin blocks lord
-jin kicks lord
-lord blocks jin
-lord strikes jin
-jin falls
-## The lord's strength [scarf, hurt jin] @ hall
-lord (smirk): I have trained forty years.
-jin staggers
-lord attacks jin
-jin (grit): He is faster than the old man.
-lord kicks jin
-jin falls
+## A name [scarf, wear travel] @ village
+soldier lies
+soldier (shocked): What are you?
+jin (calm): Tell your lord a student of Seo is coming.
+soldier (shocked): The old man's demon...
+jin (calm): If that gets his attention, use it.
+> By spring the whole south had a name for him. Cheonma.
 
 # Heavenly Demon
-## The old voice [scarf] @ black
-> In the dark behind his eyes, Jin heard two voices.
-elder (calm): Breathe with your belly, boy.
-mother (calm): Your palm is empty, Jin. Do not fill it with hate.
-jin (closed): I understand.
-jin waits
-## Rising [scarf] @ blood
-jin raises
-lord (shocked): What is that fire?
-jin (calm): Step five.
-lord charges jin
-jin blocks lord
-jin strikes lord
-## Crossing Heaven [scarf] @ hall
-jin leaps
-jin flies lord
-lord falls
-lord (grit): Guards! Kill him!
-soldiers x10 waits
-> Not one guard moved. They had heard everything.
-## The last palm [scarf] @ hall
+## The hall [scarf, wear demon] @ gate
+> Lord Baek's hall. One year after the bridge.
+soldiers x8 guards
+soldier (shout): Stop there!
+jin (calm): I came for one man. Go home to your families.
+soldiers draws
+jin draws
+soldiers x8 surrounds jin
+## Through them [scarf, wear demon] @ hall
+soldiers x7 surrounds jin
+jin sweeps soldier
+jin kicks soldier
+jin slashes soldier
+soldier (shocked): He isn't even killing us.
+jin (calm): Then stop getting up.
+## Brother [scarf, wear demon] @ hall
+lord (calm): You have her eyes. Seo must find that hard.
+jin (calm): He does.
+lord (angry): That art was mine. He swore it to me.
+jin (calm): Then you had a quarrel with one old man. You burned forty houses.
+lord draws
+## The last step [scarf, wear demon] @ hall
 lord slashes jin
-jin sweeps lord
+jin blocks lord
+lord kicks jin
+jin falls
+lord (smirk): Where is your calm now?
+jin (closed): Slowly.
 jin strikes lord
+jin sweeps lord
 lord falls
-lord (tears): Brother Seo... forgive me.
-elder (tired): Do not ask me, brother. Ask the boy.
-## Judgment [scarf] @ hall
-> Elder Seo limped through the broken doors. He had followed his student.
-jin (calm): I will not forgive you. But you will live, and kneel before every village you harmed.
-lord kneels
-soldier (shocked): The demon spared him.
-elder (smirk): Even a demon can show mercy. Remember that.
-> And so the story of Cheonma began.
-## Home [scarf] @ village
-> In spring, Willow Village was built again.
-jin walks
-jin kneels
-jin (calm): Mother, I said your name in front of all of them.
-elder (calm): Come, Cheonma. The tea is getting cold.
-jin (smirk): Two cups this time?
-elder (smirk): Two cups.
+## Not yet [scarf, wear demon] @ hall
+lord lies
+lord (grit): Finish it.
+jin (angry): I want to.
+> He held the blade there a long time.
+jin (calm): So I won't.
+jin sheathes
+jin (calm): You'll rebuild Willow Village with your own hands. Every house.
+## Home [scarf, wear travel] @ village
+> The next spring there was smoke over Willow Village again. Cooking smoke.
+elder walks
+elder (calm): The rice is late.
+jin sits
+jin (smirk): The mason is slow. He used to be a lord.
+elder (smirk): Breathe, Cheonma.
+jin (closed): Slowly.
