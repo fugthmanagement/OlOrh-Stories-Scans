@@ -296,6 +296,391 @@
       },
       "composite": "cheonmah-raster/portraits/elder-portrait.webp",
       "auto": false
+    },
+    {
+      "id": "soldier-stand-front",
+      "cast": "soldier",
+      "pose": "Stand",
+      "view": "front",
+      "label": "Sect guard · standing",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-stand-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-stand-rear",
+      "cast": "soldier",
+      "pose": "Stand",
+      "view": "rear",
+      "label": "Sect guard · rear",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-stand-rear.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-sprint-side",
+      "cast": "soldier",
+      "pose": "Sprint",
+      "view": "side",
+      "label": "Sect guard · sprint",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-sprint-side.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-guard-front",
+      "cast": "soldier",
+      "pose": "Guard",
+      "view": "front",
+      "label": "Sect guard · defensive stance",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-guard-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-walk-side",
+      "cast": "soldier",
+      "pose": "Walk",
+      "view": "side",
+      "label": "Sect guard · walking",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-walk-side.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-knocked-front",
+      "cast": "soldier",
+      "pose": "Knocked back",
+      "view": "front",
+      "label": "Sect guard · stumbling",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-knocked-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-block-front",
+      "cast": "soldier",
+      "pose": "Block",
+      "view": "front",
+      "label": "Sect guard · forearm block",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-block-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-jump-front",
+      "cast": "soldier",
+      "pose": "Jump",
+      "view": "front",
+      "label": "Sect guard · jump",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-jump-front.webp",
+      "weapon": "none",
+      "facing": "right",
+      "noShadow": true
+    },
+    {
+      "id": "hero-palm-front",
+      "cast": "hero",
+      "pose": "Palm strike",
+      "view": "front",
+      "label": "Jin Ha · open palm",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/hero-palm-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "hero-punch-front",
+      "cast": "hero",
+      "pose": "Punch",
+      "view": "front",
+      "label": "Jin Ha · punch",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/hero-punch-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "hero-block-front",
+      "cast": "hero",
+      "pose": "Block",
+      "view": "front",
+      "label": "Jin Ha · block",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/hero-block-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "hero-highkick-front",
+      "cast": "hero",
+      "pose": "High kick",
+      "view": "front",
+      "label": "Jin Ha · high kick",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/hero-highkick-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "elder-stand-rear",
+      "cast": "elder",
+      "pose": "Stand",
+      "view": "rear",
+      "label": "Silver-haired elder · rear",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/elder-stand-rear.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "elder-block-front",
+      "cast": "elder",
+      "pose": "Block",
+      "view": "front",
+      "label": "Silver-haired elder · block",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/elder-block-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "elder-knocked-front",
+      "cast": "elder",
+      "pose": "Knocked back",
+      "view": "front",
+      "label": "Silver-haired elder · stumbling",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/elder-knocked-front.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "hero-sprint-side",
+      "cast": "hero",
+      "pose": "Sprint",
+      "view": "side",
+      "label": "Jin Ha · sprint",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/hero-sprint-side.webp",
+      "weapon": "none",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-sprint-drawn-a",
+      "cast": "soldier",
+      "pose": "Sprint",
+      "view": "side",
+      "label": "Sect guard · running with blade A",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-sprint-drawn-a.webp",
+      "weapon": "drawn",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-guard-drawn-a",
+      "cast": "soldier",
+      "pose": "Guard",
+      "view": "front",
+      "label": "Sect guard · upright sword guard",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-guard-drawn-a.webp",
+      "weapon": "drawn",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-stand-drawn",
+      "cast": "soldier",
+      "pose": "Stand",
+      "view": "front",
+      "label": "Sect guard · standing with drawn sword",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-stand-drawn.webp",
+      "weapon": "drawn",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-knocked-drawn-a",
+      "cast": "soldier",
+      "pose": "Knocked back",
+      "view": "front",
+      "label": "Sect guard · stagger with drawn blade",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-knocked-drawn-a.webp",
+      "weapon": "drawn",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-sprint-drawn-b",
+      "cast": "soldier",
+      "pose": "Sprint",
+      "view": "side",
+      "label": "Sect guard · running with blade B",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-sprint-drawn-b.webp",
+      "weapon": "drawn",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-guard-drawn-b",
+      "cast": "soldier",
+      "pose": "Guard",
+      "view": "front",
+      "label": "Sect guard · low sword guard",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-guard-drawn-b.webp",
+      "weapon": "drawn",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-walk-drawn",
+      "cast": "soldier",
+      "pose": "Walk",
+      "view": "side",
+      "label": "Sect guard · walking with blade",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-walk-drawn.webp",
+      "weapon": "drawn",
+      "facing": "right"
+    },
+    {
+      "id": "soldier-knocked-drawn-b",
+      "cast": "soldier",
+      "pose": "Knocked back",
+      "view": "front",
+      "label": "Sect guard · second drawn-blade stagger",
+      "width": 1024,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "assets/cheonmah-raster/poses/soldier-knocked-drawn-b.webp",
+      "weapon": "drawn",
+      "facing": "right"
     }
   ],
   "hairStyles": [],

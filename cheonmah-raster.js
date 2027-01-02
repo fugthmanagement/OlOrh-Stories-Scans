@@ -26,7 +26,11 @@ export function normalizeHairStyle(a){const style=typeof a==='string'?a:a?.hairS
 export function rasterView(a){if(a?.view==='back'||a?.view==='rear')return 'rear';if(a?.view==='side')return 'side';return shot(a?.shot)==='full'&&['Walk','Walk step','Run','Sprint','Kneel'].includes(a?.pose)?'side':'front'}
 const exactActor=(p,a)=>Array.isArray(p.actorIds)&&p.actorIds.includes(a.id);
 const eligibleEra=(p,era)=>Array.isArray(p.eras)?p.eras.includes(era):String(p.era||'ancient')===era;
-const poseMatch=(p,a)=>p.cast===(a.shape||'hero')&&p.pose===(a.pose||'Stand')&&p.view===rasterView(a)&&p.shot===shot(a.shot)&&(!p.expression||p.expression===(a.expression||'calm'));
+const weaponMatch=(p,a)=>(p.weapon||'none')===(a.weapon||'none');
+const poseMatch=(p,a)=>p.cast===(a.shape||'hero')&&p.pose===(a.pose||'Stand')&&p.view===rasterView(a)&&p.shot===shot(a.shot)&&(!p.expression||p.expression===(a.expression||'calm'))&&weaponMatch(p,a);
+// Authored variants of an identical character, pose and equipment state are
+// chosen deterministically by actor ID. No pose or weapon changes, no random flicker.
+function stableVariant(xs,a){if(xs.length<=1)return xs[0];let h=2166136261;for(const c of String(a.id||a.name||'actor'))h=Math.imul(h^c.charCodeAt(0),16777619);return xs[(h>>>0)%xs.length]}
 const canChangeHead=p=>!!(p?.body&&p.headBox);
 function chosenHair(a,v){if(a.rasterHeadImport&&view(a.rasterHeadImport.view)===v&&safeImage(a.rasterHeadImport.src))return {id:'imported-head',kind:'head',width:dim(a.rasterHeadImport.width,512),height:dim(a.rasterHeadImport.height,512),anchor:anchor(a.rasterHeadImport.anchor,.5,.55),asset:a.rasterHeadImport.src};const p=registry.hairStyles.find(h=>h.id===a.rasterHair||(!a.rasterHair&&(h.label===normalizeHairStyle(a)||h.style===normalizeHairStyle(a))));if(!p||!p.views[v])return null;return {...p,asset:p.views[v]}}
 export function rasterPresetFor(a,era='ancient'){
@@ -34,8 +38,8 @@ export function rasterPresetFor(a,era='ancient'){
  const custom=a.rasterImport&&validatePreset({...a.rasterImport,id:'imported-raster',cast:a.shape||'hero',pose:a.pose||'Stand',shot:shot(a.shot),view:rasterView(a)});
  if(custom){if(a.artMode==='layered'&&!canChangeHead(custom)&&(a.rasterHair||a.rasterHeadImport))return null;return custom}
  const exact=registry.presets.find(p=>p.id===a.rasterPreset&&eligibleEra(p,era)&&poseMatch(p,a));
- const early=/^c1p[01]s/.test(String(a.id||''));
- let p=exact||registry.presets.find(p=>eligibleEra(p,era)&&poseMatch(p,a)&&exactActor(p,a))||(!early&&registry.presets.find(p=>eligibleEra(p,era)&&poseMatch(p,a)&&p.auto!==false));
+ const early=(a.shape||'hero')==='hero'&&/^c1p[01]s/.test(String(a.id||''));
+ let p=exact||registry.presets.find(p=>eligibleEra(p,era)&&poseMatch(p,a)&&exactActor(p,a))||(!early&&stableVariant(registry.presets.filter(p=>eligibleEra(p,era)&&poseMatch(p,a)&&p.auto!==false),a));
  // Head imagery is editable only on purpose-authored body bases; do not cover a
  // baked ponytail or silently claim that a fixed composite has editable hair.
  if((a.rasterHair||a.rasterHeadImport||a.artMode==='layered')&&p&&!canChangeHead(p)){
