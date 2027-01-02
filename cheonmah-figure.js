@@ -39,8 +39,9 @@ function shape(a,b,wa,wb){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1
  return `M${pt(a,wa,1)}Q${pt(mid,mw,1)} ${pt(b,wb,1)}L${pt(b,wb,-1)}Q${pt(mid,mw,-1)} ${pt(a,wa,-1)}Z`}
 function limb(points,widths,fill,line){
  const parts=[];for(let i=0;i<points.length-1;i++)parts.push(shape(points[i],points[i+1],widths[i],widths[i+1]));
- const dots=(stroke)=>points.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${f(widths[i]/2*.96)}" fill="${stroke?line:fill}"${stroke?` stroke="${line}" stroke-width="2"`:''}/>`).join('');
- let out=parts.map(d=>P(d,line,line,2)).join('')+dots(true)+parts.map(d=>P(d,fill,'none',0)).join('')+dots(false);
+ const dots=(stroke)=>points.map((p,i)=>stroke&&!i?'':`<circle cx="${p[0]}" cy="${p[1]}" r="${f(widths[i]/2*.96)}" fill="${stroke?line:fill}"${stroke?` stroke="${line}" stroke-width="2"`:''}/>`).join('');
+ const root=(a,b,wa,wb)=>{const d=shape(a,b,wa,wb),m=d.match(/^M(.+?)Q(.+?) (\S+ \S+)L(\S+ \S+)Q(\S+ \S+) (.+)Z$/);return m?`M${m[2]} ${m[3]}M${m[4]}Q${m[5]} ${m[6]}`:d};
+ let out=parts.map((d,i)=>i?P(d,line,line,2):P(root(points[0],points[1],widths[0],widths[1]),'none',line,2)).join('')+dots(true)+parts.map(d=>P(d,fill,'none',0)).join('')+dots(false);
  const [a,b]=points.slice(-2);out+=P(shape(a,b,widths.at(-2)*.35,widths.at(-1)*.35),'#05070d','none',0,'opacity=".22"');
  return out}
 function hand(p,prev,skin,open){const ang=Math.atan2(p[1]-prev[1],p[0]-prev[0])*180/Math.PI;
@@ -49,11 +50,15 @@ function hand(p,prev,skin,open){const ang=Math.atan2(p[1]-prev[1],p[0]-prev[0])*
  else{s+=P('M-3 -7L6 -8 12 -6 13 5 8 8 -3 6Z',skin,'#241a1c',1.2)+P('M7 -7l1 13M10 -6l1 10M-1 -3q6 1 5 7','none','#5a3a36',.8)}
  return s+'</g>'}
 function boot(k,a,color,trim){const air=a[1]<150;const ang=air?Math.atan2(a[1]-k[1],a[0]-k[0])*180/Math.PI-90:0;
- return `<g transform="translate(${a[0]} ${a[1]}) rotate(${f(ang)})">`+P('M-8 -17L8 -17 9 -3 19 0Q24 2 22 6L-7 7Q-11 2 -9 -5Z',color,'#06080e',1.6)+P('M-8 -17H8M-8 -11L8 -8','none',trim,1.8)+P('M-7 5L21 4','none','#8a93a8',.9,'opacity=".7"')+'</g>'}
+ return `<g transform="translate(${a[0]} ${a[1]}) rotate(${f(ang)})">`+P('M-7 -17L7 -17 9 -3 19 0Q24 2 22 6L-7 7Q-11 2 -9 -5Z',color,'#06080e',1.6)+P('M-8 -11L8 -8','none',trim,1.8)+P('M-7 5L21 4','none','#8a93a8',.9,'opacity=".7"')+'</g>'}
 
 // Tapered hair lock: root, curve control, tip.
 const lock=(x,y,cx,cy,tx,ty,w,fill,line='#05070d')=>P(`M${f(x-w)} ${f(y)}Q${f(cx-w*.7)} ${f(cy)} ${f(tx)} ${f(ty)}Q${f(cx+w*.7)} ${f(cy+2)} ${f(x+w)} ${f(y)}Z`,fill,line,.7);
 const strand=(x,y,cx,cy,tx,ty,color,w=.55,o=.85)=>P(`M${x} ${y}Q${cx} ${cy} ${tx} ${ty}`,'none',color,w,`opacity="${o}"`);
+
+// Overlapping hair pieces share one outline: lines where locks meet or start are erased.
+const merge=(pieces,line='#05070d',w=2.4)=>{const re=/<path d="([^"]+)" fill="([^"]+)"/g,list=[...pieces.matchAll(re)];
+ return list.map(m=>`<path d="${m[1]}" fill="${line}" stroke="${line}" stroke-width="${w}" stroke-linejoin="round"/>`).join('')+list.map(m=>`<path d="${m[1]}" fill="${m[2]}" stroke="none"/>`).join('')};
 
 // Each character type has its own skull, eyes, brows and hairline.
 const SHAPES={
@@ -76,8 +81,8 @@ export function head(a,r,{back=false}={}){
  let s='';
  // hair mass behind the head
  if(fem)s+=P('M-22 -20Q-34 10 -30 58Q-22 66 -17 52L-16 -6ZM23 -20Q36 10 32 58Q24 66 19 52L17 -6Z',hair,'#05070d',1.2);
- else if(long&&!sold&&!brute)for(let i=0;i<12;i++){const side=i%2?1:-1,x=side*(9+r()*12),len=(elder?44:22)+r()*(elder?20:14),out=side*(23+r()*10);s+=lock(x,-14,out,len*.25,out*(.7+r()*.8)-8,len,4+r()*3,i%3?hair:mix(hair,'#000000',.22));}
- if(a.hairStyle==='tied'&&!sold&&!brute){for(let i=0;i<11;i++)s+=lock(0,-41,-14+i*2.8+(r()-.5)*8,-62-r()*8,-30+i*6+(r()-.5)*10,-46+Math.abs(i-5)*2+r()*14,3.2+r()*2,hair);s+=P('M-7 -42q7 -5 14 0l-1 7q-6 -4 -12 0Z','#8d2f2c','#14070a',1.2)}
+ else if(long&&!sold&&!brute){let m=P('M-22 -20Q-31 4 -24 24L24 24Q31 4 22 -20Z',hair);for(let i=0;i<12;i++){const side=i%2?1:-1,x=side*(9+r()*12),len=(elder?44:22)+r()*(elder?20:14),out=side*(23+r()*10);m+=lock(x,-14,out,len*.25,out*(.7+r()*.8)-8,len,4+r()*3,hair);}s+=merge(m)}
+ if(a.hairStyle==='tied'&&!sold&&!brute){let t=P('M-8 -38Q-14 -50 0 -52Q14 -50 8 -38Z',hair);for(let i=0;i<9;i++)t+=lock(0,-42,-14+i*3.5+(r()-.5)*4,-62-r()*6,-28+i*7+(r()-.5)*6,-44+Math.abs(i-4)*3+r()*8,4.5+r()*1.5,hair);s+=merge(t);s+=P('M-7 -42q7 -5 14 0l-1 7q-6 -4 -12 0Z','#8d2f2c','#14070a',1.2)}
  if(back){s+=P('M-23 -6Q-27 -36 0 -37Q28 -36 24 -4Q22 18 0 22Q-21 18 -23 -6Z',hair,'#05070d',1.3);for(let i=0;i<26;i++){const x=-22+i*1.75;s+=lock(x*.5,-32,x*1.15,-8,x*1.3+(r()-.5)*10,12+r()*22,3,i%4?hair:mix(hair,'#000000',.25));if(i%2)s+=strand(x*.45,-30,x,-10,x*1.2,12+r()*14,rim,.5,.6)}return s}
  s+=P('M-19 -3q-9 -6 -7 6q2 8 8 7M20 -3q8 -6 6 6q-2 8 -8 7',skin,'#241a1c',1.1);
  const chin=K.chin,jaw=K.jaw,cw=K.cw;
@@ -122,12 +127,26 @@ export function head(a,r,{back=false}={}){
  else if(brute){s+=P('M-21 -9Q-24 -34 0 -34Q24 -34 22 -9L19 -21L11 -25L0 -23L-11 -25L-19 -20Z',hair,'#05070d',1.2);for(let i=0;i<40;i++){const x=-16+r()*32,y=-29+r()*6;s+=strand(f(x),f(y),f(x+1),f(y-2),f(x+2),f(y-3),'#55505c',.7)}for(let i=0;i<70;i++){const x=-16+r()*34,y=17+r()*10;s+=`<circle cx="${f(x)}" cy="${f(y)}" r=".55" fill="#2a1a1c" opacity=".6"/>`}}
  else if(lord){s+=P('M-21 -6Q-27 -40 1 -40Q28 -40 23 -6L19 -24L8 -28L1 -19L-6 -28L-18 -23Z',hair,'#05070d',1.2);for(let i=0;i<9;i++)s+=strand(-16+i*4,-27,-14+i*3.6,-37,-6+i*2.4,-40,'#7b7890',.7,.8);s+=P('M-8 -40h18l-3 -11 -6 5 -6 -5Z','#d2a64f','#1a1205',1.2)+P('M-9 12Q1 9 11 12L15 24L11 14Q1 13 -7 14L-11 24Z',hair,'none',0)+P(`M-3 ${chin-5}Q1 ${chin-7} 5 ${chin-5}L1 ${chin+9}Z`,hair,'#05070d',.8)}
  else if(sold){const band=['#8f2e2c','#5b6b3a','#3d4f74'][a.face%3];s+=P('M-22 -6Q-28 -38 1 -38Q29 -38 23 -6L19 -19Q1 -24 -17 -19Z',hair,'#05070d',1.1);if(a.face%3===0){s+=P('M-22 -20Q0 -30 23 -20L22 -12Q0 -21 -21 -12Z',band,'#0b0508',1.1)}else if(a.face%3===1){for(let i=0;i<7;i++)s+=lock(-15+i*5,-26,-17+i*5.6,-16,-14+i*5+(r()-.5)*4,-9,3.4,hair)}else{s+=P('M-27 -18Q0 -52 28 -18Q0 -28 -27 -18Z','#4b4f58','#08090d',1.4)+P('M0 -38v-7',band,band,3)}}
- else{s+=P('M-22 -8Q-27 -38 2 -39Q28 -37 23 -8L18 -22Q4 -30 -14 -21Z',hair,'#05070d',1.1);
-  const bangs=[[-17,-27,-27,-12,-27,9],[-12,-31,-19,-18,-15,-2],[-6,-33,-12,-20,-6,-7],[-1,-33,0,-18,4,3],[4,-33,8,-22,11,-10],[9,-31,17,-22,17,-8],[15,-28,27,-16,25,12],[-19,-22,-29,-6,-23,17],[19,-22,27,-6,30,6]];
-  for(const [x,y,cx,cy,tx,ty] of bangs){const j=(r()-.5)*4;s+=lock(x,y,cx,cy,tx+j,ty+j,4.2,hair)+strand(x-1,y+2,cx-1.5,cy,tx+j,ty+j-2,rim,.6,.75)}
-  for(let i=0;i<10;i++){const x=-18+i*4;s+=lock(x*.6,-34,x*1.3,-44-r()*5,x*1.75+(r()-.5)*8,-37+r()*16,3,hair)}
- }
+ else{let m=P('M-22 -8Q-27 -38 2 -39Q28 -37 23 -8L18 -22Q4 -30 -14 -21Z',hair),hi='';
+  const bangs=[[-17,-27,-27,-12,-27,9],[-11,-31,-19,-18,-13,-2],[-3,-33,-8,-19,-3,-5],[6,-33,8,-21,12,-9],[12,-30,19,-22,19,-6],[17,-26,27,-16,25,12],[-19,-22,-29,-6,-23,17],[19,-22,27,-6,30,6]];
+  for(const [x,y,cx,cy,tx,ty] of bangs){const j=(r()-.5)*3;m+=lock(x,y,cx,cy,tx+j,ty+j,6,hair);hi+=strand(x,y+3,cx,cy,f(tx*.9),ty-6,rim,.5,.55)}
+  for(let i=0;i<6;i++){const x=-15+i*6;m+=lock(x*.6,-33,x*1.2,-43-r()*3,x*1.7+(r()-.5)*5,-33+r()*10,4.5,hair)}
+  s+=merge(m)+hi}
  return s}
+
+// Head turned the way the body is travelling (to the right; the figure mirrors it for left).
+export function sideHead(a,r){const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),long=a.hairStyle!=='short',mad=['angry','grit','shout'].includes(a.expression);
+ let s='';if(long){let m=P('M-4 -30Q-30 -26 -26 12L-8 10Z',hair);for(let i=0;i<7;i++)m+=lock(-16,-16,-34-r()*8,4+i*3,-34-r()*18+i*2,20+r()*20+i*2,6,hair);s+=merge(m)}
+ s+=P('M-14 -24Q4 -34 17 -20Q21 -12 20 -6L27 5Q27 8 21 8L21 13L18 15L21 17Q21 25 13 27Q2 27 -6 18L-12 14Z',skin,'#1c1216',1.35);
+ s+=P('M-4 -2q-8 -5 -8 5q1 8 8 6',skin,'#241a1c',1.1);
+ s+=P(`M8 ${mad?-9:-8}L19 ${mad?-5:-9}`,'none','#0b0d15',2.4)+P('M10 -3Q15 -6 19 -3Q15 1 10 -3Z','#f4efe9','#090a11',.9)+'<circle cx="16" cy="-3" r="1.8" fill="#3a221c"/>';
+ s+=a.expression==='shout'?P('M21 14L12 16 19 21Z','#3b0d13','#12070a',1):P('M20 16L13 16','none','#2a1015',1.2);
+ let m=P('M-18 6Q-30 -34 2 -36Q22 -35 22 -14Q12 -24 2 -24Q-2 -14 -8 -10Q-12 0 -18 6Z',hair);
+ for(const [x,y,cx,cy,tx,ty] of [[10,-30,24,-26,24,-6],[4,-32,16,-24,13,-10],[-8,-26,-6,-8,-12,6],[-12,-22,-28,-10,-30,6]])m+=lock(x,y,cx,cy,tx,ty,6,hair);
+ if(a.hairStyle==='tied'){m+=P('M-10 -32Q-18 -46 -6 -48Q4 -44 0 -34Z',hair);for(let i=0;i<5;i++)m+=lock(-8,-42,-26,-52+i*3,-36-r()*8,-34+i*9,5,hair)}
+ s+=merge(m);if(a.hairStyle==='tied')s+=P('M-13 -37l11 -4 3 7 -11 4Z','#8d2f2c','#14070a',1.2);
+ return s}
+const TRAVEL=['Walk','Walk step','Run','Sprint'];
 
 function weapon(p,angle,era,drawn,trim){const len=drawn?96:78,blade=!drawn?'#1c212d':era==='future'?'#9ffdf0':era==='modern'?'#69727e':'#dfe8f2';
  let s=`<g transform="translate(${p[0]} ${p[1]}) rotate(${angle})">`+P('M-2.6 -8H2.6V13H-2.6Z','#3a2326','#06080e',1.2)+P('M-8 -11H8L6 -7H-6Z',trim,'#06080e',1.1)+P('M-1 13q-6 9 -2 18M1 13q4 10 1 16','none','#a8363a',1.6);
@@ -148,7 +167,7 @@ export function figure(a,era,r){
  // Upper body rotates about the hips; arm joints are authored relative to an upright torso.
  const up=p=>{const x=p[0],y=p[1]+R.drop-hipY;return[f(x*Math.cos(lean)-y*Math.sin(lean)),f(hipY+x*Math.sin(lean)+y*Math.cos(lean))]};
  const sL=up([-19,-34]),sR=up([19,-34]),hL=[-9,hipY],hR=[10,hipY];
- const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return limb([h,k,an],[24,17,11],c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+boot(k,an,boots,trim)};
+ const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return limb([h,k,an],[24,17,15],c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+boot(k,an,boots,trim)};
  const arm=(sh,[e,h],far,open)=>{const E=up(e),H=up(h),c=far?mix(cloth,'#000000',.24):cloth,fore=[f(E[0]+(H[0]-E[0])*.55),f(E[1]+(H[1]-E[1])*.55)];return limb([sh,E,H],[19,15,9],c,line)+limb([fore,H],[12,10],'#1b1c27','#05070d')+hand(H,E,skin,open)};
  const palm=a.pose==='Palm strike',armed=a.weapon==='drawn'||a.weapon==='sheathed';
  out+=arm(sL,R.aL,true,false)+leg(hL,R.lL,true)+leg(hR,R.lR,false);
@@ -173,9 +192,9 @@ export function figure(a,era,r){
  // neck and head
  const nk=up([0,-46]),hd=up([back?0:2,-66]);
  out+=P(`M${nk[0]-7} ${nk[1]+3}L${hd[0]-7} ${hd[1]+12}L${hd[0]+8} ${hd[1]+12}L${nk[0]+8} ${nk[1]+3}Z`,mix(skin,'#3a1a26',.35),'#1c1216',1.1);
- out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .88)">`+head(a,r,{back})+'</g>';
+ out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .88)">`+(!back&&TRAVEL.includes(a.pose)&&a.shot!=='close'?sideHead(a,r):head(a,r,{back}))+'</g>';
  // collar scarf wraps over the chin line
- if(a.scarf)out+=P(`M${T(-15,-50)}Q${T(0,-38)} ${T(15,-50)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
+ if(a.scarf)out+=P(`M${T(-15,-46)}Q${T(0,-35)} ${T(15,-46)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp)out+=arm(sR,R.aR,false,palm);
  if(armed){const drawn=a.weapon==='drawn',p=drawn?up(R.aR[1]):up([-14,34]);out+=weapon(p,drawn?(BLADE[a.pose]??62):-128,era,drawn,trim)}
  if(a.wounded){out+=P(`M${T(-18,-24)}Q${T(-2,-12)} ${T(-8,4)}Q${T(-16,2)} ${T(-18,-24)}ZM${T(8,2)}q6 9 -2 18q-5 -8 2 -18Z`,'#6f0f15','none',0,'opacity=".8"');for(let i=0;i<30;i++){const p=up([-22+r()*44,-38+r()*82]);out+=`<circle cx="${p[0]}" cy="${p[1]}" r="${f(.5+r()*1.8)}" fill="#7a1117" opacity=".85"/>`}}
