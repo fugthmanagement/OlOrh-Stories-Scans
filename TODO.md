@@ -1,3 +1,15 @@
+# Patch list (2027-01-02) — owner request. Each number is its own push. [x] = pushed.
+- [x] 0. Rounder female skull, softer hero jaw (e75dad2)
+- [ ] 1. Feet follow the legs (kicks, jumps, kneeling, front stance)
+- [ ] 2. True lotus (cross-legged) sitting pose
+- [ ] 3. Beautiful faces: soft face outline, expressive eyes, neck (men, women, kids)
+- [ ] 4. Flowing hair and softer line blending
+- [ ] 5. Murim power scale JSON, third rate to Demon God, usable from story tags
+- [ ] 6. Demon master spirit: purple human silhouette, only red eyes, looking up
+- [ ] 7. Import any novel JSON/text and auto-tag speakers, actions, posture, bubbles
+- [ ] 8. New story: three orphans and the Heavenly Demon (story/cheonmah.txt + story JSON)
+- [ ] 9. Rendered checks, tests, notes for the next AI
+
 # Pose and composition patch — 1.9 (2027-01-01)
 - [x] Reusable handoff/contact choreography: baby, key, small and large objects; paired roles, rich pose and camera formations; grip, forearm support/occlusion, directional departure. Generic source compiler recognizes explicit recipients without inventing cast.
 - [x] Source-directed rescue/combat blocking, layered inverted-city and harbor environments, queen anatomy, readable effect placement, physical screen scenes and crowd variation.
