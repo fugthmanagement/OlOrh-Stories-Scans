@@ -27,7 +27,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: olorh-android-${{ github.ref }}
+  group: olorh-native-${{ github.ref }}
   # Finish one verified APK before building the latest queued update.
   cancel-in-progress: false
 jobs:
@@ -125,23 +125,7 @@ jobs:
         with:
           name: olorh-offline-preview
           path: dist
-      - name: Publish immutable native chapter feed before APK
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          TAG="native-content-${GITHUB_SHA::7}"
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern native-catalog.json --pattern '*.zip' --dir "$RUNNER_TEMP/native-feed"
-            for file in dist/native-content/native-catalog.json dist/native-content/*.zip; do
-              cmp "$file" "$RUNNER_TEMP/native-feed/$(basename "$file")"
-            done
-            echo "Existing immutable content release matches this build."
-          else
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Native Reader Content · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes "Verified offline raster chapter packs and original novel text. Install the native reader to get these updates." dist/native-content/native-catalog.json dist/native-content/*.zip
-          fi
-      - name: Publish the signed separate Android preview
+      - name: Publish the signed native Android preview and chapter feed
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -152,8 +136,8 @@ jobs:
             echo "Release exists; its assets will not be overwritten."
             exit 1
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Studio Native Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt dist/apk-update.json <<'NOTES'
-          Native Android reader launches directly into native screens, with bundled story images and text available offline. Download chapter packs from the separate verified GitHub content feed. Advanced Create opens the original offline studio, preserving drafts and import/export tools.
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Studio Native Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt dist/apk-update.json dist/native-content/native-catalog.json dist/native-content/*.zip <<'NOTES'
+          Native Android reader launches directly into native screens, with bundled story images and text available offline. Download chapter packs from the verified GitHub content feed in this release. Advanced Create opens the original offline studio, preserving drafts and import/export tools.
 
           Package `com.olorh.studio.preview` has its own device storage, separate from your browser and other apps. Export project JSON backups before replacing any installation. This is a debug-signed preview, not a Play Store release. It is signed using the build runner's test key unless the owner configures a private persistent preview key; a later APK may require an explicit backup/restore when signatures differ. Do not uninstall an app containing important drafts before exporting them.
           NOTES

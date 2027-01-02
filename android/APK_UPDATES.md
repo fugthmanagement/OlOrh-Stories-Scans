@@ -41,4 +41,4 @@ python3 android/tools/verify-native-content.py android/app/build/generated/nativ
 python3 android/tools/verify-native-content.py android/app/build/outputs/apk/debug/app-debug.apk dist/native-content
 ```
 
-The content feed is published before the APK on its own immutable `native-content-<7-character SHA>` prerelease. The feed `native-catalog.json` identifies the full commit and the expected archive sizes and SHA-256 hashes. The old web workspace updater remains isolated to Advanced Create. Native app updates still require an APK installation and compatible signer; export important drafts before replacing any preview.
+The APK and native content feed are published together on the same immutable `android-preview-<7-character SHA>` prerelease. The feed `native-catalog.json` identifies the full commit and the expected archive sizes and SHA-256 hashes. The old web workspace updater remains isolated to Advanced Create. Native app updates still require an APK installation and compatible signer; export important drafts before replacing any preview.

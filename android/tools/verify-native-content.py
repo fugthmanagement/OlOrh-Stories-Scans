@@ -74,7 +74,7 @@ def verify(read, names, release, label):
             assert len(chapter["pages"]) == image_count
             archive_name = f"chapter-{story['id']}-{cid}.zip"
             archive = chapter["archive"]
-            assert archive["url"] == f"{EXPECTED_REPO}/native-content-{revision[:7]}/{archive_name}"
+            assert archive["url"] == f"{EXPECTED_REPO}/android-preview-{revision[:7]}/{archive_name}"
             raw_zip = (release/archive_name).read_bytes()
             verify_bytes(archive, raw_zip)
             with zipfile.ZipFile(io.BytesIO(raw_zip)) as z:

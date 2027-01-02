@@ -35,7 +35,7 @@ final class NativeReaderContent {
         for (String piece : p.split("/", -1)) if (!id(piece)) return false;
         return true;
     }
-    static boolean safeTag(String tag){return tag != null && tag.matches("native-content-[0-9a-f]{7,40}");}
+    static boolean safeTag(String tag){return tag != null && tag.matches("(?:android-preview|native-content)-[0-9a-f]{7,40}");}
     static long size(JSONObject item, long max) throws IOException {
         Object n=item.opt("bytes");
         if(!(n instanceof Number))throw invalid("Missing content byte count.");
@@ -180,7 +180,7 @@ final class NativeReaderContent {
         JSONArray assets=best.getJSONArray("assets");JSONObject asset=find(assets,"name",FEED);
         byte[] feed=fetcher.fetch(prefix+FEED,MAX_CATALOG,true);checkDigest(asset,feed);
         JSONObject root=parseCatalog(feed,true);String version=root.getString("version");
-        String commit=tag.substring("native-content-".length());
+        String commit=tag.substring(tag.lastIndexOf('-')+1);
         String target=best.optString("target_commitish");
         if(!version.matches("[0-9a-f]{40}")||!version.startsWith(commit)||!version.equals(target))throw invalid("Reader feed revision does not match release tag and commit.");
         JSONArray stories=root.getJSONArray("stories");

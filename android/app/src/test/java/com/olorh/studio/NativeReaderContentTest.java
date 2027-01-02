@@ -14,7 +14,7 @@ import static org.junit.Assert.*;
 public class NativeReaderContentTest {
     @Rule public TemporaryFolder folder = new TemporaryFolder();
     static final String SHA="abcdef0123456789abcdef0123456789abcdef01";
-    static final String TAG="native-content-"+SHA.substring(0,7);
+    static final String TAG="android-preview-"+SHA.substring(0,7);
     static final String PREFIX=NativeReaderContent.RELEASES+"/download/"+TAG+"/";
     static final String PAGE="stories/maelstory/chapters/6.5/pages/0001.webp";
     static final String TEXT="stories/maelstory/chapters/6.5/novel.txt";
@@ -81,7 +81,7 @@ public class NativeReaderContentTest {
         rs.getJSONObject(0).put("target_commitish",SHA);
         rs.getJSONObject(0).getJSONArray("assets").getJSONObject(1).put("digest","sha256:"+"0".repeat(64));
         reject(()->NativeReaderContent.fetchFeed((url,max,asset)->asset?data:rs.toString().getBytes(StandardCharsets.UTF_8)));
-        JSONObject wrong=catalog(meta(z));wrong.getJSONArray("stories").getJSONObject(0).getJSONArray("chapters").getJSONObject(0).getJSONObject("archive").put("url",PREFIX.replace(TAG,"native-content-bbbbbbb")+"chapter-maelstory-6.5.zip");
+        JSONObject wrong=catalog(meta(z));wrong.getJSONArray("stories").getJSONObject(0).getJSONArray("chapters").getJSONObject(0).getJSONObject("archive").put("url",PREFIX.replace(TAG,"android-preview-bbbbbbb")+"chapter-maelstory-6.5.zip");
         byte[] wrongBytes=bytes(wrong);JSONArray wrongRs=releases(wrongBytes,z);
         reject(()->NativeReaderContent.fetchFeed((url,max,asset)->asset?wrongBytes:wrongRs.toString().getBytes(StandardCharsets.UTF_8)));
     }
