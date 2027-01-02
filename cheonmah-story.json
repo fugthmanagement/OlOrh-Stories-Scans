@@ -3,19 +3,180 @@
  "title": "Cheon-Mah",
  "chapters": [
   {
-   "title": "The Red Scarf",
+   "title": "The Dead in the Forest",
    "pages": [
     {
-     "title": "Harvest night",
+     "title": "Empty pot",
      "place": "village",
      "beats": [
       {
-       "tell": "Willow Village. The last night of the harvest. Jin Ha is eight years old."
+       "tell": "Three orphans shared one hut at the edge of Dry Creek. Jin Ha was the oldest."
+      },
+      {
+       "who": "mina",
+       "mood": "tired",
+       "say": "Brother, my stomach is making noises again."
+      },
+      {
+       "who": "bo",
+       "mood": "calm",
+       "say": "That's not noises. That's it eating itself."
+      },
+      {
+       "who": "jin",
+       "mood": "smirk",
+       "say": "Then tell it to wait. Dinner is on its way."
+      },
+      {
+       "who": "mina",
+       "mood": "calm",
+       "say": "You said that yesterday."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Yesterday I was wrong. Bo, bar the door after me."
+      },
+      {
+       "who": "bo",
+       "mood": "angry",
+       "say": "I'm coming with you."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Someone has to guard her. That's the bigger job."
+      },
+      {
+       "who": "bo",
+       "mood": "grit",
+       "say": "Fine. But come back before dark."
+      },
+      {
+       "who": "jin",
+       "do": "walks"
+      }
+     ],
+     "wear": [
+      "village"
+     ]
+    },
+    {
+     "title": "Looking for food",
+     "place": "forest",
+     "beats": [
+      {
+       "tell": "No roots. No berries. Winter had taken everything."
+      },
+      {
+       "who": "jin",
+       "do": "walks"
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "Even the squirrels moved away."
+      },
+      {
+       "tell": "Then he smelled smoke, and something worse than smoke."
+      },
+      {
+       "who": "jin",
+       "do": "runs"
       },
       {
        "who": "jin",
        "mood": "shocked",
-       "say": "Mother, there are men on the road. They have torches."
+       "say": "What happened here?"
+      },
+      {
+       "who": "soldier",
+       "do": "lies",
+       "count": 4
+      },
+      {
+       "tell": "Dead men lay between the pines. Some wore white. Some wore black."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Forgive me. You don't need your rice cakes anymore."
+      },
+      {
+       "who": "jin",
+       "do": "kneels"
+      }
+     ],
+     "wear": [
+      "village"
+     ]
+    },
+    {
+     "title": "The box",
+     "place": "forest",
+     "beats": [
+      {
+       "tell": "One man in black still held a box to his chest."
+      },
+      {
+       "who": "mok",
+       "do": "lies"
+      },
+      {
+       "who": "mok",
+       "mood": "tired",
+       "say": "Boy... burn it. It must not go to either side."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Is there food in it?"
+      },
+      {
+       "who": "mok",
+       "mood": "closed",
+       "say": "Worse."
+      },
+      {
+       "tell": "The man did not speak again. Jin opened the box."
+      },
+      {
+       "item": "scroll"
+      },
+      {
+       "tell": "A scroll tied in red. The Nine Demon Forms."
+      },
+      {
+       "item": "pill"
+      },
+      {
+       "tell": "Beside it, one black pill. Something inside it was glowing."
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "This could buy rice for ten years."
+      },
+      {
+       "who": "jin",
+       "do": "takes"
+      }
+     ],
+     "wear": [
+      "village"
+     ]
+    },
+    {
+     "title": "White robes",
+     "place": "night",
+     "beats": [
+      {
+       "tell": "Lanterns moved through the trees."
+      },
+      {
+       "who": "han",
+       "mood": "calm",
+       "say": "Search every body. The box cannot be far."
       },
       {
        "who": "soldier",
@@ -23,281 +184,659 @@
        "count": 4
       },
       {
-       "who": "mother",
-       "mood": "calm",
-       "say": "Did they see you?"
+       "who": "han",
+       "mood": "angry",
+       "say": "Whoever carries it dies. No questions."
       },
       {
        "who": "jin",
-       "mood": "tired",
-       "say": "I don't think so."
+       "mood": "shocked",
+       "say": "Dies? I only wanted rice."
       },
       {
-       "who": "mother",
+       "who": "han",
+       "mood": "shocked",
+       "say": "You there! Boy!"
+      },
+      {
+       "who": "jin",
        "mood": "grit",
-       "say": "Good. Stay behind me."
+       "say": "Bo. Mina. I have to get home."
+      },
+      {
+       "who": "jin",
+       "do": "runs"
       }
-     ],
-     "kid": [
-      null
      ],
      "wear": [
       "village"
      ]
     },
     {
-     "title": "What they came for",
-     "place": "fire",
+     "title": "The swallow",
+     "place": "black",
      "beats": [
       {
-       "tell": "By the time she barred the door, the roofs were burning."
+       "tell": "They cut him off at the ravine. He could not sell the pill, and he could not drop it."
       },
       {
-       "who": "mok",
-       "mood": "smirk",
-       "say": "Yun Hwa. Eight years is a long time to hide in a rice village."
+       "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 6
       },
       {
-       "who": "mother",
-       "mood": "angry",
-       "say": "Take the grain and go, Mok."
-      },
-      {
-       "who": "mok",
+       "who": "han",
        "mood": "calm",
-       "say": "Lord Baek doesn't want grain. He wants what your teacher gave you."
+       "say": "Give it here and I will make it quick."
       },
       {
-       "who": "mother",
-       "mood": "calm",
-       "say": "Jin. When I move, run to the well."
+       "who": "jin",
+       "mood": "closed",
+       "say": "If I die, who feeds them?"
       },
       {
-       "who": "mother",
-       "do": "strikes",
-       "to": "mok"
+       "item": "pill"
       },
       {
-       "who": "mok",
-       "do": "draws"
+       "tell": "He put the pill in his mouth and swallowed."
       },
       {
-       "who": "mok",
-       "do": "slashes",
-       "to": "mother"
+       "who": "jin",
+       "mood": "shout",
+       "say": "It burns!"
       },
       {
-       "who": "mother",
+       "who": "han",
+       "mood": "shocked",
+       "say": "Fool! That pill holds the key to the Demon Throne!"
+      },
+      {
+       "who": "jin",
        "do": "falls"
+      },
+      {
+       "tell": "The ground gave way, and the ravine took him."
       }
-     ],
-     "kid": [
-      null
      ],
      "wear": [
       "village"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "The Key Inside",
+   "pages": [
     {
-     "title": "The well",
-     "place": "fire",
+     "title": "Under the ravine",
+     "place": "cave",
      "beats": [
       {
-       "who": "mother",
+       "tell": "He woke in the dark with a river beside him and fire in his belly."
+      },
+      {
+       "who": "jin",
        "do": "lies"
       },
       {
        "who": "jin",
-       "do": "kneels"
-      },
-      {
-       "tell": "Mok did not find what he wanted. He left her where she fell."
-      },
-      {
-       "who": "jin",
-       "mood": "tears",
-       "say": "Mother, get up. The fire is coming."
-      },
-      {
-       "who": "mother",
        "mood": "tired",
-       "say": "I can't, little one. Listen instead."
-      },
-      {
-       "who": "mother",
-       "mood": "tired",
-       "say": "There is an old man on Black Pine Mountain. His name is Seo."
-      },
-      {
-       "who": "jin",
-       "mood": "tears",
-       "say": "I don't want an old man. I want you."
-      },
-      {
-       "who": "mother",
-       "mood": "calm",
-       "say": "I know. Take my scarf, so you don't go alone."
-      },
-      {
-       "who": "mother",
-       "mood": "closed",
-       "say": "Breathe, Jin. Slowly. Like I taught you."
-      },
-      {
-       "tell": "She did not breathe again."
-      }
-     ],
-     "kid": [
-      null
-     ],
-     "wear": [
-      "village"
-     ]
-    },
-    {
-     "title": "Ten years",
-     "place": "mountain",
-     "beats": [
-      {
-       "tell": "Ten years later. The road up Black Pine Mountain."
-      },
-      {
-       "who": "jin",
-       "do": "walks"
-      },
-      {
-       "who": "jin",
-       "mood": "tired",
-       "say": "Seven villages said the old man was dead."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "The eighth said he still buys salt on the first of the month."
+       "say": "I'm alive. Why am I alive?"
       },
       {
        "who": "jin",
        "do": "sits"
       },
       {
-       "who": "jin",
-       "mood": "closed",
-       "say": "Today is the first. So I wait."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "travel"
-     ]
-    },
-    {
-     "title": "The salt buyer",
-     "place": "forest",
-     "beats": [
-      {
-       "tell": "At dusk an old man came down the path with an empty sack."
+       "item": "scroll"
       },
       {
-       "who": "elder",
-       "do": "walks"
+       "tell": "The scroll had fallen open. The letters glowed to match the heat inside him."
       },
       {
        "who": "jin",
-       "mood": "calm",
-       "say": "Are you Seo?"
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "I am a man who needs salt."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "My mother was Yun Hwa."
-      },
-      {
-       "who": "elder",
        "mood": "shocked",
-       "say": "Say that name quietly."
+       "say": "I can't read. So why can I read this?"
       },
       {
-       "who": "elder",
-       "mood": "closed",
-       "say": "Is she alive?"
-      },
-      {
-       "who": "jin",
-       "mood": "tired",
-       "say": "No."
-      },
-      {
-       "who": "elder",
-       "mood": "tired",
-       "say": "Then go home, boy. There is nothing on this mountain for you."
+       "tell": "The pill was a key. The scroll was the lock."
       }
      ],
-     "scarf": true,
+     "hurt": [
+      "jin"
+     ],
      "wear": [
-      "travel"
+      "village"
      ]
     },
     {
-     "title": "Three nights",
-     "place": "night",
+     "title": "The first form",
+     "place": "cave",
      "beats": [
       {
-       "tell": "Jin followed him to his door and knelt there."
+       "tell": "First Form, Ghost Step. Move before your enemy decides to."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Like stealing a bun from the baker."
+      },
+      {
+       "who": "jin",
+       "do": "runs"
+      },
+      {
+       "who": "jin",
+       "do": "leaps"
+      },
+      {
+       "tell": "Second Form, Iron Palm. Breathe the fire down into the hand."
+      },
+      {
+       "who": "jin",
+       "do": "strikes"
+      },
+      {
+       "who": "jin",
+       "mood": "smirk",
+       "say": "The baker is going to be very sorry."
+      },
+      {
+       "tell": "Third to Ninth. He did not sleep. The key would not let him."
+      },
+      {
+       "who": "jin",
+       "do": "kicks"
+      },
+      {
+       "who": "jin",
+       "do": "sweeps"
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "Bo. Mina. Three days. Please be alive."
+      }
+     ],
+     "heal": [
+      "jin"
+     ],
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "Home again",
+     "place": "village",
+     "beats": [
+      {
+       "tell": "On the fourth morning he climbed out and ran home."
+      },
+      {
+       "who": "bo",
+       "mood": "angry",
+       "say": "You said before dark!"
+      },
+      {
+       "who": "mina",
+       "mood": "tears",
+       "say": "We thought you were dead like Mother."
       },
       {
        "who": "jin",
        "do": "kneels"
       },
       {
-       "tell": "One night. Then two. It rained through both."
+       "who": "jin",
+       "mood": "tears",
+       "say": "I'm sorry. I'm here."
       },
       {
-       "who": "elder",
+       "who": "bo",
+       "mood": "shocked",
+       "say": "Brother, your eyes. They're red."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "I ate something. Pack the blanket. We leave now."
+      },
+      {
+       "who": "mina",
+       "mood": "calm",
+       "say": "Can we take the pot?"
+      },
+      {
+       "who": "jin",
+       "mood": "smirk",
+       "say": "We are definitely taking the pot."
+      }
+     ],
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "Too late",
+     "place": "night",
+     "beats": [
+      {
+       "tell": "The collectors of the White Alliance reached Dry Creek first."
+      },
+      {
+       "who": "soldier",
+       "do": "walks",
+       "count": 5
+      },
+      {
+       "who": "soldier",
        "mood": "angry",
-       "say": "Kneeling does not move me."
+       "say": "That's him! The boy with the key!"
+      },
+      {
+       "who": "bo",
+       "mood": "grit",
+       "say": "Stay behind me, Mina."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "No, Bo. Both of you stay behind me."
+      },
+      {
+       "who": "soldier",
+       "do": "draws"
+      },
+      {
+       "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 7
+      }
+     ],
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "First fight",
+     "place": "village",
+     "beats": [
+      {
+       "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 7
+      },
+      {
+       "who": "jin",
+       "do": "strikes",
+       "to": "soldier"
+      },
+      {
+       "who": "jin",
+       "do": "sweeps",
+       "to": "soldier"
+      },
+      {
+       "who": "soldier",
+       "do": "slashes",
+       "to": "jin"
+      },
+      {
+       "who": "jin",
+       "do": "blocks",
+       "to": "soldier"
+      },
+      {
+       "who": "jin",
+       "do": "kicks",
+       "to": "soldier"
+      },
+      {
+       "who": "soldier",
+       "mood": "shocked",
+       "say": "That's the Demon Iron Palm!"
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "It is? I've only known it since yesterday."
+      },
+      {
+       "who": "jin",
+       "do": "runs"
+      },
+      {
+       "tell": "He carried Mina on his back and pulled Bo by the wrist until sunrise."
+      }
+     ],
+     "wear": [
+      "train"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Black Banners",
+   "pages": [
+    {
+     "title": "The woman in red",
+     "place": "bridge",
+     "beats": [
+      {
+       "tell": "At the rope bridge, someone was waiting."
+      },
+      {
+       "who": "wol",
+       "mood": "smirk",
+       "say": "You run well for someone with no shoes worth naming."
       },
       {
        "who": "jin",
        "mood": "grit",
-       "say": "Then don't move. I'm not moving either."
+       "say": "Move."
       },
       {
-       "tell": "On the third night the old man came out carrying two bowls."
-      },
-      {
-       "who": "elder",
+       "who": "wol",
        "mood": "calm",
-       "say": "Eat. A dead student is a lot of work to bury."
+       "say": "My name is Wol. I serve the Demon Throne."
+      },
+      {
+       "who": "wol",
+       "do": "kneels"
+      },
+      {
+       "tell": "Then she did something no one had ever done for him. She knelt."
+      },
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "The one who carries the key is our master."
+      },
+      {
+       "who": "bo",
+       "mood": "shocked",
+       "say": "Brother is a master?"
+      },
+      {
+       "who": "mina",
+       "mood": "calm",
+       "say": "Does a master get soup?"
+      },
+      {
+       "who": "wol",
+       "mood": "smirk",
+       "say": "As much soup as you like, little one."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "I didn't kneel to anyone for a bowl. I won't buy one with their lives."
       }
      ],
-     "scarf": true,
      "wear": [
       "travel"
      ]
     },
     {
-     "title": "The first lesson",
+     "title": "Two banners",
+     "place": "mountain",
+     "beats": [
+      {
+       "tell": "Below them, two columns climbed the road. Both flew black banners."
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "Your friends?"
+      },
+      {
+       "who": "wol",
+       "mood": "angry",
+       "say": "One is mine. The other belongs to Young Lord Baek."
+      },
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "He was raised for twenty years to swallow that pill."
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "And I ate it in one bite."
+      },
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "Half our clan says heaven chose you. Half says cut you open and take it back."
+      },
+      {
+       "who": "bo",
+       "mood": "angry",
+       "say": "Nobody is cutting my brother."
+      },
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "Then your brother had better learn fast."
+      }
+     ],
+     "wear": [
+      "travel"
+     ]
+    },
+    {
+     "title": "Baek",
+     "place": "bridge",
+     "beats": [
+      {
+       "who": "lord",
+       "mood": "smirk",
+       "say": "So this is the thief. He's smaller than I expected."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "I didn't know it was yours."
+      },
+      {
+       "who": "lord",
+       "mood": "angry",
+       "say": "Twenty years. I bled for those forms. You stumbled on them looking for lunch."
+      },
+      {
+       "who": "jin",
+       "mood": "smirk",
+       "say": "It was a good day to be hungry."
+      },
+      {
+       "who": "lord",
+       "do": "draws"
+      },
+      {
+       "who": "wol",
+       "mood": "shout",
+       "say": "Run, Master! Take the children!"
+      },
+      {
+       "who": "wol",
+       "do": "blocks",
+       "to": "lord"
+      },
+      {
+       "who": "lord",
+       "do": "kicks",
+       "to": "wol"
+      },
+      {
+       "who": "wol",
+       "do": "falls"
+      }
+     ],
+     "wear": [
+      "travel"
+     ]
+    },
+    {
+     "title": "Iron palm",
+     "place": "bridge",
+     "beats": [
+      {
+       "who": "mina",
+       "mood": "tears",
+       "say": "He hurt the soup lady!"
+      },
+      {
+       "who": "jin",
+       "mood": "angry",
+       "say": "You kick people who are kneeling?"
+      },
+      {
+       "who": "jin",
+       "do": "strikes",
+       "to": "lord"
+      },
+      {
+       "who": "lord",
+       "do": "blocks",
+       "to": "jin"
+      },
+      {
+       "who": "lord",
+       "do": "slashes",
+       "to": "jin"
+      },
+      {
+       "who": "jin",
+       "do": "falls"
+      },
+      {
+       "who": "lord",
+       "mood": "smirk",
+       "say": "Nine forms in three days. And you learned none of them properly."
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "He's right."
+      },
+      {
+       "who": "bo",
+       "mood": "shout",
+       "say": "Brother! The ropes!"
+      }
+     ],
+     "wear": [
+      "travel"
+     ]
+    },
+    {
+     "title": "The ropes",
+     "place": "bridge",
+     "beats": [
+      {
+       "who": "jin",
+       "mood": "smirk",
+       "say": "Good eyes, Bo."
+      },
+      {
+       "who": "jin",
+       "do": "sweeps"
+      },
+      {
+       "tell": "He did not sweep Baek. He swept the rope."
+      },
+      {
+       "who": "lord",
+       "mood": "shocked",
+       "say": "You madman!"
+      },
+      {
+       "who": "lord",
+       "do": "falls"
+      },
+      {
+       "who": "wol",
+       "mood": "shocked",
+       "say": "You dropped the heir into the river."
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "Can he swim?"
+      },
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "Unfortunately."
+      }
+     ],
+     "hurt": [
+      "jin"
+     ],
+     "wear": [
+      "travel"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Demon's School",
+   "pages": [
+    {
+     "title": "The hidden valley",
+     "place": "courtyard",
+     "beats": [
+      {
+       "tell": "Wol led them to a valley where her people still lit the old lamps."
+      },
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "Forty families. They have waited a year for a master."
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "They can keep waiting. I'm a hungry kid with a bellyache."
+      },
+      {
+       "who": "elder",
+       "do": "walks"
+      },
+      {
+       "who": "elder",
+       "mood": "calm",
+       "say": "Then you are a hungry kid who will be dead by spring."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Who's this?"
+      },
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "Elder Seo. He wrote down the forms you swallowed."
+      }
+     ],
+     "heal": [
+      "jin"
+     ],
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "Lesson one",
      "place": "courtyard",
      "beats": [
       {
        "who": "elder",
        "mood": "calm",
-       "say": "Your mother learned one thing from me that mattered. Hit me."
-      },
-      {
-       "who": "jin",
-       "mood": "shocked",
-       "say": "Hit you?"
-      },
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "Are your ears as slow as your feet?"
+       "say": "The key gives you strength. It does not give you sense. Hit me."
       },
       {
        "who": "jin",
@@ -320,271 +859,22 @@
       },
       {
        "who": "elder",
-       "mood": "calm",
-       "say": "You hit like a man who wants someone else dead. That makes you easy to read."
+       "mood": "smirk",
+       "say": "You fight to end it quickly, because you think someone is waiting for you."
       },
       {
        "who": "jin",
        "mood": "grit",
-       "say": "Again."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "The breath",
-     "place": "cave",
-     "beats": [
-      {
-       "tell": "A year passed in the cave under the house."
+       "say": "Someone is. Two someones."
       },
       {
        "who": "elder",
        "mood": "calm",
-       "say": "Sit. Breathe until your hands are warm."
+       "say": "Good. Then stop fighting as if you can be replaced. Again."
       },
       {
        "who": "jin",
-       "do": "sits"
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "I've been sitting for a month."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "You've been sitting with Mok. Ask him to leave."
-      },
-      {
-       "who": "jin",
-       "mood": "closed",
-       "say": "How?"
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Remember what she told you. Not how she looked."
-      },
-      {
-       "who": "jin",
-       "mood": "closed",
-       "say": "Slowly."
-      },
-      {
-       "tell": "The blue stones began to hum."
-      },
-      {
-       "who": "elder",
-       "mood": "shocked",
-       "say": "There. Don't touch it. Let it come to you."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "Steel",
-     "place": "courtyard",
-     "beats": [
-      {
-       "tell": "Two more years. The boy grew into the training clothes."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "This sword was hers. Take it."
-      },
-      {
-       "who": "jin",
-       "do": "takes"
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Why now?"
-      },
-      {
-       "who": "elder",
-       "mood": "tired",
-       "say": "Because scouts were at the salt market yesterday."
-      },
-      {
-       "who": "jin",
-       "do": "draws"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "blocks",
-       "to": "jin"
-      },
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "Better. She needed four years to make me step back."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "The Night They Came Back",
-   "pages": [
-    {
-     "title": "Torches",
-     "place": "night",
-     "beats": [
-      {
-       "tell": "The torches came up the mountain a week later."
-      },
-      {
-       "who": "soldier",
-       "do": "walks",
-       "count": 6
-      },
-      {
-       "who": "mok",
-       "mood": "smirk",
-       "say": "Seo. The salt seller told us about your guest."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "It was a poor year for his loyalty."
-      },
-      {
-       "who": "mok",
-       "mood": "calm",
-       "say": "Give me the boy and you die in your bed."
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "I'm standing right here."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "Recognition",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "mok",
-       "mood": "shocked",
-       "say": "That scarf."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "You remember it."
-      },
-      {
-       "who": "mok",
-       "mood": "smirk",
-       "say": "I remember she begged."
-      },
-      {
-       "who": "jin",
-       "mood": "grit",
-       "say": "She didn't. I was there."
-      },
-      {
-       "who": "soldier",
-       "do": "draws"
-      },
-      {
-       "who": "jin",
-       "do": "draws"
-      },
-      {
-       "who": "soldier",
-       "do": "surrounds",
-       "to": "jin",
-       "count": 7
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "Surrounded",
-     "place": "courtyard",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "surrounds",
-       "to": "jin",
-       "count": 7
-      },
-      {
-       "who": "elder",
-       "mood": "shout",
-       "say": "Don't count them! Take the nearest one!"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "soldier"
-      },
-      {
-       "who": "soldier",
-       "do": "slashes",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "He's too fast in the dark!"
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "The old man",
-     "place": "gate",
-     "beats": [
-      {
-       "who": "mok",
-       "do": "slashes",
+       "do": "strikes",
        "to": "elder"
       },
       {
@@ -592,138 +882,39 @@
        "do": "staggers"
       },
       {
-       "who": "jin",
-       "mood": "shout",
-       "say": "Master!"
-      },
-      {
        "who": "elder",
+       "mood": "shocked",
+       "say": "Again already? Hm."
+      }
+     ],
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "The siblings",
+     "place": "village",
+     "beats": [
+      {
+       "tell": "Bo practised with a stick. Mina gave everyone names."
+      },
+      {
+       "who": "bo",
        "mood": "grit",
-       "say": "It's a cut. Look at him, not at me."
-      },
-      {
-       "who": "mok",
-       "mood": "smirk",
-       "say": "You taught the mother and now the son. Neither one could save you."
-      }
-     ],
-     "hurt": [
-      "elder"
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "Mok",
-     "place": "bridge",
-     "beats": [
-      {
-       "tell": "Jin walked Mok back to the middle of the rope bridge."
-      },
-      {
-       "who": "mok",
-       "do": "slashes",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "mok"
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "mok"
-      },
-      {
-       "who": "mok",
-       "do": "kicks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "falls"
-      },
-      {
-       "who": "mok",
-       "mood": "angry",
-       "say": "Stay down!"
-      },
-      {
-       "who": "jin",
-       "mood": "closed",
-       "say": "Slowly."
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "mok"
-      },
-      {
-       "who": "mok",
-       "do": "falls"
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "Her name",
-     "place": "bridge",
-     "beats": [
-      {
-       "who": "mok",
-       "do": "lies"
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "Who sent you to my village?"
-      },
-      {
-       "who": "mok",
-       "mood": "tired",
-       "say": "You know who. Lord Baek."
+       "say": "Teach me too."
       },
       {
        "who": "jin",
        "mood": "calm",
-       "say": "Say her name."
+       "say": "No. This thing in me is not a toy."
       },
       {
-       "who": "mok",
-       "mood": "tears",
-       "say": "Yun Hwa."
+       "who": "bo",
+       "mood": "angry",
+       "say": "You left us once. I'm not going to just wait again."
       },
       {
-       "tell": "Jin put the sword away. It was harder than drawing it."
-      },
-      {
-       "who": "jin",
-       "do": "sheathes"
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "What the Old Man Owed",
-   "pages": [
-    {
-     "title": "The wound",
-     "place": "cave",
-     "beats": [
-      {
-       "who": "elder",
-       "do": "lies"
+       "tell": "Jin had no answer for that."
       },
       {
        "who": "jin",
@@ -732,443 +923,105 @@
       {
        "who": "jin",
        "mood": "calm",
-       "say": "Why does Baek want a dead woman's lessons?"
+       "say": "Then I'll teach you to get her out. Not to fight. To get out."
+      },
+      {
+       "who": "bo",
+       "mood": "calm",
+       "say": "Deal."
+      },
+      {
+       "who": "mina",
+       "mood": "calm",
+       "say": "I named the old man Grandfather Radish."
       },
       {
        "who": "elder",
        "mood": "tired",
-       "say": "Because I promised them to him first."
-      },
+       "say": "I have been called worse by better."
+      }
+     ],
+     "wear": [
+      "train"
+     ]
+    },
+    {
+     "title": "The price",
+     "place": "night",
+     "beats": [
       {
-       "who": "jin",
-       "mood": "shocked",
-       "say": "You know him?"
+       "who": "elder",
+       "mood": "calm",
+       "say": "There is something Wol did not tell you."
       },
       {
        "who": "elder",
        "mood": "tired",
-       "say": "He was my sworn brother. I chose her instead."
+       "say": "The key is not sleeping in you. It is eating."
       },
       {
        "who": "jin",
-       "mood": "angry",
-       "say": "And he burned a village to take back your promise."
+       "mood": "calm",
+       "say": "How long?"
       },
       {
        "who": "elder",
        "mood": "closed",
-       "say": "Yes."
+       "say": "A year. Unless you finish the tenth form."
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "There are only nine in the scroll."
+      },
+      {
+       "who": "elder",
+       "mood": "calm",
+       "say": "The tenth was torn out. The White Alliance has it."
+      },
+      {
+       "who": "jin",
+       "mood": "angry",
+       "say": "The people who want me dead."
+      },
+      {
+       "who": "elder",
+       "mood": "tired",
+       "say": "The same."
       }
      ],
-     "heal": [
-      "elder"
-     ],
-     "scarf": true,
      "wear": [
       "train"
      ]
     },
     {
-     "title": "Anger",
-     "place": "mountain",
+     "title": "The long night",
+     "place": "cave",
      "beats": [
       {
-       "tell": "Jin did not speak to him for nine days."
+       "tell": "Jin practised alone under the valley, where the water hid the noise."
       },
       {
-       "who": "elder",
+       "who": "jin",
+       "do": "strikes"
+      },
+      {
+       "who": "jin",
+       "do": "sweeps"
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "One year. The tenth page is with people who want me dead."
+      },
+      {
+       "who": "bo",
        "do": "walks"
       },
       {
-       "who": "elder",
+       "who": "bo",
        "mood": "calm",
-       "say": "If you need to hate someone, I am closer than he is."
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "Don't make it easy."
-      },
-      {
-       "who": "jin",
-       "do": "punches",
-       "to": "elder"
-      },
-      {
-       "who": "elder",
-       "do": "blocks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "mood": "tears",
-       "say": "She trusted you."
-      },
-      {
-       "who": "elder",
-       "mood": "tears",
-       "say": "She did."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "The choice",
-     "place": "courtyard",
-     "beats": [
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "You can leave. Baek will never find a man with no name."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "He'll find another village."
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "Then learn the last step. Do not strike while you want to."
-      },
-      {
-       "who": "jin",
-       "mood": "smirk",
-       "say": "When do I strike, then?"
-      },
-      {
-       "who": "elder",
-       "mood": "smirk",
-       "say": "When you'd be just as willing not to."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "train"
-     ]
-    },
-    {
-     "title": "The road",
-     "place": "village",
-     "beats": [
-      {
-       "tell": "On the road south, Baek's collectors were taking the winter rice."
-      },
-      {
-       "who": "soldier",
-       "do": "guards",
-       "count": 4
-      },
-      {
-       "who": "soldier",
-       "mood": "angry",
-       "say": "Half the store. Lord's orders."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Leave it."
-      },
-      {
-       "who": "soldier",
-       "mood": "smirk",
-       "say": "And who are you?"
-      },
-      {
-       "who": "soldier",
-       "do": "draws"
-      },
-      {
-       "who": "jin",
-       "do": "draws"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "travel"
-     ]
-    },
-    {
-     "title": "A name",
-     "place": "village",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "lies"
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "What are you?"
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Tell your lord a student of Seo is coming."
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "The old man's demon..."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "If that gets his attention, use it."
-      },
-      {
-       "tell": "By spring the whole south had a name for him. Cheonma."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "travel"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Heavenly Demon",
-   "pages": [
-    {
-     "title": "The hall",
-     "place": "gate",
-     "beats": [
-      {
-       "tell": "Lord Baek's hall. One year after the bridge."
-      },
-      {
-       "who": "soldier",
-       "do": "guards",
-       "count": 8
-      },
-      {
-       "who": "soldier",
-       "mood": "shout",
-       "say": "Stop there!"
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "I came for one man. Go home to your families."
-      },
-      {
-       "who": "soldier",
-       "do": "draws"
-      },
-      {
-       "who": "jin",
-       "do": "draws"
-      },
-      {
-       "who": "soldier",
-       "do": "surrounds",
-       "to": "jin",
-       "count": 8
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "demon"
-     ]
-    },
-    {
-     "title": "Through them",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "soldier",
-       "do": "surrounds",
-       "to": "jin",
-       "count": 7
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "kicks",
-       "to": "soldier"
-      },
-      {
-       "who": "jin",
-       "do": "slashes",
-       "to": "soldier"
-      },
-      {
-       "who": "soldier",
-       "mood": "shocked",
-       "say": "He isn't even killing us."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Then stop getting up."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "demon"
-     ]
-    },
-    {
-     "title": "Brother",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "lord",
-       "mood": "calm",
-       "say": "You have her eyes. Seo must find that hard."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "He does."
-      },
-      {
-       "who": "lord",
-       "mood": "angry",
-       "say": "That art was mine. He swore it to me."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "Then you had a quarrel with one old man. You burned forty houses."
-      },
-      {
-       "who": "lord",
-       "do": "draws"
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "demon"
-     ]
-    },
-    {
-     "title": "The last step",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "lord",
-       "do": "slashes",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "blocks",
-       "to": "lord"
-      },
-      {
-       "who": "lord",
-       "do": "kicks",
-       "to": "jin"
-      },
-      {
-       "who": "jin",
-       "do": "falls"
-      },
-      {
-       "who": "lord",
-       "mood": "smirk",
-       "say": "Where is your calm now?"
-      },
-      {
-       "who": "jin",
-       "mood": "closed",
-       "say": "Slowly."
-      },
-      {
-       "who": "jin",
-       "do": "strikes",
-       "to": "lord"
-      },
-      {
-       "who": "jin",
-       "do": "sweeps",
-       "to": "lord"
-      },
-      {
-       "who": "lord",
-       "do": "falls"
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "demon"
-     ]
-    },
-    {
-     "title": "Not yet",
-     "place": "hall",
-     "beats": [
-      {
-       "who": "lord",
-       "do": "lies"
-      },
-      {
-       "who": "lord",
-       "mood": "grit",
-       "say": "Finish it."
-      },
-      {
-       "who": "jin",
-       "mood": "angry",
-       "say": "I want to."
-      },
-      {
-       "tell": "He held the blade there a long time."
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "So I won't."
-      },
-      {
-       "who": "jin",
-       "do": "sheathes"
-      },
-      {
-       "who": "jin",
-       "mood": "calm",
-       "say": "You'll rebuild Willow Village with your own hands. Every house."
-      }
-     ],
-     "scarf": true,
-     "wear": [
-      "demon"
-     ]
-    },
-    {
-     "title": "Home",
-     "place": "village",
-     "beats": [
-      {
-       "tell": "The next spring there was smoke over Willow Village again. Cooking smoke."
-      },
-      {
-       "who": "elder",
-       "do": "walks"
-      },
-      {
-       "who": "elder",
-       "mood": "calm",
-       "say": "The rice is late."
+       "say": "You didn't eat."
       },
       {
        "who": "jin",
@@ -1177,20 +1030,506 @@
       {
        "who": "jin",
        "mood": "smirk",
-       "say": "The mason is slow. He used to be a lord."
+       "say": "Since when do you feed me?"
       },
       {
-       "who": "elder",
+       "who": "bo",
+       "mood": "calm",
+       "say": "Since you started forgetting."
+      }
+     ],
+     "wear": [
+      "train"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Righteous Blood",
+   "pages": [
+    {
+     "title": "Smoke",
+     "place": "night",
+     "beats": [
+      {
+       "tell": "Someone sold the valley. White lanterns filled the pass."
+      },
+      {
+       "who": "han",
+       "mood": "calm",
+       "say": "Demons of the valley. Give us the boy and the rest may leave."
+      },
+      {
+       "who": "wol",
+       "mood": "angry",
+       "say": "You said that at Willow Gorge. None of us left."
+      },
+      {
+       "who": "han",
+       "mood": "calm",
+       "say": "That was war."
+      },
+      {
+       "who": "bo",
+       "mood": "grit",
+       "say": "Mina, hold my hand. Like we practised."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Take her to the cave, Bo."
+      },
+      {
+       "who": "bo",
+       "mood": "calm",
+       "say": "Come back before dark."
+      },
+      {
+       "who": "jin",
        "mood": "smirk",
-       "say": "Breathe, Cheonma."
+       "say": "It's already dark."
+      },
+      {
+       "who": "bo",
+       "mood": "angry",
+       "say": "Then just come back."
+      }
+     ],
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "The pass",
+     "place": "gate",
+     "beats": [
+      {
+       "who": "soldier",
+       "do": "guards",
+       "count": 8
+      },
+      {
+       "who": "soldier",
+       "mood": "shout",
+       "say": "It's him! The Heavenly Demon!"
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "I have a name. It's Jin."
+      },
+      {
+       "who": "soldier",
+       "do": "draws"
+      },
+      {
+       "who": "soldier",
+       "do": "surrounds",
+       "to": "jin",
+       "count": 8
+      },
+      {
+       "who": "jin",
+       "do": "sweeps",
+       "to": "soldier"
+      },
+      {
+       "who": "jin",
+       "do": "kicks",
+       "to": "soldier"
+      },
+      {
+       "who": "jin",
+       "do": "strikes",
+       "to": "soldier"
+      },
+      {
+       "who": "soldier",
+       "mood": "shocked",
+       "say": "He's holding back."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Carry your friends and go home."
+      }
+     ],
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "Han Seol",
+     "place": "courtyard",
+     "beats": [
+      {
+       "who": "han",
+       "mood": "calm",
+       "say": "You spared my men. Why?"
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Somebody is probably waiting for them."
+      },
+      {
+       "who": "han",
+       "mood": "shocked",
+       "say": "That is not how a demon talks."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "How many demons have you asked?"
+      },
+      {
+       "who": "han",
+       "mood": "closed",
+       "say": "None."
+      },
+      {
+       "who": "han",
+       "do": "draws"
+      },
+      {
+       "who": "han",
+       "mood": "grit",
+       "say": "I swore an oath. I can't unswear it because you are polite."
+      },
+      {
+       "who": "han",
+       "do": "slashes",
+       "to": "jin"
+      },
+      {
+       "who": "jin",
+       "do": "blocks",
+       "to": "han"
+      },
+      {
+       "who": "jin",
+       "do": "strikes",
+       "to": "han"
+      },
+      {
+       "who": "han",
+       "do": "staggers"
+      }
+     ],
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "Betrayal",
+     "place": "courtyard",
+     "beats": [
+      {
+       "who": "lord",
+       "mood": "smirk",
+       "say": "Finish him, Han Seol. That was our bargain."
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "You two have a bargain?"
+      },
+      {
+       "who": "wol",
+       "mood": "angry",
+       "say": "Baek sold the valley to the White Alliance."
+      },
+      {
+       "who": "han",
+       "mood": "calm",
+       "say": "He gets the key. We get peace."
+      },
+      {
+       "who": "lord",
+       "do": "slashes",
+       "to": "han"
+      },
+      {
+       "who": "han",
+       "do": "falls"
+      },
+      {
+       "who": "lord",
+       "mood": "smirk",
+       "say": "I lied about the peace."
+      },
+      {
+       "who": "jin",
+       "mood": "angry",
+       "say": "He trusted you."
+      },
+      {
+       "who": "lord",
+       "mood": "calm",
+       "say": "That made it very easy."
+      }
+     ],
+     "hurt": [
+      "jin"
+     ],
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "Two against one",
+     "place": "hall",
+     "beats": [
+      {
+       "who": "han",
+       "do": "lies"
+      },
+      {
+       "who": "han",
+       "mood": "tired",
+       "say": "Boy. The torn page. It is inside my coat."
+      },
+      {
+       "who": "jin",
+       "do": "kneels"
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "Why give it to me?"
+      },
+      {
+       "who": "han",
+       "mood": "tired",
+       "say": "Because you told my men to go home."
+      },
+      {
+       "item": "scroll"
+      },
+      {
+       "tell": "The Tenth Form had one line. Give back what you took."
+      }
+     ],
+     "hurt": [
+      "jin"
+     ],
+     "wear": [
+      "demon"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Tenth Form",
+   "pages": [
+    {
+     "title": "Give it back",
+     "place": "hall",
+     "beats": [
+      {
+       "who": "lord",
+       "mood": "shout",
+       "say": "Give me my key!"
       },
       {
        "who": "jin",
        "mood": "closed",
-       "say": "Slowly."
+       "say": "All right."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "You can have it. Come and take it."
+      },
+      {
+       "who": "lord",
+       "do": "charges"
+      },
+      {
+       "who": "jin",
+       "do": "guards"
+      },
+      {
+       "who": "lord",
+       "do": "strikes",
+       "to": "jin"
+      },
+      {
+       "who": "jin",
+       "mood": "closed",
+       "say": "Give back what you took."
+      },
+      {
+       "tell": "The fire in his belly ran out through his palm, all of it, at once."
+      },
+      {
+       "who": "jin",
+       "do": "strikes",
+       "to": "lord"
       }
      ],
-     "scarf": true,
+     "hurt": [
+      "jin"
+     ],
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "Too much",
+     "place": "hall",
+     "beats": [
+      {
+       "who": "lord",
+       "mood": "shocked",
+       "say": "It's too much! Take it back!"
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "It was too much for me too."
+      },
+      {
+       "who": "lord",
+       "do": "falls"
+      },
+      {
+       "tell": "Baek had trained twenty years to hold it. He could not hold it for one breath."
+      },
+      {
+       "who": "lord",
+       "do": "lies"
+      },
+      {
+       "who": "lord",
+       "mood": "tired",
+       "say": "What are you without it?"
+      },
+      {
+       "who": "jin",
+       "mood": "tired",
+       "say": "Hungry."
+      }
+     ],
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "Who is master",
+     "place": "courtyard",
+     "beats": [
+      {
+       "who": "wol",
+       "mood": "calm",
+       "say": "The key is gone. The clan is asking who leads now."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Ask them who carried the wounded last night."
+      },
+      {
+       "who": "wol",
+       "mood": "shocked",
+       "say": "You did."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Then they already know."
+      },
+      {
+       "who": "elder",
+       "mood": "smirk",
+       "say": "He still hits like a baker's thief."
+      },
+      {
+       "who": "wol",
+       "do": "kneels"
+      },
+      {
+       "who": "soldier",
+       "do": "bows",
+       "count": 6
+      }
+     ],
+     "wear": [
+      "demon"
+     ]
+    },
+    {
+     "title": "Han wakes",
+     "place": "mountain",
+     "beats": [
+      {
+       "who": "han",
+       "mood": "tired",
+       "say": "You let me live."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "You gave me the page."
+      },
+      {
+       "who": "han",
+       "mood": "calm",
+       "say": "The Alliance will not stop looking for you."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Will you?"
+      },
+      {
+       "who": "han",
+       "mood": "closed",
+       "say": "I will look very slowly."
+      },
+      {
+       "who": "han",
+       "do": "walks"
+      }
+     ],
+     "wear": [
+      "travel"
+     ]
+    },
+    {
+     "title": "Home",
+     "place": "village",
+     "beats": [
+      {
+       "tell": "In spring there was smoke over Dry Creek. Cooking smoke."
+      },
+      {
+       "who": "mina",
+       "mood": "calm",
+       "say": "Is there rice today?"
+      },
+      {
+       "who": "jin",
+       "mood": "smirk",
+       "say": "There is rice every day."
+      },
+      {
+       "who": "bo",
+       "mood": "calm",
+       "say": "And if they come again?"
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Then we eat first."
+      },
+      {
+       "item": "pill"
+      },
+      {
+       "tell": "Far away, in a locked room, a second black pill began to glow."
+      }
+     ],
      "wear": [
       "travel"
      ]

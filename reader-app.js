@@ -16,7 +16,7 @@ function icoButton(key,label,fn){const b=button('',fn,'ra-icon-button',key);b.se
 const titleOf=s=>s.id==='maelstory'?'Mael Story / Cheon Ito Kabouke':s.title;
 const chapterLabel=n=>'Ch. '+(Number.isInteger(+n)?String(n).padStart(3,'0'):n);
 const PROFILES={
- cheonmah:{palette:['#141d25','#456b74','#c6d9cd','#eed4a5'],motif:'mountain',subtitle:'Cheon-Mah',description:'An original martial arts story of Jin Ha, his family and the red scarf that connects his past to his journey.'},
+ cheonmah:{palette:['#141d25','#456b74','#c6d9cd','#eed4a5'],motif:'mountain',subtitle:'Cheon-Mah',description:'A hungry orphan with two little siblings swallows the key to the Demon Throne. Now three sides are hunting him.'},
  maelstory:{palette:['#11162e','#274a82','#82d8d8','#f0e5b4'],motif:'city',subtitle:'The World After the Gates',description:'A world transformed by Gates believes the hunter era is stable. While the Ten Stars debate his absence, Mael tests artificial status windows in abandoned countries, and Cheon’s hidden authority begins to surface.'},
  beginning:{palette:['#151a31','#9b4b3f','#f2bc77','#f5ead3'],motif:'mountain',subtitle:'An original universe',description:'An original Action, System and Hunter universe in development.'},
  worlds_after:{palette:['#132527','#35666c','#baf0c9','#e2d28d'],motif:'ruins',subtitle:'The world that remains',description:'An original Apocalypse, Worldbuilding and Hunter universe in development.'},

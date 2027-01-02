@@ -3,8 +3,9 @@
 // (a shortest-path search that satisfies each beat's goal and avoids repeating a shot).
 import {makeActor,makeScene,groupActor,changeEra,CAST} from './cheonmah-art.js';
 
-export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5};
-const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother'};
+export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5,bo:6,mina:7,wol:8,han:9};
+const CHILDREN=['bo','mina'];
+const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother',bo:'bo',mina:'mina',wol:'wol',han:'han','han seol':'han'};
 export const PLACES={mountain:'Mountain pass',forest:'Pine forest',gate:'Sect gate',bridge:'Stone bridge',courtyard:'Courtyard',village:'Village road',night:'Night sky',black:'Ink black',blood:'Blood moon',fire:'Burning village',cave:'Training cave',hall:'Alliance hall'};
 // word -> [pose, effect, sound, hits someone]
 export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand'],sheathes:['Stand'],surrounds:['Guard'],walks:['Walk','wind'],runs:['Sprint','wind','TAT TAT'],charges:['Sprint','wind','TAT TAT',1],kneels:['Kneel'],bows:['Bow'],waits:['Arms crossed'],turns:['Look back'],
@@ -25,6 +26,7 @@ export function parseStory(text,title='My story'){
   else if((m=line.match(/^#\s*(.+)$/))){chapter={title:m[1],pages:[]};story.chapters.push(chapter);page=null}
   else if((m=line.match(/^>\s*(.+)$/)))needPage().beats.push({tell:m[1]});
   else if((m=line.match(/^([a-z ]+?)(?:\s+x(\d+))?(?:\s*\((\w+)\))?\s*:\s*(.+)$/i))){const who=name(m[1]);if(!who)fail('I do not know that character');const mood=(m[3]||'calm').toLowerCase();if(!MOODS.includes(mood))fail('unknown face');needPage().beats.push({who,mood,say:m[4],...(m[2]?{count:+m[2]}:{})})}
+  else if((m=line.match(/^item\s+(scroll|pill)$/i)))needPage().beats.push({item:m[1].toLowerCase()});
   else if((m=line.match(ACT))&&ACTIONS[m[3].toLowerCase()]){const to=m[4]?name(m[4]):undefined;if(m[4]&&!to)fail('I do not know the second character');needPage().beats.push({who:name(m[1]),do:m[3].toLowerCase(),...(to?{to}:{}),...(m[2]?{count:+m[2]}:{})})}
   else fail('write "Jin: words", "Jin kicks Elder" or "> what happens"');
  });
@@ -47,6 +49,7 @@ function ring(b,s){const who=b.who,n=Math.min(8,b.count||6),target=b.to||'jin';
  return[...men,person(target,{x:360,y:560,scale:1.9,pose:'Guard',expression:'grit',...s.look(target),weapon:s.drawn.has(target)?'drawn':'none'})]}
 // Every shot lists the goals it can satisfy, its price, and how it builds the panel.
 const SHOTS={
+ item:{goals:['item'],cost:1,build:b=>({height:760,prop:b.item,actors:[]})},
  wide:{goals:['place'],cost:1,build:(b,s)=>({height:900,actors:stage({},s,s.cast,1.55)})},
  ring:{goals:['ring'],cost:1,build:(b,s)=>({height:1060,actors:ring(b,s)})},
  tableau:{goals:['tableau'],cost:1,build:(b,s)=>({height:960,actors:stage(b,s,s.pair(b),2)})},
@@ -63,7 +66,7 @@ const SHOTS={
  eyes:{goals:['contact'],cost:1.6,need:b=>b.to==='jin',build:(b,s)=>({height:1040,pov:SWORD.includes(b.do)?'sword':b.do==='strikes'?'palm':'fists',povCloth:s.look('jin').cloth,povSkin:CAST[0].skin,actors:[person(b.who,{x:360,y:480,scale:3,facing:'left',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]})]})}
 };
 const OUTFIT={village:['#8a6234','#e0c99a'],travel:['#3d5247','#c9b184'],train:['#4a5a7a','#d5c59a'],demon:['#17101c','#c9303c']};
-const goalOf=b=>b.tell?'place':b.do==='surrounds'?'ring':b.low?'tableau':b.count?'crowd':b.say?'face':b.to?'contact':'body';
+const goalOf=b=>b.item?'item':b.tell?'place':b.do==='surrounds'?'ring':b.low?'tableau':b.count?'crowd':b.say?'face':b.to?'contact':'body';
 // Dynamic programming over the page: cheapest sequence of shots where each one meets its beat's goal.
 export function planShots(beats){
  let paths=[{cost:0,shots:[]}];
@@ -75,13 +78,13 @@ export function planShots(beats){
 
 export function directChapter(story,number=1){
  const n=Math.max(1,Math.min(story.chapters.length,Math.trunc(+number)||1)),chapter=story.chapters[n-1];
- let seed=n*10000;const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord']),drawn=new Set();
+ let seed=n*10000;const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord','han','wol','elder']),drawn=new Set();
  const pages=chapter.pages.map((page,pi)=>{
   (page.hurt||[]).forEach(w=>wounded.add(w));(page.heal||[]).forEach(w=>wounded.delete(w));if(page.scarf)scarf.add('jin');
   const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
   if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
   const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
-  const look=w=>({...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
+  const look=w=>({...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
   let last;
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{
@@ -93,7 +96,7 @@ export function directChapter(story,number=1){
    const cast=(seen.length?[...seen]:[...new Set(everyone)].filter(w=>w!=='soldier').slice(0,2)).slice(-4);
    b.low=!!(b.say&&(posture[b.who]||(b.other&&posture[b.other])));
    const pair=q=>[...new Set([q.who,q.other||cast.find(w=>w!==q.who)].filter(Boolean))].sort(w=>posture[w]==='Lying'?-1:1);
-   const tools={look,posture,dead,drawn,cast,pair,kid:w=>kid&&w==='jin',mood:q=>['falls','staggers'].includes(q.do)?'grit':['punches','kicks','strikes','sweeps','slashes','flies','charges','attacks'].includes(q.do)?'shout':'calm',reaction:d=>d==='blocks'?'Lunge punch':['strikes','flies'].includes(d)?'Launched':['punches','slashes'].includes(d)?'Knocked back':d==='kicks'?'Block':d==='sweeps'?'Jump':'Guard'};
+   const tools={look,posture,dead,drawn,cast,pair,kid:w=>CHILDREN.includes(w)||kid&&w==='jin',mood:q=>['falls','staggers'].includes(q.do)?'grit':['punches','kicks','strikes','sweeps','slashes','flies','charges','attacks'].includes(q.do)?'shout':'calm',reaction:d=>d==='blocks'?'Lunge punch':['strikes','flies'].includes(d)?'Launched':['punches','slashes'].includes(d)?'Knocked back':d==='kicks'?'Block':d==='sweeps'?'Jump':'Guard'};
    // Choose this shot by what was already used, so the camera keeps moving.
    const goal=goalOf(b),options=Object.entries(SHOTS).filter(([,x])=>x.goals.includes(goal)&&(!x.need||x.need(b)));
    const key=options.map(([k,x])=>[k,x.cost+(history.at(-1)===k?2.5:0)+(history.at(-2)===k?1:0)+history.filter(h=>h===k).length*.15]).sort((p,q)=>p[1]-q[1])[0][0];history.push(key);

@@ -17,9 +17,9 @@ test('era transforms all panels and outfits/technology; transport render changes
  let p=createPilot();for(const era of Object.keys(ERAS)){changeEra(p,era);assert(p.pages.flatMap(x=>x.scenes).every(s=>s.era===era&&s.technology===ERAS[era].travel&&s.actors.every(a=>a.outfit===ERAS[era].outfit)))}
  assert.notEqual(renderScene(makeScene({seed:4,era:'ancient',prop:'transport'})),renderScene(makeScene({seed:4,era:'modern',prop:'transport'})));
 });
-test('four chapters of five or more long pages; every spoken line shows its speaker',()=>{
- assert.equal(story.chapters.length,4);const views=new Set();
- for(let n=1;n<=4;n++){const p=directChapter(story,n);assert(p.pages.length>=5&&p.pages.length<=60);for(const [i,pg] of p.pages.entries()){assert(pg.scenes.length>=5&&pg.scenes.length<=30,pg.title);assert(pg.scenes.reduce((t,s)=>t+s.height,0)>2500,pg.title);pg.scenes.forEach((s,j)=>{const b=story.chapters[n-1].pages[i].beats[j];assert(s.height<=1100&&s.actors.length<=12);assert(s.actors.every(a=>POSES.includes(a.pose)),s.title);if(b.say){assert.equal(s.text,b.say);assert(s.speaker&&s.actors.some(a=>a.name.startsWith(s.speaker)),s.title)}if(s.pov)views.add('pov');assert(!/NaN|undefined/.test(renderScene(s)),s.title)})}}
+test('six chapters of five or more long pages; every spoken line shows its speaker',()=>{
+ assert.equal(story.chapters.length,6);const views=new Set();
+ for(let n=1;n<=6;n++){const p=directChapter(story,n);assert(p.pages.length>=5&&p.pages.length<=60);for(const [i,pg] of p.pages.entries()){assert(pg.scenes.length>=5&&pg.scenes.length<=30,pg.title);assert(pg.scenes.reduce((t,s)=>t+s.height,0)>2500,pg.title);pg.scenes.forEach((s,j)=>{const b=story.chapters[n-1].pages[i].beats[j];assert(s.height<=1100&&s.actors.length<=12);assert(s.actors.every(a=>POSES.includes(a.pose)),s.title);if(b.say){assert.equal(s.text,b.say);assert(s.speaker&&s.actors.some(a=>a.name.startsWith(s.speaker)),s.title)}if(s.pov)views.add('pov');assert(!/NaN|undefined/.test(renderScene(s)),s.title)})}}
  assert(views.has('pov'));
 });
 test('a child-sized story becomes pictures, and mistakes are explained',()=>{

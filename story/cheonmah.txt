@@ -1,228 +1,309 @@
-# The Red Scarf
-## Harvest night [kid, wear village] @ village
-> Willow Village. The last night of the harvest. Jin Ha is eight years old.
-jin (shocked): Mother, there are men on the road. They have torches.
-soldiers x4 walks
-mother (calm): Did they see you?
-jin (tired): I don't think so.
-mother (grit): Good. Stay behind me.
-## What they came for [kid, wear village] @ fire
-> By the time she barred the door, the roofs were burning.
-mok (smirk): Yun Hwa. Eight years is a long time to hide in a rice village.
-mother (angry): Take the grain and go, Mok.
-mok (calm): Lord Baek doesn't want grain. He wants what your teacher gave you.
-mother (calm): Jin. When I move, run to the well.
-mother strikes mok
-mok draws
-mok slashes mother
-mother falls
-## The well [kid, wear village] @ fire
-mother lies
-jin kneels
-> Mok did not find what he wanted. He left her where she fell.
-jin (tears): Mother, get up. The fire is coming.
-mother (tired): I can't, little one. Listen instead.
-mother (tired): There is an old man on Black Pine Mountain. His name is Seo.
-jin (tears): I don't want an old man. I want you.
-mother (calm): I know. Take my scarf, so you don't go alone.
-mother (closed): Breathe, Jin. Slowly. Like I taught you.
-> She did not breathe again.
-## Ten years [scarf, wear travel] @ mountain
-> Ten years later. The road up Black Pine Mountain.
+# The Dead in the Forest
+## Empty pot [wear village] @ village
+> Three orphans shared one hut at the edge of Dry Creek. Jin Ha was the oldest.
+mina (tired): Brother, my stomach is making noises again.
+bo (calm): That's not noises. That's it eating itself.
+jin (smirk): Then tell it to wait. Dinner is on its way.
+mina (calm): You said that yesterday.
+jin (calm): Yesterday I was wrong. Bo, bar the door after me.
+bo (angry): I'm coming with you.
+jin (calm): Someone has to guard her. That's the bigger job.
+bo (grit): Fine. But come back before dark.
 jin walks
-jin (tired): Seven villages said the old man was dead.
-jin (calm): The eighth said he still buys salt on the first of the month.
-jin sits
-jin (closed): Today is the first. So I wait.
-## The salt buyer [scarf, wear travel] @ forest
-> At dusk an old man came down the path with an empty sack.
-elder walks
-jin (calm): Are you Seo?
-elder (calm): I am a man who needs salt.
-jin (calm): My mother was Yun Hwa.
-elder (shocked): Say that name quietly.
-elder (closed): Is she alive?
-jin (tired): No.
-elder (tired): Then go home, boy. There is nothing on this mountain for you.
-## Three nights [scarf, wear travel] @ night
-> Jin followed him to his door and knelt there.
+## Looking for food [wear village] @ forest
+> No roots. No berries. Winter had taken everything.
+jin walks
+jin (tired): Even the squirrels moved away.
+> Then he smelled smoke, and something worse than smoke.
+jin runs
+jin (shocked): What happened here?
+soldiers x4 lies
+> Dead men lay between the pines. Some wore white. Some wore black.
+jin (calm): Forgive me. You don't need your rice cakes anymore.
 jin kneels
-> One night. Then two. It rained through both.
-elder (angry): Kneeling does not move me.
-jin (grit): Then don't move. I'm not moving either.
-> On the third night the old man came out carrying two bowls.
-elder (calm): Eat. A dead student is a lot of work to bury.
-## The first lesson [scarf, wear train] @ courtyard
-elder (calm): Your mother learned one thing from me that mattered. Hit me.
-jin (shocked): Hit you?
-elder (smirk): Are your ears as slow as your feet?
+## The box [wear village] @ forest
+> One man in black still held a box to his chest.
+mok lies
+mok (tired): Boy... burn it. It must not go to either side.
+jin (calm): Is there food in it?
+mok (closed): Worse.
+> The man did not speak again. Jin opened the box.
+item scroll
+> A scroll tied in red. The Nine Demon Forms.
+item pill
+> Beside it, one black pill. Something inside it was glowing.
+jin (shocked): This could buy rice for ten years.
+jin takes
+## White robes [wear village] @ night
+> Lanterns moved through the trees.
+han (calm): Search every body. The box cannot be far.
+soldiers x4 walks
+han (angry): Whoever carries it dies. No questions.
+jin (shocked): Dies? I only wanted rice.
+han (shocked): You there! Boy!
+jin (grit): Bo. Mina. I have to get home.
+jin runs
+## The swallow [wear village] @ black
+> They cut him off at the ravine. He could not sell the pill, and he could not drop it.
+soldiers x6 surrounds jin
+han (calm): Give it here and I will make it quick.
+jin (closed): If I die, who feeds them?
+item pill
+> He put the pill in his mouth and swallowed.
+jin (shout): It burns!
+han (shocked): Fool! That pill holds the key to the Demon Throne!
+jin falls
+> The ground gave way, and the ravine took him.
+
+# The Key Inside
+## Under the ravine [hurt jin, wear village] @ cave
+> He woke in the dark with a river beside him and fire in his belly.
+jin lies
+jin (tired): I'm alive. Why am I alive?
+jin sits
+item scroll
+> The scroll had fallen open. The letters glowed to match the heat inside him.
+jin (shocked): I can't read. So why can I read this?
+> The pill was a key. The scroll was the lock.
+## The first form [heal jin, wear train] @ cave
+> First Form, Ghost Step. Move before your enemy decides to.
+jin (calm): Like stealing a bun from the baker.
+jin runs
+jin leaps
+> Second Form, Iron Palm. Breathe the fire down into the hand.
+jin strikes
+jin (smirk): The baker is going to be very sorry.
+> Third to Ninth. He did not sleep. The key would not let him.
+jin kicks
+jin sweeps
+jin (closed): Bo. Mina. Three days. Please be alive.
+## Home again [wear train] @ village
+> On the fourth morning he climbed out and ran home.
+bo (angry): You said before dark!
+mina (tears): We thought you were dead like Mother.
+jin kneels
+jin (tears): I'm sorry. I'm here.
+bo (shocked): Brother, your eyes. They're red.
+jin (calm): I ate something. Pack the blanket. We leave now.
+mina (calm): Can we take the pot?
+jin (smirk): We are definitely taking the pot.
+## Too late [wear train] @ night
+> The collectors of the White Alliance reached Dry Creek first.
+soldiers x5 walks
+soldier (angry): That's him! The boy with the key!
+bo (grit): Stay behind me, Mina.
+jin (calm): No, Bo. Both of you stay behind me.
+soldiers draws
+soldiers x7 surrounds jin
+## First fight [wear train] @ village
+soldiers x7 surrounds jin
+jin strikes soldier
+jin sweeps soldier
+soldier slashes jin
+jin blocks soldier
+jin kicks soldier
+soldier (shocked): That's the Demon Iron Palm!
+jin (shocked): It is? I've only known it since yesterday.
+jin runs
+> He carried Mina on his back and pulled Bo by the wrist until sunrise.
+
+# Two Black Banners
+## The woman in red [wear travel] @ bridge
+> At the rope bridge, someone was waiting.
+wol (smirk): You run well for someone with no shoes worth naming.
+jin (grit): Move.
+wol (calm): My name is Wol. I serve the Demon Throne.
+wol kneels
+> Then she did something no one had ever done for him. She knelt.
+wol (calm): The one who carries the key is our master.
+bo (shocked): Brother is a master?
+mina (calm): Does a master get soup?
+wol (smirk): As much soup as you like, little one.
+jin (calm): I didn't kneel to anyone for a bowl. I won't buy one with their lives.
+## Two banners [wear travel] @ mountain
+> Below them, two columns climbed the road. Both flew black banners.
+jin (shocked): Your friends?
+wol (angry): One is mine. The other belongs to Young Lord Baek.
+wol (calm): He was raised for twenty years to swallow that pill.
+jin (tired): And I ate it in one bite.
+wol (calm): Half our clan says heaven chose you. Half says cut you open and take it back.
+bo (angry): Nobody is cutting my brother.
+wol (calm): Then your brother had better learn fast.
+## Baek [wear travel] @ bridge
+lord (smirk): So this is the thief. He's smaller than I expected.
+jin (calm): I didn't know it was yours.
+lord (angry): Twenty years. I bled for those forms. You stumbled on them looking for lunch.
+jin (smirk): It was a good day to be hungry.
+lord draws
+wol (shout): Run, Master! Take the children!
+wol blocks lord
+lord kicks wol
+wol falls
+## Iron palm [wear travel] @ bridge
+mina (tears): He hurt the soup lady!
+jin (angry): You kick people who are kneeling?
+jin strikes lord
+lord blocks jin
+lord slashes jin
+jin falls
+lord (smirk): Nine forms in three days. And you learned none of them properly.
+jin (closed): He's right.
+bo (shout): Brother! The ropes!
+## The ropes [hurt jin, wear travel] @ bridge
+jin (smirk): Good eyes, Bo.
+jin sweeps
+> He did not sweep Baek. He swept the rope.
+lord (shocked): You madman!
+lord falls
+wol (shocked): You dropped the heir into the river.
+jin (tired): Can he swim?
+wol (calm): Unfortunately.
+
+# The Demon's School
+## The hidden valley [heal jin, wear train] @ courtyard
+> Wol led them to a valley where her people still lit the old lamps.
+wol (calm): Forty families. They have waited a year for a master.
+jin (tired): They can keep waiting. I'm a hungry kid with a bellyache.
+elder walks
+elder (calm): Then you are a hungry kid who will be dead by spring.
+jin (calm): Who's this?
+wol (calm): Elder Seo. He wrote down the forms you swallowed.
+## Lesson one [wear train] @ courtyard
+elder (calm): The key gives you strength. It does not give you sense. Hit me.
 jin punches elder
 elder blocks jin
 elder sweeps jin
 jin falls
-elder (calm): You hit like a man who wants someone else dead. That makes you easy to read.
-jin (grit): Again.
-## The breath [scarf, wear train] @ cave
-> A year passed in the cave under the house.
-elder (calm): Sit. Breathe until your hands are warm.
-jin sits
-jin (angry): I've been sitting for a month.
-elder (calm): You've been sitting with Mok. Ask him to leave.
-jin (closed): How?
-elder (calm): Remember what she told you. Not how she looked.
-jin (closed): Slowly.
-> The blue stones began to hum.
-elder (shocked): There. Don't touch it. Let it come to you.
-## Steel [scarf, wear train] @ courtyard
-> Two more years. The boy grew into the training clothes.
-elder (calm): This sword was hers. Take it.
-jin takes
-jin (calm): Why now?
-elder (tired): Because scouts were at the salt market yesterday.
-jin draws
-jin slashes elder
-elder blocks jin
-elder (smirk): Better. She needed four years to make me step back.
-
-# The Night They Came Back
-## Torches [scarf, wear train] @ night
-> The torches came up the mountain a week later.
-soldiers x6 walks
-mok (smirk): Seo. The salt seller told us about your guest.
-elder (calm): It was a poor year for his loyalty.
-mok (calm): Give me the boy and you die in your bed.
-jin (angry): I'm standing right here.
-## Recognition [scarf, wear train] @ gate
-mok (shocked): That scarf.
-jin (calm): You remember it.
-mok (smirk): I remember she begged.
-jin (grit): She didn't. I was there.
-soldiers draws
-jin draws
-soldiers x7 surrounds jin
-## Surrounded [scarf, wear train] @ courtyard
-soldiers x7 surrounds jin
-elder (shout): Don't count them! Take the nearest one!
-jin slashes soldier
-soldier slashes jin
-jin blocks soldier
-jin sweeps soldier
-soldier (shocked): He's too fast in the dark!
-jin kicks soldier
-## The old man [hurt elder, scarf, wear train] @ gate
-mok slashes elder
+elder (smirk): You fight to end it quickly, because you think someone is waiting for you.
+jin (grit): Someone is. Two someones.
+elder (calm): Good. Then stop fighting as if you can be replaced. Again.
+jin strikes elder
 elder staggers
-jin (shout): Master!
-elder (grit): It's a cut. Look at him, not at me.
-mok (smirk): You taught the mother and now the son. Neither one could save you.
-## Mok [scarf, wear train] @ bridge
-> Jin walked Mok back to the middle of the rope bridge.
-mok slashes jin
-jin blocks mok
-jin strikes mok
-mok kicks jin
-jin falls
-mok (angry): Stay down!
-jin (closed): Slowly.
-jin strikes mok
-mok falls
-## Her name [scarf, wear train] @ bridge
-mok lies
-jin (angry): Who sent you to my village?
-mok (tired): You know who. Lord Baek.
-jin (calm): Say her name.
-mok (tears): Yun Hwa.
-> Jin put the sword away. It was harder than drawing it.
-jin sheathes
-
-# What the Old Man Owed
-## The wound [heal elder, scarf, wear train] @ cave
-elder lies
+elder (shocked): Again already? Hm.
+## The siblings [wear train] @ village
+> Bo practised with a stick. Mina gave everyone names.
+bo (grit): Teach me too.
+jin (calm): No. This thing in me is not a toy.
+bo (angry): You left us once. I'm not going to just wait again.
+> Jin had no answer for that.
 jin kneels
-jin (calm): Why does Baek want a dead woman's lessons?
-elder (tired): Because I promised them to him first.
-jin (shocked): You know him?
-elder (tired): He was my sworn brother. I chose her instead.
-jin (angry): And he burned a village to take back your promise.
-elder (closed): Yes.
-## Anger [scarf, wear train] @ mountain
-> Jin did not speak to him for nine days.
-elder walks
-elder (calm): If you need to hate someone, I am closer than he is.
-jin (angry): Don't make it easy.
-jin punches elder
-elder blocks jin
-jin (tears): She trusted you.
-elder (tears): She did.
-## The choice [scarf, wear train] @ courtyard
-elder (calm): You can leave. Baek will never find a man with no name.
-jin (calm): He'll find another village.
-elder (calm): Then learn the last step. Do not strike while you want to.
-jin (smirk): When do I strike, then?
-elder (smirk): When you'd be just as willing not to.
-## The road [scarf, wear travel] @ village
-> On the road south, Baek's collectors were taking the winter rice.
-soldiers x4 guards
-soldier (angry): Half the store. Lord's orders.
-jin (calm): Leave it.
-soldier (smirk): And who are you?
-soldiers draws
-jin draws
-jin slashes soldier
-jin sweeps soldier
-## A name [scarf, wear travel] @ village
-soldier lies
-soldier (shocked): What are you?
-jin (calm): Tell your lord a student of Seo is coming.
-soldier (shocked): The old man's demon...
-jin (calm): If that gets his attention, use it.
-> By spring the whole south had a name for him. Cheonma.
+jin (calm): Then I'll teach you to get her out. Not to fight. To get out.
+bo (calm): Deal.
+mina (calm): I named the old man Grandfather Radish.
+elder (tired): I have been called worse by better.
+## The price [wear train] @ night
+elder (calm): There is something Wol did not tell you.
+elder (tired): The key is not sleeping in you. It is eating.
+jin (calm): How long?
+elder (closed): A year. Unless you finish the tenth form.
+jin (shocked): There are only nine in the scroll.
+elder (calm): The tenth was torn out. The White Alliance has it.
+jin (angry): The people who want me dead.
+elder (tired): The same.
 
-# Heavenly Demon
-## The hall [scarf, wear demon] @ gate
-> Lord Baek's hall. One year after the bridge.
+## The long night [wear train] @ cave
+> Jin practised alone under the valley, where the water hid the noise.
+jin strikes
+jin sweeps
+jin (tired): One year. The tenth page is with people who want me dead.
+bo walks
+bo (calm): You didn't eat.
+jin sits
+jin (smirk): Since when do you feed me?
+bo (calm): Since you started forgetting.
+
+# Righteous Blood
+## Smoke [wear demon] @ night
+> Someone sold the valley. White lanterns filled the pass.
+han (calm): Demons of the valley. Give us the boy and the rest may leave.
+wol (angry): You said that at Willow Gorge. None of us left.
+han (calm): That was war.
+bo (grit): Mina, hold my hand. Like we practised.
+jin (calm): Take her to the cave, Bo.
+bo (calm): Come back before dark.
+jin (smirk): It's already dark.
+bo (angry): Then just come back.
+## The pass [wear demon] @ gate
 soldiers x8 guards
-soldier (shout): Stop there!
-jin (calm): I came for one man. Go home to your families.
+soldier (shout): It's him! The Heavenly Demon!
+jin (calm): I have a name. It's Jin.
 soldiers draws
-jin draws
 soldiers x8 surrounds jin
-## Through them [scarf, wear demon] @ hall
-soldiers x7 surrounds jin
 jin sweeps soldier
 jin kicks soldier
-jin slashes soldier
-soldier (shocked): He isn't even killing us.
-jin (calm): Then stop getting up.
-## Brother [scarf, wear demon] @ hall
-lord (calm): You have her eyes. Seo must find that hard.
-jin (calm): He does.
-lord (angry): That art was mine. He swore it to me.
-jin (calm): Then you had a quarrel with one old man. You burned forty houses.
-lord draws
-## The last step [scarf, wear demon] @ hall
-lord slashes jin
-jin blocks lord
-lord kicks jin
-jin falls
-lord (smirk): Where is your calm now?
-jin (closed): Slowly.
+jin strikes soldier
+soldier (shocked): He's holding back.
+jin (calm): Carry your friends and go home.
+## Han Seol [wear demon] @ courtyard
+han (calm): You spared my men. Why?
+jin (calm): Somebody is probably waiting for them.
+han (shocked): That is not how a demon talks.
+jin (calm): How many demons have you asked?
+han (closed): None.
+han draws
+han (grit): I swore an oath. I can't unswear it because you are polite.
+han slashes jin
+jin blocks han
+jin strikes han
+han staggers
+## Betrayal [hurt jin, wear demon] @ courtyard
+lord (smirk): Finish him, Han Seol. That was our bargain.
+jin (shocked): You two have a bargain?
+wol (angry): Baek sold the valley to the White Alliance.
+han (calm): He gets the key. We get peace.
+lord slashes han
+han falls
+lord (smirk): I lied about the peace.
+jin (angry): He trusted you.
+lord (calm): That made it very easy.
+## Two against one [hurt jin, wear demon] @ hall
+han lies
+han (tired): Boy. The torn page. It is inside my coat.
+jin kneels
+jin (shocked): Why give it to me?
+han (tired): Because you told my men to go home.
+item scroll
+> The Tenth Form had one line. Give back what you took.
+
+# The Tenth Form
+## Give it back [hurt jin, wear demon] @ hall
+lord (shout): Give me my key!
+jin (closed): All right.
+jin (calm): You can have it. Come and take it.
+lord charges
+jin guards
+lord strikes jin
+jin (closed): Give back what you took.
+> The fire in his belly ran out through his palm, all of it, at once.
 jin strikes lord
-jin sweeps lord
+## Too much [wear demon] @ hall
+lord (shocked): It's too much! Take it back!
+jin (calm): It was too much for me too.
 lord falls
-## Not yet [scarf, wear demon] @ hall
+> Baek had trained twenty years to hold it. He could not hold it for one breath.
 lord lies
-lord (grit): Finish it.
-jin (angry): I want to.
-> He held the blade there a long time.
-jin (calm): So I won't.
-jin sheathes
-jin (calm): You'll rebuild Willow Village with your own hands. Every house.
-## Home [scarf, wear travel] @ village
-> The next spring there was smoke over Willow Village again. Cooking smoke.
-elder walks
-elder (calm): The rice is late.
-jin sits
-jin (smirk): The mason is slow. He used to be a lord.
-elder (smirk): Breathe, Cheonma.
-jin (closed): Slowly.
+lord (tired): What are you without it?
+jin (tired): Hungry.
+## Who is master [wear demon] @ courtyard
+wol (calm): The key is gone. The clan is asking who leads now.
+jin (calm): Ask them who carried the wounded last night.
+wol (shocked): You did.
+jin (calm): Then they already know.
+elder (smirk): He still hits like a baker's thief.
+wol kneels
+soldiers x6 bows
+## Han wakes [wear travel] @ mountain
+han (tired): You let me live.
+jin (calm): You gave me the page.
+han (calm): The Alliance will not stop looking for you.
+jin (calm): Will you?
+han (closed): I will look very slowly.
+han walks
+## Home [wear travel] @ village
+> In spring there was smoke over Dry Creek. Cooking smoke.
+mina (calm): Is there rice today?
+jin (smirk): There is rice every day.
+bo (calm): And if they come again?
+jin (calm): Then we eat first.
+item pill
+> Far away, in a locked room, a second black pill began to glow.

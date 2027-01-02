@@ -15,7 +15,11 @@ export const CAST=[
  {name:'Black Pine guard',shape:'soldier',skin:'#bc9d86',hair:'#28282b',cloth:'#4a5355',trim:'#a45547',face:2,hairStyle:'short',tags:['sect','uniform','guard']},
  {name:'Captain Mok',shape:'brute',skin:'#b08c76',hair:'#1c1a1f',cloth:'#3a2326',trim:'#c0973f',face:3,hairStyle:'tied',tags:['captain','villain','scar']},
  {name:'Lord Baek',shape:'lord',skin:'#c9a58c',hair:'#14121a',cloth:'#191419',trim:'#d2a64f',face:2,hairStyle:'long',tags:['lord','villain','alliance']},
- {name:'Yun Hwa',shape:'female',skin:'#dbb7a0',hair:'#201820',cloth:'#6b2f3d',trim:'#e3c9a0',face:0,hairStyle:'long',tags:['mother','memory']}
+ {name:'Yun Hwa',shape:'female',skin:'#dbb7a0',hair:'#201820',cloth:'#6b2f3d',trim:'#e3c9a0',face:0,hairStyle:'long',tags:['mother','memory']},
+ {name:'Bo',shape:'child',age:'child',skin:'#c99f86',hair:'#2a2430',cloth:'#5f6b3c',trim:'#d9c596',face:2,hairStyle:'short',tags:['brother','child']},
+ {name:'Mina',shape:'female',age:'child',skin:'#dbb7a0',hair:'#2b1d1c',cloth:'#a8566b',trim:'#f0d9b0',face:0,hairStyle:'long',tags:['sister','child']},
+ {name:'Wol',shape:'female',skin:'#d3ac95',hair:'#15101a',cloth:'#7d1620',trim:'#1b1418',face:0,hairStyle:'tied',tags:['demon sect','loyalist']},
+ {name:'Han Seol',shape:'hero',skin:'#cfa98f',hair:'#5a4636',cloth:'#dfe3e6',trim:'#5b7fae',face:2,hairStyle:'tied',tags:['white alliance','righteous','swordsman']}
 ];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const hue=(s,f='#344455')=>/^#[a-f\d]{6}$/i.test(s||'')?s:f;
@@ -105,9 +109,13 @@ function terrain(scene,h,r,era,id,preview=false){
  if(scene.prop==='transport')art+=transport(scene.era,380,base+64);
  if(scene.prop==='bell')art+=`<g transform="translate(460 ${base-105})">`+path('M-16 -66H16L12 -51H-12Z','#998c61','#3c3735')+line(0,-90,0,-64,'#4c4136',4)+path('M-34 -2Q-23 -20 -22 -42Q0 -69 22 -42Q23 -20 34 -2Q0 12 -34 -2Z','#93805b','#282b2d',3)+path('M-32 -2Q0 9 32 -2M-23 -32Q0 -23 23 -32','none','#d1bf87',2)+ellipse(0,7,5,7,'#353434')+'</g>';
  art+=customBackground(scene,h);
+ if(scene.prop==='scroll'||scene.prop==='pill')art+=relic(scene.prop,h);
  if(scene.propArt&&/^data:image\/png;base64,[\w+/=]+$/.test(scene.propArt))art+=`<image href="${scene.propArt}" x="400" y="${base-100}" width="210" height="180" preserveAspectRatio="xMidYMid meet"/>`;
  return art;
 }
+// The two things the story turns on, drawn large for their own panel.
+function relic(kind,h){const y=h*.56;if(kind==='pill')return ellipse(360,y,190,190,'#b3122e','opacity=".22"')+ellipse(360,y,130,130,'#e0243c','opacity=".3"')+ellipse(360,y,78,78,'#17101a','stroke="#05040a" stroke-width="7"')+ellipse(360,y+8,30,34,'#ff5a4a','opacity=".85"')+ellipse(360,y+12,12,16,'#ffe2a8')+ellipse(332,y-30,18,10,'#ffffff','opacity=".7"');
+ return `<g transform="translate(360 ${y}) rotate(-9)">`+path('M-210 -105H210V105H-210Z','#ead9ae','#241610',6)+[-140,-75,-10,55,120].map(x=>path(`M${x} -70q26 18 4 40t8 42t-6 48`,'none','#7a1520',9)).join('')+[-232,208].map(x=>path(`M${x} -130h24v260h-24Z`,'#5a3624','#1c0f0a',5)).join('')+path('M-210 -8H210v26H-210Z','#a81f2c','#3a0a10',3)+'</g>'}
 function pine(x,y,z,r){let out=`<g transform="translate(${x} ${y}) scale(${z})">`+path('M-10 0Q-1 -126 13 -204L23 -196Q3 -109 7 0Z','#514d42','#293535',2);for(let i=0;i<9;i++){let yy=-22-i*18,xx=(9-i)*7,sign=i%2?-1:1;out+=path(`M5 ${yy}q${sign*xx} -15 ${sign*(xx+23)} -26`,'none','#3d4540',4);for(let j=0;j<14;j++){let a=sign*(r()*xx+8),b=yy-r()*20;out+=path(`M${a-21} ${b}q9 -17 21 -8q16 -17 31 9q-22 13 -52 -1Z`,pick(r,['#274b47','#3a6255','#25433f','#536f5d']),'#243b39',.7)}}return out+'</g>'}
 function transport(era,x,y){let s=`<g transform="translate(${x} ${y})">`;if(era==='modern'||era==='future'){s+=path('M-105 0l14-30 42-8 25-32h61l40 35 26 10v25Z',era==='future'?'#727ea9':'#849498','#222d36',3)+path('M-28 -63h60l32 28h-110Z','#c4d7db','#394c59',2);for(const a of [-65,70])s+=ellipse(a,0,20,20,'#222b33')+ellipse(a,0,9,9,'#a6afb5')}else{s+=path('M-80 -30H55V4H-80Z','#887055','#302b28',3)+path('M-84 -30Q-70 -90 48 -75L58 -30Z','#c4b38d','#4e493d',3)+ellipse(-47,4,24,24,'#594a39','stroke="#d0ba8c" stroke-width="4"')+ellipse(31,4,24,24,'#594a39','stroke="#d0ba8c" stroke-width="4"')+path('M58 -10L92 -25 116 -42Q128 -89 151 -73L170 -54 154 -36 140 -43 132 -14 139 24 131 24 120 -8 107 28 99 27 105 -10 87 -9Z','#766354','#302b28',2)}return s+'</g>'}
 function wrap(s,max=31){const rows=[''];for(const word of String(s||'').split(/\s+/)){if(rows.at(-1)&&rows.at(-1).length+word.length>max)rows.push(word);else rows[rows.length-1]+=(rows.at(-1)?' ':'')+word}return rows.slice(0,6)}
