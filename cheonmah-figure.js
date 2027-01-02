@@ -1,4 +1,3 @@
-import{normalizeHairStyle,renderRasterHead}from'./cheonmah-raster.js';
 import{HAIRS,hairArt}from'./cheonmah-hair.js';
 // Character tool: anatomy, poses, faces and first-person hands. Used by reader, editor and exports.
 const P=(d,fill='none',stroke='#0b0e16',w=1.4,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${Math.round(w*62)/100}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
@@ -11,7 +10,6 @@ export const mix=(c,to,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2)
 const pose=(aL,aR,lL,lR,o={})=>({aL,aR,lL,lR,lean:0,hip:0,drop:0,...o});
 export const RIG={
  Stand:pose([[-27,2],[-29,36]],[[29,2],[32,36]],[[-14,104],[-19,160]],[[15,104],[21,160]]),
- Gesture:pose([[-26,2],[-28,35]],[[39,-6],[54,-31]],[[-16,104],[-21,160]],[[18,105],[25,160]],{lean:2}),
  Walk:pose([[-20,2],[-8,34]],[[22,1],[16,34]],[[-18,103],[-38,157]],[[22,100],[29,160]],{lean:4}),
  'Walk step':pose([[-31,0],[-40,30]],[[32,0],[42,27]],[[2,102],[-14,148]],[[12,106],[12,160]],{lean:5}),
  Run:pose([[-40,-8],[-36,-36]],[[34,6],[54,-14]],[[-34,94],[-66,122]],[[34,88],[30,152]],{lean:19}),
@@ -76,7 +74,7 @@ const SHAPES={
 };
 const shapeOf=a=>SHAPES[a.shape]||(a.shape==='soldier'?SHAPES[['soldierA','soldierB','soldierC'][a.face%3]]:a.face%4===1?SHAPES.elder:SHAPES.hero);
 // Head is drawn around (0,0): crown at -30, chin at 28.
-export function head(a,r,{back=false}={}){a={...a,hairStyle:normalizeHairStyle(a)};
+export function head(a,r,{back=false}={}){
  const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),elder=a.face%4===1,narrow=a.face%4===2,scar=a.face%4===3;
  const ex=EXPRESSIONS.includes(a.expression)?a.expression:elder?'calm':'calm';
  const K=shapeOf(a),fem=a.shape==='female',sold=a.shape==='soldier',brute=a.shape==='brute',lord=a.shape==='lord';
@@ -139,20 +137,38 @@ export function head(a,r,{back=false}={}){a={...a,hairStyle:normalizeHairStyle(a
   s+=merge(m)+hi}
  return s}
 
-// Head turned the way the body is travelling (to the right; the figure mirrors it for left).
-export function sideHead(a,r){a={...a,hairStyle:normalizeHairStyle(a)};const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),styled=HAIRS[a.hairStyle]?hairArt(a.hairStyle,'side',hair):null,long=!styled&&a.hairStyle!=='short',mad=['angry','grit','shout'].includes(a.expression);
- let s=styled?styled.behind:'';if(long){let m=P('M-4 -30Q-30 -26 -26 12L-8 10Z',hair);for(let i=0;i<7;i++)m+=lock(-16,-16,-34-r()*8,4+i*3,-34-r()*18+i*2,20+r()*20+i*2,6,hair);s+=merge(m)}
- s+=P('M-14 -24Q4 -34 17 -20Q21 -12 20 -6L27 5Q27 8 21 8L21 13L18 15L21 17Q21 25 13 27Q2 27 -6 18L-12 14Z',skin,'#1c1216',1.35);
+// Head in profile, turned the way the body faces (to the right; the figure mirrors it for left).
+export function sideHead(a,r){const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),elder=a.face%4===1,scar=a.face%4===3,K=shapeOf(a),fem=a.shape==='female',brute=a.shape==='brute',styled=HAIRS[a.hairStyle]?hairArt(a.hairStyle,'side',hair,elder?'#ffffff':'#6f93c9'):null,long=!styled&&a.hairStyle!=='short'&&!brute;
+ const ex=EXPRESSIONS.includes(a.expression)?a.expression:'calm',mad=['angry','grit','shout'].includes(ex),wide=ex==='shocked',shut=ex==='closed',heavy=ex==='tired'||ex==='tears'||ex==='smirk'||elder;
+ let s=styled?styled.behind:'';if(long){let m=P('M-4 -30Q-30 -26 -26 12L-8 10Z',hair);for(let i=0;i<7;i++)m+=lock(-16,-16,-34-r()*8,4+i*3,-34-r()*18+i*2,(fem?40:20)+r()*20+i*2,6,hair);s+=merge(m)}
+ const jy=brute?30:K.chin-1;
+ s+=P(`M-14 -24Q4 -34 17 -20Q21 -12 ${fem?19:20} -6L${fem?24:27} 5Q27 8 21 8L21 13L18 15L21 17Q21 ${jy-2} 13 ${jy}Q2 ${jy} -6 18L-12 14Z`,skin,'#1c1216',1.35);
+ s+=P(`M-6 18Q2 ${jy} 13 ${jy}L18 ${jy-4}Q8 ${jy-6} -2 12Z`,mix(skin,'#4a2430',.45),'none',0,'opacity=".5"');
  s+=P('M-4 -2q-8 -5 -8 5q1 8 8 6',skin,'#241a1c',1.1);
- s+=P(`M8 ${mad?-9:-8}L19 ${mad?-5:-9}`,'none','#0b0d15',2.4)+P('M10 -3Q15 -6 19 -3Q15 1 10 -3Z','#f4efe9','#090a11',.9)+'<circle cx="16" cy="-3" r="1.8" fill="#3a221c"/>';
- s+=a.expression==='shout'?P('M21 14L12 16 19 21Z','#3b0d13','#12070a',1):P('M20 16L13 16','none','#2a1015',1.2);
+ const bi=mad?-9:wide?-13:heavy?-10:-8.5,bo=mad?-4.5:wide?-13.5:ex==='tears'?-12:-9.5;
+ s+=P(`M8 ${bi}L19.5 ${bo}`,'none',elder?'#e9e9ee':'#0b0d15',fem?1.2:brute?3.6:2.4);
+ if(shut)s+=P('M10 -3Q15 0 19.5 -3','none','#0b0d15',1.6);
+ else{const top=wide?-9:mad?-4.5:heavy?-4:-6,low=wide?2.5:1;s+=P(`M10 -3Q15 ${top} 19.5 -3Q15 ${low} 10 -3Z`,'#f4efe9','#090a11',.9)+`<circle cx="16" cy="-3" r="${wide?1.3:1.9}" fill="${elder?'#e4483c':'#3a221c'}"/><circle cx="15.4" cy="-3.7" r=".6" fill="#fff"/>`+P(`M9 -3Q14 ${top-.5} 20 -3.5`,'none','#090a11',1.5)}
+ if(fem)s+=P('M11 -6q-2 -2 -4 -2M13 -7q-1 -3 -3 -4','none','#0b0810',1.1)+'<ellipse cx="12" cy="8" rx="4.5" ry="2.6" fill="#d9606a" opacity=".3"/>';
+ if(ex==='tears')s+=P('M15 1q-1 9 -5 14q-1 4 1 8','none','#dff2ff',1.8,'opacity=".9"');
+ s+=ex==='shout'?P('M21 13L10 16 20 23Z','#3b0d13','#12070a',1)+P('M20.5 13.5L14 15.4 20.5 16Z','#f6f1e8','none',0)
+  :ex==='grit'||ex==='tears'?P('M21 14L12 15.5 20 19Z','#f3eee3','#12070a',1)+P('M13 16.5H20','none','#574448',.6)
+  :wide?P('M21 14q-5 0 -5 3.5t4 3.5Z','#3b0d13','#12070a',1)
+  :ex==='smirk'?P('M21 16Q15 18 10 13.5','none','#2a1015',1.4)
+  :ex==='angry'?P('M20 16.5L12 17.5','none','#2a1015',1.5)
+  :P('M20.5 16L13 16','none',fem?'#b8485a':'#2a1015',fem?2.2:1.3);
+ if(elder)s+=P('M2 -20q7 -2 12 0M4 -16q6 -2 11 0M8 7q-2 6 1 10','none','#5a3a38',.8)+merge(P(`M21 13Q14 11 8 17L9 ${jy-2}Q14 ${jy+14} 20 ${jy+18}Q17 ${jy+6} 20 ${jy-6}L19 18Z`,'#e4e4ea'));
+ if(scar)s+=P('M12 -17L16 14','none','#a8453f',1.5)+P('M10 -10l6 -1M12 8l6 -1','none','#a8453f',.7);
+ if(a.wounded){s+=P('M8 -22q6 4 5 10q-1 6 1 10q-7 -5 -7 -11Z','#7d1216','none',0,'opacity=".75"')+P('M19 17q2 5 -2 10','none','#8d161a',1.6);for(let i=0;i<14;i++)s+=`<circle cx="${f(-2+r()*22)}" cy="${f(-6+r()*26)}" r="${f(.3+r()*.9)}" fill="#7d1216" opacity=".8"/>`}
  if(styled)return s+styled.front;
+ if(brute)return s+P('M-16 2Q-26 -32 2 -34Q20 -32 19 -17L10 -22L0 -21L-6 -8Z',hair,'#05070d',1.2);
  let m=P('M-18 6Q-30 -34 2 -36Q22 -35 22 -14Q12 -24 2 -24Q-2 -14 -8 -10Q-12 0 -18 6Z',hair);
  for(const [x,y,cx,cy,tx,ty] of [[10,-30,24,-26,24,-6],[4,-32,16,-24,13,-10],[-8,-26,-6,-8,-12,6],[-12,-22,-28,-10,-30,6]])m+=lock(x,y,cx,cy,tx,ty,6,hair);
  if(a.hairStyle==='tied'){m+=P('M-10 -32Q-18 -46 -6 -48Q4 -44 0 -34Z',hair);for(let i=0;i<5;i++)m+=lock(-8,-42,-26,-52+i*3,-36-r()*8,-34+i*9,5,hair)}
  s+=merge(m);if(a.hairStyle==='tied')s+=P('M-13 -37l11 -4 3 7 -11 4Z','#8d2f2c','#14070a',1.2);
+ if(a.shape==='lord')s+=P('M-10 -36h18l-3 -11 -6 5 -6 -5Z','#d2a64f','#1a1205',1.2);
+ if(a.shape==='soldier')s+=P('M-18 -20Q2 -32 22 -18L21 -11Q2 -24 -18 -12Z',['#8f2e2c','#5b6b3a','#3d4f74'][a.face%3],'#0b0508',1.1);
  return s}
-const TRAVEL=['Walk','Walk step','Run','Sprint'];
 
 function weapon(p,angle,era,drawn,trim){const len=drawn?96:78,blade=!drawn?'#1c212d':era==='future'?'#9ffdf0':era==='modern'?'#69727e':'#dfe8f2';
  let s=`<g transform="translate(${p[0]} ${p[1]}) rotate(${angle})">`+P('M-2.6 -8H2.6V13H-2.6Z','#3a2326','#06080e',1.2)+P('M-8 -11H8L6 -7H-6Z',trim,'#06080e',1.1)+P('M-1 13q-6 9 -2 18M1 13q4 10 1 16','none','#a8363a',1.6);
@@ -198,9 +214,9 @@ export function figure(a,era,r){
  if(era==='future')out+=P(`M${T(-27,-38)}L${T(-8,-38)} ${T(-6,-14)} ${T(-22,-18)}ZM${T(27,-38)}L${T(8,-38)} ${T(6,-14)} ${T(22,-18)}Z`,'#6d7f95','#0b0e16',1.4)+P(`M${T(-8,0)}H${T(8,0).split(' ')[0]}`,'none','#8ff0e4',2);
  if(era==='modern'&&!back)out+=P(`M${T(0,-18)}L${T(0,22)}`,'none','#cfd3da',1.6)+P(`M${T(-13,2)}L${T(-4,2)}M${T(5,2)}L${T(13,2)}`,'none','#05070d',1.4);
  // neck and head
- const nk=up([0,-46]),hd=up([back?0:2,-66]);
+ const nk=up([0,-46]),hd=up([back?0:a.view==='front'?2:4,-66]);
  out+=P(`M${nk[0]-7} ${nk[1]+3}L${hd[0]-7} ${hd[1]+12}L${hd[0]+8} ${hd[1]+12}L${nk[0]+8} ${nk[1]+3}Z`,mix(skin,'#3a1a26',.35),'#1c1216',1.1);
- out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .88)">`+(renderRasterHead(a,back?'rear':a.view==='side'||(TRAVEL.includes(a.pose)&&a.shot!=='close')?'side':'front')||(!back&&(a.view==='side'||(TRAVEL.includes(a.pose)&&a.shot!=='close'))?sideHead(a,r):head(a,r,{back})))+'</g>';
+ out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(back||a.view==='front'?.35:.6))}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .88)">`+(back||a.view==='front'?head(a,r,{back}):sideHead(a,r))+'</g>';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-46)}Q${T(0,-35)} ${T(15,-46)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp&&!back)out+=arm(sR,R.aR,false,palm);
@@ -216,4 +232,3 @@ export function povHands(kind,h,cloth='#27324a',skin='#d2a88e',era='ancient'){
  if(kind==='palm')return arm([760,h+90],[470,h-250],true);
  if(kind==='sword')return `<g transform="translate(440 ${h-150}) rotate(-26) scale(4.6)">`+weapon([0,0],0,era,true,'#b99a5b')+'</g>'+arm([720,h+110],[452,h-135],false);
  return ''}
-

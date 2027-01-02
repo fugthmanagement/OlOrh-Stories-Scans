@@ -1,6 +1,0 @@
-OlOrh / Cheon-Mah original illustrated production pack
-Created for this project using image generation, not extracted from a published webtoon.
-Art files: 32 full-body poses (including 24 additional illustrated action/guard poses); 8 matching layer-ready clothing/body variants; 12 illustrated portraits; 20 distinct illustrated hairstyle/head presets with independent front, right-facing profile, and rear drawings (60 images); 10 original composed panels.
-Eight automatically illustrated manuscript panels correspond to the age-eight child Jin's cry for his mother, first right-facing journey walk, weary journey close-up, later rear-three-quarter journey walk, Willow Village burning, Yun Hwa’s warning, Black Pine soldiers rushing, and Captain Mok’s confrontation. The remaining two composed panels are optional reusable presets, not inserted into the manuscript.
-Hairstyles are pre-drawn head variants with measured neckline anchors; a hairstyle choice replaces the original head rather than drawing polygons on top. Hairstyle drawings share a consistent character design but are not pixel-identical face masks; finished panel art can be switched to editable layers. Unillustrated poses and scenes keep the legacy illustrator for now.
-No third-party comic panels, logos, lettering, or copyrighted artwork were copied into these assets.

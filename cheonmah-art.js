@@ -1,4 +1,3 @@
-import {renderRasterActor,renderSceneArtwork} from './cheonmah-raster.js';
 // Reusable scene tools. All output (reader, editor, print, pose previews) uses this renderer.
 import {figure,povHands,POSES,EXPRESSIONS,mix} from './cheonmah-figure.js';
 export {POSES,EXPRESSIONS};
@@ -120,12 +119,11 @@ function sfx(text,h){if(!text)return '';const t=E(String(text).slice(0,14).toUpp
 let serial=0;
 export function renderScene(scene,{preview=false}={}){
  const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial);
- const illustrated=renderSceneArtwork(scene,h);let art=illustrated||terrain(scene,h,r,era,id,preview);
+ let art=terrain(scene,h,r,era,id,preview);
  const mood={'Night sky':'#7488b8','Ink black':'#8d93ab','Blood moon':'#c98a86','Burning village':'#f0a877','Training cave':'#8fb3c4','Alliance hall':'#d6a98c'}[scene.background]||'#e6ded0';
- if(!illustrated){
  if(!preview)art=`<g filter="url(#${id}far)">${art}</g><rect width="720" height="${h}" fill="${mood}" opacity=".14"/>`;
  const key=ERAS[scene.era]?scene.era:'ancient';
- for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=renderRasterActor(a,key)||figure(a,key,rng((+scene.seed||1)+a.face*97+7));
+ for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=figure(a,key,rng((+scene.seed||1)+a.face*97+7));
  if(VIEWS.includes(scene.pov)&&scene.pov!=='none')art+=povHands(scene.pov,h,scene.povCloth,scene.povSkin,key);
  if(scene.breath){const a=(scene.actors||[])[0];if(a)for(let i=0;i<14;i++)art+=ellipse((a.x+(i%2?1:-1)*(8+r()*38)*a.scale).toFixed(1),(a.y-56*a.scale+r()*16*a.scale).toFixed(1),(3+r()*10)*a.scale*.5,(2+r()*5)*a.scale*.5,'#eaf4ff',`opacity="${(.03+r()*.07).toFixed(2)}"`)}
  if(scene.effect==='slash'){
@@ -135,7 +133,6 @@ export function renderScene(scene,{preview=false}={}){
  if(scene.effect==='impact'){for(let i=0;i<14;i++){let angle=r()*Math.PI*2,rad=45+r()*135;art+=line(360+Math.cos(angle)*rad,h*.53+Math.sin(angle)*rad,360+Math.cos(angle)*(rad+30),h*.53+Math.sin(angle)*(rad+30),'#eac68f',2,.8)}}
  art+=`<rect width="720" height="${h}" fill="${mood}" style="mix-blend-mode:multiply" opacity=".38" pointer-events="none"/>`;
  art+=`<rect width="720" height="${h}" fill="url(#${id}vignette)" pointer-events="none"/><rect width="720" height="${h}" filter="url(#${id}grain)" opacity=".10" pointer-events="none"/>`;
- }
  if(!preview)art+=sfx(scene.sfx,h)+lettering(scene.text,scene.lettering,h,r,scene.speaker);
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}" role="img" aria-label="${E(scene.title||scene.background)}"><defs><linearGradient id="${id}sky" x2=".1" y2="1"><stop stop-color="${era.sky[0]}"/><stop offset="1" stop-color="${era.sky[1]}"/></linearGradient><radialGradient id="${id}fog"><stop stop-color="#eef5ef" stop-opacity=".9"/><stop offset="1" stop-color="#d5e3e0" stop-opacity="0"/></radialGradient><radialGradient id="${id}vignette"><stop offset=".48" stop-color="#101a2a" stop-opacity="0"/><stop offset="1" stop-color="#101a2a" stop-opacity=".25"/></radialGradient><filter id="${id}far" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur stdDeviation="1.3"/><feColorMatrix type="saturate" values=".72"/></filter><filter id="${id}grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".66" numOctaves="3" seed="${(+scene.seed||1)%100}" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter></defs>${art}</svg>`;
 }
@@ -143,4 +140,3 @@ export function makeActor(preset=0,props={}){return {...CAST[preset%CAST.length]
 export function groupActor(a,count=4){return Array.from({length:Math.max(2,Math.min(8,count))},(_,i)=>({...a,id:a.id+'-'+i,groupId:'group-'+a.id,name:a.name+' '+(i+1),face:(a.face%4===1?[1,5]:[0,2,3,4,6,7])[(Math.max(0,[0,2,3,4,6,7].indexOf(a.face))+i)%(a.face%4===1?2:6)],x:360+(i-(count-1)/2)*(510/Math.max(count-1,1)),y:a.y+(i%2)*18,scale:a.scale*Math.min(.8,3/count),tags:[...a.tags,'formation']}))}
 export function makeScene(values={}){return {title:'New panel',background:'Mountain pass',era:'ancient',height:740,seed:Date.now()%100000,actors:[],text:'',lettering:'caption',prop:'none',effect:'none',...values}}
 export function changeEra(project,era){if(!ERAS[era])throw Error('Unknown era');project.era=era;for(const p of project.pages)for(const s of p.scenes){s.era=era;for(const a of s.actors){a.outfit=ERAS[era].outfit;a.equipment=ERAS[era].weapon} s.technology=ERAS[era].travel;s.architecture=ERAS[era].architecture}return project}
-
