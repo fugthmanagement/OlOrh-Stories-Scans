@@ -1,0 +1,82 @@
+{
+ "format": "olorh-power-scale-v1",
+ "ranks": [
+  {
+   "level": 0,
+   "id": "mortal",
+   "name": "Mortal",
+   "aura": 0,
+   "about": "No trained ki. A starving orphan starts here."
+  },
+  {
+   "level": 1,
+   "id": "third",
+   "name": "Third Rate",
+   "aura": 0,
+   "about": "Knows forms; ki is barely felt."
+  },
+  {
+   "level": 2,
+   "id": "second",
+   "name": "Second Rate",
+   "aura": 0,
+   "about": "Circulates ki; stronger than any ordinary soldier."
+  },
+  {
+   "level": 3,
+   "id": "first",
+   "name": "First Rate",
+   "aura": 1,
+   "about": "Sends ki through fists and blade."
+  },
+  {
+   "level": 4,
+   "id": "peak",
+   "name": "Peak Master",
+   "aura": 1,
+   "about": "Wraps a weapon in visible sword energy."
+  },
+  {
+   "level": 5,
+   "id": "superpeak",
+   "name": "Super Peak",
+   "aura": 1,
+   "about": "Sword energy holds its shape; a sect elder."
+  },
+  {
+   "level": 6,
+   "id": "transcendent",
+   "name": "Transcendent",
+   "aura": 2,
+   "about": "Body reborn; ki answers thought."
+  },
+  {
+   "level": 7,
+   "id": "absolute",
+   "name": "Absolute Master",
+   "aura": 2,
+   "about": "One person who can turn a battlefield."
+  },
+  {
+   "level": 8,
+   "id": "profound",
+   "name": "Profound Heaven Realm",
+   "aura": 2,
+   "about": "Moves the energy of the world around them."
+  },
+  {
+   "level": 9,
+   "id": "divine",
+   "name": "Divine Realm",
+   "aura": 3,
+   "about": "A legend sects are founded around."
+  },
+  {
+   "level": 10,
+   "id": "demongod",
+   "name": "Demon God",
+   "aura": 3,
+   "about": "Summit of the demonic path. Only the first Heavenly Demon reached it."
+  }
+ ]
+}

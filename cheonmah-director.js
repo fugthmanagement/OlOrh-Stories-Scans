@@ -2,6 +2,7 @@
 // 1) parseStory reads simple lines. 2) directChapter plans a camera shot for every beat
 // (a shortest-path search that satisfies each beat's goal and avoids repeating a shot).
 import {makeActor,makeScene,groupActor,changeEra,CAST} from './cheonmah-art.js';
+import {rankOf} from './cheonmah-power.js';
 
 export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5,bo:6,mina:7,wol:8,han:9};
 const CHILDREN=['bo','mina'];
@@ -24,8 +25,10 @@ export function parseStory(text,title='My story'){
  const needPage=()=>{if(!chapter){chapter={title:'Chapter 1',pages:[]};story.chapters.push(chapter)}if(!page){page={title:'Page '+(chapter.pages.length+1),place:'mountain',beats:[]};chapter.pages.push(page)}return page};
  String(text||'').split(/\r?\n/).forEach((raw,i)=>{const line=raw.trim();if(!line)return;let m;
   const fail=why=>{throw Error('Line '+(i+1)+': '+why+' — "'+line.slice(0,60)+'"')};
-  if((m=line.match(/^@era\s+(ancient|medieval|modern|future)$/i))){story.era=m[1].toLowerCase()}
+  if((m=line.match(/^@rank\s+([a-z ]+?)\s*=\s*(.+)$/i))){const who=name(m[1]),rank=rankOf(m[2]);if(!who)fail('I do not know that character');if(!rank)fail('unknown power rank');(story.ranks??={})[who]=rank.id}
+  else if((m=line.match(/^@era\s+(ancient|medieval|modern|future)$/i))){story.era=m[1].toLowerCase()}
   else if((m=line.match(/^@\s*([a-z][a-z ]{0,30}?)\s*=\s*(\w+)$/i))){const type=m[2].toLowerCase(),key=m[1].toLowerCase();if(!(type in TYPES))fail('unknown character type');custom[key]=true;(story.cast??={})[key]={name:m[1],type};ACT=actRe([...new Set([...Object.keys(ALIAS),...Object.keys(custom)])])}
+  else if((m=line.match(/^([a-z ]+?)\s+rank\s+(.+)$/i))){const who=name(m[1]),rank=rankOf(m[2]);if(!who)fail('I do not know that character');if(!rank)fail('unknown power rank');needPage().beats.push({who,rank:rank.id})}
   else if((m=line.match(/^##\s*(.+?)(?:\s*@\s*(\w+))?$/))){if(!chapter){chapter={title:'Chapter 1',pages:[]};story.chapters.push(chapter)}const place=(m[2]||'mountain').toLowerCase();if(!PLACES[place])fail('unknown place');page={title:m[1],place,beats:[]};chapter.pages.push(page)}
   else if((m=line.match(/^#\s*(.+)$/))){chapter={title:m[1],pages:[]};story.chapters.push(chapter);page=null}
   else if((m=line.match(/^>\s*(.+)$/)))needPage().beats.push({tell:m[1]});
@@ -72,7 +75,7 @@ const SHOTS={
  eyes:{goals:['contact'],cost:1.6,need:b=>b.to==='jin',build:(b,s)=>({height:1040,pov:SWORD.includes(b.do)?'sword':b.do==='strikes'?'palm':'fists',povCloth:s.look('jin').cloth,povSkin:CAST[0].skin,actors:[person(b.who,{x:360,y:480,scale:3,facing:'left',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]})]})}
 };
 const OUTFIT={village:['#8a6234','#e0c99a'],travel:['#3d5247','#c9b184'],train:['#4a5a7a','#d5c59a'],demon:['#17101c','#c9303c']};
-const goalOf=b=>b.item?'item':b.tell?'place':b.do==='surrounds'?'ring':b.low?'tableau':b.count?'crowd':b.say?'face':b.to?'contact':'body';
+const goalOf=b=>b.rank?'face':b.item?'item':b.tell?'place':b.do==='surrounds'?'ring':b.low?'tableau':b.count?'crowd':b.say?'face':b.to?'contact':'body';
 // Dynamic programming over the page: cheapest sequence of shots where each one meets its beat's goal.
 export function planShots(beats){
  let paths=[{cost:0,shots:[]}];
@@ -85,17 +88,19 @@ export function planShots(beats){
 export function directChapter(story,number=1){
  declared=story.cast||{};
  const n=Math.max(1,Math.min(story.chapters.length,Math.trunc(+number)||1)),chapter=story.chapters[n-1];
- let seed=n*10000;const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord','han','wol','elder']),drawn=new Set();
+ let seed=n*10000;
+ // Ranks earned in earlier chapters carry forward.
+ const rank={...story.ranks};for(const c of story.chapters.slice(0,n-1))for(const p of c.pages)for(const b of p.beats)if(b.rank)rank[b.who]=b.rank;const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord','han','wol','elder']),drawn=new Set();
  const pages=chapter.pages.map((page,pi)=>{
   (page.hurt||[]).forEach(w=>wounded.add(w));(page.heal||[]).forEach(w=>wounded.delete(w));if(page.scarf)scarf.add('jin');
   const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
   if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
   const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
-  const look=w=>({...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
+  const look=w=>({...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
   let last;
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{
-   const b={...raw};if(b.say&&last&&last!==b.who)b.other=last;
+   const b={...raw};if(b.rank){rank[b.who]=b.rank;b.mood='calm'}if(b.say&&last&&last!==b.who)b.other=last;
    // State first: what this beat changes stays true for the panels after it.
    if(b.do==='lies'||b.do==='sits'||b.do==='kneels')posture[b.who]=ACTIONS[b.do][0];else if(b.do&&b.who&&b.do!=='surrounds')delete posture[b.who];
    if(b.do==='takes')owns.add(b.who);if(b.do==='draws'){owns.add(b.who);drawn.add(b.who)}if(b.do==='sheathes')drawn.delete(b.who);if(SWORD.includes(b.do)){owns.add(b.who);drawn.add(b.who)}
@@ -108,7 +113,7 @@ export function directChapter(story,number=1){
    const goal=goalOf(b),options=Object.entries(SHOTS).filter(([,x])=>x.goals.includes(goal)&&(!x.need||x.need(b)));
    const key=options.map(([k,x])=>[k,x.cost+(history.at(-1)===k?2.5:0)+(history.at(-2)===k?1:0)+history.filter(h=>h===k).length*.15]).sort((p,q)=>p[1]-q[1])[0][0];history.push(key);
    const act=b.do?ACTIONS[b.do]:[],built=SHOTS[key].build(b,tools);
-   const s=makeScene({background:PLACES[page.place],title:page.title+' · '+(j+1),text:b.tell||b.say||'',speaker:b.say?person(b.who,{}).name:'',lettering:b.say?'speech':'caption',effect:b.to||act[1]==='wind'?act[1]||'none':'none',sfx:act[2]||'',...built,seed:++seed});
+   const s=makeScene({background:PLACES[page.place],title:page.title+' · '+(j+1),text:b.tell||b.say||(b.rank?person(b.who,{}).name+' — '+rankOf(b.rank).name:''),speaker:b.say?person(b.who,{}).name:'',lettering:b.say?'speech':'caption',effect:b.to||act[1]==='wind'?act[1]||'none':'none',sfx:act[2]||'',...built,seed:++seed});
    if(b.say==='She did not breathe again.'||/did not breathe again/.test(b.tell||''))dead.add('mother');
    s.actors.forEach((a,k)=>{a.id=`c${n}p${pi}s${j}a${k}`;if(a.groupId)a.groupId=`c${n}p${pi}s${j}g`});scenes.push(s);
    if(b.do==='falls')posture[b.who]='Lying';
