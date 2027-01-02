@@ -38,6 +38,12 @@ export const RIG={
  'Dive strike':pose([[-48,-52],[-72,-70]],[[48,-6],[78,14]],[[-48,62],[-88,60]],[[46,84],[34,128]],{lean:38,drop:-16}),
  Launched:pose([[-44,-44],[-66,-22]],[[30,-58],[58,-72]],[[-6,92],[30,120]],[[46,60],[86,80]],{lean:-52,drop:-8,rot:-24}),
  Lying:pose([[-30,4],[-30,34]],[[30,0],[8,24]],[[-12,104],[-16,160]],[[16,104],[12,160]],{down:true}),
+ 'Dead sprawl':pose([[-52,-46],[-70,-66]],[[50,6],[66,40]],[[-40,104],[-56,156]],[[30,104],[52,158]],{down:true}),
+ 'Dead twisted':pose([[-22,-52],[10,-76]],[[38,14],[16,44]],[[-30,92],[6,132]],[[34,110],[64,150]],{down:true,lean:10,rot:14}),
+ 'Dead curled':pose([[-6,8],[22,26]],[[34,6],[20,34]],[[20,82],[-10,128]],[[44,92],[16,140]],{down:true,lean:26,rot:-12}),
+ 'Dead reach':pose([[-30,-62],[-34,-96]],[[30,-60],[22,-94]],[[-18,106],[-34,158]],[[22,100],[14,156]],{down:true,rot:6}),
+ 'Dead folded':pose([[-40,4],[-58,30]],[[42,-28],[70,-40]],[[-14,104],[-18,158]],[[46,82],[20,122]],{down:true,rot:-8}),
+ 'Dead slumped':pose([[-34,16],[-38,60]],[[34,18],[30,62]],[[10,146],[62,160]],[[34,140],[92,158]],{drop:60,lean:-14,slump:true}),
  Sit:pose([[-36,6],[-7,40]],[[36,6],[7,40]],[[-66,144],[18,154]],[[66,144],[-18,157]],{drop:64,lotus:true}),
  'Arms crossed':pose([[-27,10],[14,2]],[[27,14],[-14,8]],[[-19,104],[-30,160]],[[17,103],[20,160]],{lean:-5}),
  'Look back':pose([[-24,4],[-22,38]],[[28,2],[34,34]],[[-18,104],[-28,158]],[[16,104],[22,160]],{lean:-3})
@@ -114,7 +120,11 @@ const SHAPES={
 const shapeOf=a=>a.age==='child'?SHAPES.child:SHAPES[a.shape]||(a.shape==='soldier'?SHAPES[['soldierA','soldierB','soldierC'][a.face%3]]:SHAPES.hero);
 // The character's own skull: type shape bent by personal measurements.
 const skull=a=>{const K=shapeOf(a),d=faceOf(a),kid=a.age==='child';return{...K,w:K.w*d.w,jaw:K.jaw*(kid?1:d.jaw),chin:K.chin*(kid?1:d.chin),tilt:K.tilt+d.tilt,brow:K.brow*d.brow}};
-const skinOf=a=>{const base=okColor(a.skin,'#d2a88e'),t=faceOf(a).skin;return mix(base,t>0?'#5a3320':'#f8e4d8',Math.abs(t))};
+const skinOf=a=>{const base=okColor(a.skin,'#d2a88e'),t=faceOf(a).skin,live=mix(base,t>0?'#5a3320':'#f8e4d8',Math.abs(t));return a.dead?mix(live,'#7d8896',.45):live};
+// A dead face: slack jaw, eyes shut or rolled up blank, blood from the mouth.
+function deadFace(a,x,mouthY){let s='';for(const i of x)if(a.dead.eyes==='blank')s+=P(`M${i-5.5} 0Q${i} -5 ${i+5.5} -1Q${i} 2.5 ${i-5.5} 0Z`,'#c9ced2','#3a2a30',1.2)+`<circle cx="${i+1}" cy="-2.6" r="1.5" fill="#5f6670"/>`+P(`M${i-6} 4q6 3 12 0`,'none','#5a4a66',1);
+  else s+=P(`M${i-5.5} -1Q${i} 2.5 ${i+5.5} -1M${i-3} 1.2l-1 3M${i+2} 1.4l1 3`,'none','#17101a',1.6)+P(`M${i-5} 5q5 2 10 0`,'none','#5a4a66',1);
+ return s+P(`M-4 ${mouthY}Q0 ${mouthY-2.5} 4 ${mouthY}Q3 ${mouthY+5} 0 ${mouthY+5}Q-3 ${mouthY+5} -4 ${mouthY}Z`,'#2a0a0e','#1a0608',1)+P(`M2 ${mouthY+3}q3 5 1 13q-1 4 1 6q-5 -2 -4 -7Z`,'#7d0d14','none',0)}
 const hasScar=(a,k)=>(a.scars||faceOf(a).scars||[]).includes(k);
 // Permanent scars. `side` keeps a scar on the same side of the face when the body is mirrored.
 function faceScars(a,side,gap){let s='';const line=(d,st)=>P(d,'none','#b4554c',1.7)+P(st,'none','#8c3a36',.8),x=9*gap*side;
@@ -151,6 +161,7 @@ export function head(a,r,{back=false}={}){
  for(const i of [-1,1]){const x=f(i*9*D.gap),y=-1,ew=Math.min(1.12,Math.max(.86,D.eye)),inner=f(x-i*5.4*ew),outer=f(x+i*6*ew),top=f(y-open*.62),bot=f(y+open*.42),tilt=f(-i*K.tilt*2);
   const by=y-open*.62-(fem?5:4),bi=f(by+(angry?3.6:ex==='tears'||ex==='tired'?-2.4:wide?-2:.8)),bo=f(by+(angry?-2.2:ex==='tears'?1.6:wide?-2:.2));
   s+=P(`M${f(x-i*6)} ${bi}Q${x} ${f(by-2)} ${f(x+i*7.5)} ${f(+bo+.6)}Q${x} ${f(by-2+(soft?.9*D.brow:K.brow*1.9))} ${f(x-i*6)} ${f(+bi+(soft?D.brow:K.brow*1.8))}Z`,elder?'#e9e9ee':mix(hair,'#000000',.2),'none',0,soft?'opacity=".85"':'');
+  if(a.dead)continue;
   s+=`<g transform="rotate(${tilt} ${x} ${y})">`;
   if(shut){s+=P(`M${inner} ${y}Q${x} ${f(y+3.4)} ${outer} ${f(y-.6)}`,'none','#120c14',1.9)+'</g>';continue}
   s+=P(`M${inner} ${f(y+.6)}Q${x} ${top} ${outer} ${f(y-1.2)}Q${f(x+i*3.6)} ${bot} ${x} ${bot}Q${f(x-i*3.8)} ${bot} ${inner} ${f(y+.6)}Z`,'#fbf7f2','none',0);
@@ -163,8 +174,9 @@ export function head(a,r,{back=false}={}){
  }
  s+=`<g transform="translate(0 6) scale(${D.nose}) translate(0 -6)">`+(soft?P('M1.2 7.2q1.2 1.5 -1.2 2.2','none','#9a5a54',1):P('M1.6 1L3.2 8.6Q2 10.4 -.4 9.8','none','#8a4e4c',1)+(D.nose>1.12?P('M-3.4 9.6q1.6 1.8 3.4 .6q1.8 1.2 3.4 -.6','none','#8a4e4c',.8):''))+'</g>';
  s+=`<g transform="translate(0 15.5) scale(${D.mouth} 1) translate(0 -15.5)">`;
- const m=ex==='tears'?'grit':ex;
- if(m==='shout')s+=P('M-4.5 13.6Q0 12.6 4.5 13.6Q3.5 19.4 0 19.6Q-3.5 19.4 -4.5 13.6Z','#4a1a1e','#2a1015',.9)+P('M-3.6 13.9Q0 13.2 3.6 13.9L3 15.2H-3Z','#f6f1e8','none',0);
+ const m=a.dead?'dead':ex==='tears'?'grit':ex;
+ if(m==='dead')s+=deadFace(a,[f(-9*D.gap),f(9*D.gap)],15);
+ else if(m==='shout')s+=P('M-4.5 13.6Q0 12.6 4.5 13.6Q3.5 19.4 0 19.6Q-3.5 19.4 -4.5 13.6Z','#4a1a1e','#2a1015',.9)+P('M-3.6 13.9Q0 13.2 3.6 13.9L3 15.2H-3Z','#f6f1e8','none',0);
  else if(m==='grit')s+=P('M-5 14.4Q0 13.4 5 14.4L3.8 17Q0 18 -3.8 17Z','#f3eee3','#2a1015',.9);
  else if(m==='shocked')s+=P('M-1.8 15q1.8 -1.8 3.6 0q0 3.4 -1.8 3.4t-1.8 -3.4Z','#4a1a1e','#2a1015',.9);
  else{const curve=m==='smirk'?'M-4.5 15.8Q1 16.8 5.5 13.6':m==='angry'?'M-4.5 16.6Q0 14 4.5 16.6':'M-4.4 15Q0 16.6 4.4 15';
@@ -211,7 +223,8 @@ export function sideHead(a,r){const D=faceOf(a),skin=skinOf(a),hair=a.shape==='s
  s+=P('M-4 -2q-7 -4 -7 4q1 7 7 6',skin,'#5a3436',.9);
  const bi=mad?-9:wide?-14:heavy?-11:-10.5,bo=mad?-6:wide?-14:ex==='tears'?-12:-10;
  s+=P(`M7 ${bi}Q13 ${Math.min(bi,bo)-2} 19 ${bo}`,'none',elder?'#e9e9ee':mix(hair,'#000000',.2),fem?1.3:brute?3.6:2.2);
- if(shut)s+=P('M9 -2Q14 1.5 19 -2.5','none','#120c14',1.8);
+ if(a.dead)s+=P('M8 -1Q13 2 19 -2M11 1l-1 3M15 1l1 3','none','#17101a',1.6)+P('M18 17q2 7 -2 14','none','#7d0d14',2.6);
+ else if(shut)s+=P('M9 -2Q14 1.5 19 -2.5','none','#120c14',1.8);
  else{const h=(fem?8:6)*(wide?1.3:mad?.8:heavy?.7:1)*D.eye;s+=P(`M9 -1.5Q14 ${f(-2-h*.7)} 18.6 -3.6Q18 ${f(h*.3-2)} 14 ${f(h*.4-2)}Q10.5 0 9 -1.5Z`,'#fbf7f2','none',0)+`<ellipse cx="15.4" cy="-2.6" rx="2.1" ry="${f(Math.min(3.3,h*.44))}" fill="${elder?'#c0392f':a.eyes||'#5b3524'}"/><ellipse cx="15.8" cy="-2.9" rx="1.1" ry="${f(Math.min(2,h*.28))}" fill="#0c0708"/><circle cx="14.8" cy="-3.8" r=".8" fill="#fff"/>`+P(`M8 -2.4Q13 ${f(-2-h*.82)} 19.2 -3.8L18 -2.6Q13 ${f(-2-h*.5)} 8 -2.4Z`,'#150d12','#150d12',.8)}
  if(fem)s+='<ellipse cx="12" cy="8" rx="4.5" ry="2.6" fill="#e8717c" opacity=".28"/>';
  if(ex==='tears')s+=P('M15 1q-1 9 -5 14q-1 4 1 8','none','#dff2ff',1.8,'opacity=".9"');
@@ -251,6 +264,18 @@ const SIDEWAYS=['Walk','Walk step','Run','Sprint','Bow','Look back','Kneel','Cro
 export function headPoint(a){const R=RIG[a.pose]||RIG.Stand,kid=a.age==='child',base=+a.scale||1,k=base*(kid?.64:1),turn=a.facing==='left'?-1:1,y=(+a.y||380)+(kid?base*.36*170:0),x=+a.x||360;
  if(R.down&&a.shot!=='close')return{x:x-106*k*turn,y:y+152*k,r:30*k};
  return{x,y:y+((R.drop||0)-66)*k,r:30*k}}
+const dots=(x,y,w,h,n,r)=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${f(x+(r()-.5)*w)}" cy="${f(y+(r()-.5)*h)}" r="${f(.8+r()*r()*4.5)}" fill="${r()<.5?'#7a0b12':'#a3121a'}"/>`;return s};
+const stump=(x,y,r)=>P(`M${x-12} ${y}q4 -9 12 -7q10 -3 12 7q-2 8 -12 8t-12 -8Z`,'#8e0f16','#2a0306',1.6)+`<ellipse cx="${x}" cy="${y-1}" rx="4" ry="3" fill="#e9d8c8"/>`+P(`M${x-9} ${y+5}q-2 10 1 16q2 -8 3 -12ZM${x+6} ${y+6}q3 12 -1 22q-2 -12 -3 -18Z`,'#8e0f16','none',0)+dots(x,y,50,34,14,r);
+function gore(a,up,r){const w=a.dead.wound,at=(x,y)=>up([x,y]).join(' ');let s='';
+ if(w==='slash'){s+=P(`M${at(-20,-36)}Q${at(2,-12)} ${at(22,26)}Q${at(-4,-2)} ${at(-20,-36)}Z`,'#8e0f16','#2a0306',1.4)+P(`M${at(-15,-28)}L${at(15,16)}`,'none','#d8414a',1.6)+P(`M${at(12,14)}q4 14 -3 30`,'none','#7a0b12',5)}
+ else if(w==='stab'){const p=up([-6,-14]);s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="11" ry="9" fill="#5c060c"/>`+P(`M${p[0]-3} ${p[1]+4}q-8 22 2 44q5 -20 9 -40Z`,'#8e0f16','none',0)+`<g transform="translate(${p[0]} ${p[1]}) rotate(34)">`+P('M-3 -74L3 -74 2 0 -2 0Z','#c4ccd6','#14161c',1.2)+P('M-11 -76h22v-6h-22ZM-3 -82h6v-22h-6Z','#3a2326','#0b0508',1.2)+'</g>'}
+ else if(w==='arm'){const p=up([a.lostArm==='L'?-23:23,-28]);s+=stump(p[0],p[1],r)+limb([[p[0]+(a.lostArm==='L'?-26:26),p[1]+22],[p[0]+(a.lostArm==='L'?-52:52),p[1]+50]],[19,11],a.cloth,'#0b0e16')+hand([p[0]+(a.lostArm==='L'?-52:52),p[1]+50],[p[0],p[1]],skinOf(a),true)}
+ else if(w==='crushed'){const p=up([4,-6]);s+=P(`M${p[0]-20} ${p[1]-8}l12 4 -4 -14 14 10 8 -12 2 16 14 -2 -12 10 8 14 -16 -6 -8 12 -4 -16 -14 2 10 -8Z`,'#7a0b12','#2a0306',1.2)}
+ const c=up([0,0]);return s+dots(c[0],c[1],70,120,34,r)}
+// Blood spreading on the ground under a body.
+function pool(x,y,w,h,r){let d='';for(let i=0;i<16;i++){const t=i/16*Math.PI*2,k=.7+r()*.55;d+=(i?'L':'M')+f(x+Math.cos(t)*w*k)+' '+f(y+Math.sin(t)*h*k)}return P(d+'Z','#5e060c','#2a0306',1.2,'opacity=".92"')+`<ellipse cx="${f(x-w*.2)}" cy="${f(y-h*.2)}" rx="${f(w*.3)}" ry="${f(h*.18)}" fill="#c0303a" opacity=".45"/>`+dots(x,y,w*2.4,h*2,9,r)}
+// A head raised on a pike.
+function pike(a,r){const s=+a.scale||1.4;return `<g transform="translate(${+a.x||360} ${+a.y||400}) scale(${s})">`+pool(0,150,38,9,r)+P('M-4 20L4 20 5 150 -5 150Z','#4a3524','#120a05',1.6)+P('M-14 152l10 -12 4 10 6 -12 9 14Z','#3a342c','#0b0a08',1.2)+P('M-3 24q-3 30 1 52q3 -24 4 -40ZM3 30q4 20 0 36q-1 -18 -2 -26Z','#8e0f16','none',0)+stump(0,22,r)+`<g transform="rotate(${f(-9+r()*18)}) scale(${a.facing==='left'?-1:1} 1)">`+head({...a,wounded:false},r)+'</g>'+P('M0 -30L0 -52M-4 -44L0 -54 4 -44','none','#2a2016',4)+'</g>'}
 // The shadow master: a human outline of purple ki with no features but red eyes, chin lifted, face empty.
 function spirit(a,era,r){const body=figure({...a,shape:'hero',hairStyle:'long',weapon:'none',aura:0,wounded:false,scarf:null,art:null},era,r)
   .replace(/<g data-head="1"[\s\S]*?<!--head-->/,'<!--face-->').replace(/<ellipse[^>]*\/>/g,'').replace(/fill="#[0-9a-f]{3,6}"/gi,'fill="#5b2a96"').replace(/stroke="#[0-9a-f]{3,6}"/gi,'stroke="#5b2a96"').replace(/opacity="[.\d]+"/g,'opacity="0"');
@@ -258,18 +283,21 @@ function spirit(a,era,r){const body=figure({...a,shape:'hero',hairStyle:'long',w
  const head=`<g transform="translate(0 ${(RIG[a.pose]||RIG.Stand).drop-66}) rotate(-9) scale(.95 .9)">`+P('M-19 -12C-19 -38 19 -38 19 -12C19.5 2 12 16 0 24C-12 16 -19.5 2 -19 -12Z','#5b2a96','none',0)+P('M-20 -20C-32 4 -24 30 -34 52C-18 46 -14 30 -12 14L12 14C14 30 18 46 34 52C24 30 32 4 20 -20Z','#5b2a96','none',0)+`<g transform="translate(0 -3)">`+eye(-1)+eye(1)+'</g></g>';
  return body.replace('<!--face-->',head).replace(/^<g /,'<g data-spirit="1" opacity=".9" ')}
 export function figure(a,era,r){
+ if(a.pike)return pike(a,r);
  if(a.shape==='spirit')return spirit(a,era,r);
  const R=RIG[a.pose]||RIG.Stand,kid=a.age==='child',cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=skinOf(a),D=faceOf(a),back=a.view==='back';
  const scale=(+a.scale||1)*(kid?.64:1),feet=kid?(+a.scale||1)*.36*170:0,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
  const ancient=era==='ancient'||era==='medieval';
  // Each body has its own height and bulk; the feet stay on the ground.
  const tall=a.shot==='close'?1:D.tall,wide=(a.shape==='female'?.88:a.shape==='brute'?1.12:1)*(a.shot==='close'?1:D.bulk);
- let out=`<g transform="translate(${+a.x||360} ${f((+a.y||380)+feet-160*scale*(tall-1))}) scale(${f(scale*turn*wide*1000)/1000} ${f(scale*tall*1000)/1000})${R.rot?` rotate(${R.rot} 0 40)`:''}${R.down&&a.shot!=='close'?' translate(0 112) rotate(-90 0 40)':''}">`;
+ // Blood lies flat on the ground, so it is drawn before (and outside) the fallen body's rotation.
+ const blood=a.dead&&a.shot!=='close'?`<g transform="translate(${+a.x||360} ${(+a.y||380)}) scale(${scale})">`+pool(R.down?6:24,R.down?168:162,R.down?98:62,R.down?16:12,r)+'</g>':'';
+ let out=blood+`<g transform="translate(${+a.x||360} ${f((+a.y||380)+feet-160*scale*(tall-1))}) scale(${f(scale*turn*wide*1000)/1000} ${f(scale*tall*1000)/1000})${R.rot?` rotate(${R.rot} 0 40)`:''}${R.down&&a.shot!=='close'?' translate(0 112) rotate(-90 0 40)':''}">`;
  if(a.art&&/^data:image\/png;base64,[\w+/=]+$/.test(a.art))return out+`<image href="${a.art}" x="-100" y="-110" width="200" height="290"/></g>`;
  const air=a.pose==='Jump'||a.pose==='Flying kick';
  // Ki aura for high ranks: soft flames rising round the body.
  if(a.aura>0&&!R.down){const c=a.auraColor||'#8b3fd0';for(let i=0;i<a.aura*7;i++){const x=f(-54+r()*108),y=f(40+r()*110),h=f(40+r()*46+a.aura*14);out+=P(`M${x} ${y}q-16 ${-h*.35} 0 ${-h*.62}q3 ${h*.2} 11 ${-h*.38}q2 ${h*.4} 6 ${h*.56}q-2 ${h*.34} -17 ${h*.44}Z`,c,'none',0,'opacity=".17"')}}
- if(a.shot!=='close'&&!R.down)out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#1a1c22" opacity="${air?.1:.16}"/>`+(air?'':`<ellipse cx="2" cy="163" rx="40" ry="5" fill="#101218" opacity=".3"/>`);
+ if(a.shot!=='close'&&!R.down&&!a.dead)out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#1a1c22" opacity="${air?.1:.16}"/>`+(air?'':`<ellipse cx="2" cy="163" rx="40" ry="5" fill="#101218" opacity=".3"/>`);
  const hipY=48+R.drop,lean=R.lean*Math.PI/180;
  // Profile: the shoulders and hips line up behind each other instead of facing the viewer.
  const side=!back&&(a.view==='side'||(a.view!=='front'&&SIDEWAYS.includes(a.pose)));
@@ -310,11 +338,15 @@ export function figure(a,era,r){
  const nk=up([0,-46]),hd=up([back?0:side?4:2,-66]);
  const nl=`M${nk[0]-12} ${nk[1]+4}Q${nk[0]-8} ${nk[1]-2} ${hd[0]-9} ${hd[1]+8}`,nr=`M${nk[0]+12} ${nk[1]+4}Q${nk[0]+8} ${nk[1]-2} ${hd[0]+9} ${hd[1]+8}`;
  out+=P(`${nl}L${hd[0]+9} ${hd[1]+8}Q${nk[0]+8} ${nk[1]-2} ${nk[0]+12} ${nk[1]+4}L${T(1,-30)}Z`,back?mix(skin,'#3a1a26',.2):skin,'none',0)+P(`M${hd[0]-9} ${hd[1]+8}L${hd[0]+9} ${hd[1]+8}L${hd[0]+8} ${hd[1]+23}Q${hd[0]} ${hd[1]+28} ${hd[0]-8} ${hd[1]+20}Z`,mix(skin,'#3a1a26',.35),'none',0,'opacity=".6"')+P(nl+nr,'none','#2a1a1e',1.3);
- out+=`<g data-head="1" transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2)+(a.gaze==='down'?20:0))}) scale(${f((a.pose==='Look back'?-.95:.95)*skull(a).w*(kid?1.36:1)*100)/100} ${kid?1.2:.9})">`+(side?sideHead(a,r):head(a,r,{back}))+'</g><!--head-->';
+ const cut=a.dead&&a.dead.wound==='beheaded';
+ if(cut)out+=stump(hd[0],hd[1]+16,r);
+ else out+=`<g data-head="1" transform="translate(${hd[0]} ${hd[1]}) rotate(${f((a.dead?(R.slump?52:faceOf(a).gap>1?34:-30):0)+R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2)+(a.gaze==='down'?20:0))}) scale(${f((a.pose==='Look back'?-.95:.95)*skull(a).w*(kid?1.36:1)*100)/100} ${kid?1.2:.9})">`+(side?sideHead(a,r):head(a,r,{back}))+'</g><!--head-->';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-46)}Q${T(0,-35)} ${T(15,-46)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp&&!back)out+=arm(sR,R.aR,false,palm);
  if(armed&&!R.down&&!a.armless&&a.lostArm!=='R'&&a.lostArm!=='both'){const drawn=a.weapon==='drawn',p=drawn?up([R.aR[1][0]+(side?-20:4),R.aR[1][1]]):up([side?-4:-16,34]);out+=weapon(p,drawn?(BLADE[a.pose]??62):-128,era,drawn,trim)}
+ if(a.dead)out+=gore(a,up,r);
+ if(cut)out+=`<g transform="translate(${f(hd[0]+46)} ${f(hd[1]-30)}) rotate(${f(40+r()*90)})">`+stump(0,24,r)+head({...a,wounded:false},r)+'</g>';
  if(a.wounded){out+=P(`M${T(-18,-24)}Q${T(-2,-12)} ${T(-8,4)}Q${T(-16,2)} ${T(-18,-24)}ZM${T(8,2)}q6 9 -2 18q-5 -8 2 -18Z`,'#6f0f15','none',0,'opacity=".8"');for(let i=0;i<30;i++){const p=up([-22+r()*44,-38+r()*82]);out+=`<circle cx="${p[0]}" cy="${p[1]}" r="${f(.5+r()*1.8)}" fill="#7a1117" opacity=".85"/>`}}
  return out+'</g>'}
 
