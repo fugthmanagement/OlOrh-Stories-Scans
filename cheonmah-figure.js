@@ -214,7 +214,7 @@ export function figure(a,era,r){
  if(a.art&&/^data:image\/png;base64,[\w+/=]+$/.test(a.art))return out+`<image href="${a.art}" x="-100" y="-110" width="200" height="290"/></g>`;
  const air=a.pose==='Jump'||a.pose==='Flying kick';
  // Ki aura for high ranks: soft flames rising round the body.
- if(a.aura>0){const c=a.auraColor||'#8b3fd0';for(let i=0;i<a.aura*7;i++){const x=f(-54+r()*108),y=f(40+r()*110),h=f(40+r()*46+a.aura*14);out+=P(`M${x} ${y}q-16 ${-h*.35} 0 ${-h*.62}q3 ${h*.2} 11 ${-h*.38}q2 ${h*.4} 6 ${h*.56}q-2 ${h*.34} -17 ${h*.44}Z`,c,'none',0,'opacity=".17"')}}
+ if(a.aura>0&&!R.down){const c=a.auraColor||'#8b3fd0';for(let i=0;i<a.aura*7;i++){const x=f(-54+r()*108),y=f(40+r()*110),h=f(40+r()*46+a.aura*14);out+=P(`M${x} ${y}q-16 ${-h*.35} 0 ${-h*.62}q3 ${h*.2} 11 ${-h*.38}q2 ${h*.4} 6 ${h*.56}q-2 ${h*.34} -17 ${h*.44}Z`,c,'none',0,'opacity=".17"')}}
  if(a.shot!=='close'&&!R.down)out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#1a1c22" opacity="${air?.1:.16}"/>`+(air?'':`<ellipse cx="2" cy="163" rx="40" ry="5" fill="#101218" opacity=".3"/>`);
  const hipY=48+R.drop,lean=R.lean*Math.PI/180;
  // Upper body rotates about the hips; arm joints are authored relative to an upright torso.

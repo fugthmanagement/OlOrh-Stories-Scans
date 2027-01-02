@@ -63,8 +63,8 @@ const SHOTS={
  ring:{goals:['ring'],cost:1,build:(b,s)=>({height:1060,actors:ring(b,s)})},
  tableau:{goals:['tableau'],cost:1,build:(b,s)=>({height:960,actors:stage(b,s,s.pair(b),2)})},
  tableauNear:{goals:['tableau'],cost:1.2,build:(b,s)=>({height:960,camera:{z:1.55,x:340,y:640,tilt:-4},actors:stage(b,s,s.pair(b),2)})},
- close:{goals:['face'],cost:1,build:(b,s)=>({height:900,breath:true,actors:[person(b.who,{x:360,y:s.kid(b.who)?640:900,scale:7.4,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
- eyesClose:{goals:['face'],cost:1.7,build:(b,s)=>({height:640,camera:{z:1.9,x:360,y:250,tilt:3},actors:[person(b.who,{x:360,y:s.kid(b.who)?420:720,scale:6.6,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
+ close:{goals:['face'],cost:1,build:(b,s)=>({height:900,breath:true,actors:[person(b.who,{x:360,y:s.kid(b.who)?300:900,scale:7.4,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
+ eyesClose:{goals:['face'],cost:1.7,build:(b,s)=>({height:640,camera:{z:1.9,x:360,y:250,tilt:3},actors:[person(b.who,{x:360,y:s.kid(b.who)?140:720,scale:6.6,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
  reply:{goals:['face'],cost:1.5,need:b=>b.other,build:(b,s)=>({height:1000,actors:[person(b.who,{x:465,y:520,scale:2.2,facing:'left',pose:'Stand',weapon:'none',...s.look(b.who),expression:b.mood}),person(b.other,{x:150,y:1010,scale:4.6,view:'back',shot:'close',weapon:'none',...s.look(b.other)})]})},
  two:{goals:['face'],cost:1.8,need:b=>b.other,build:(b,s)=>({height:900,actors:stage(b,s,[b.other,b.who],2.2)})},
  crowd:{goals:['crowd'],cost:1,build:(b,s)=>({height:880,actors:groupActor(person(b.who,{y:520,scale:2.4,pose:b.do?ACTIONS[b.do][0]:'Guard',expression:b.mood||'angry',...s.look(b.who),weapon:s.drawn.has(b.who)?'drawn':'none'}),b.count||6)})},
@@ -96,7 +96,7 @@ export function directChapter(story,number=1){
   const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
   if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
   const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
-  const look=w=>({...((page.armless||[]).includes(w)?{armless:true}:{}),...(CHILDREN.includes(w)?{age:'child'}:{}),...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(w==='spirit'||declared[w]?.type==='spirit'?{auraColor:'#8b3fd0'}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!(page.armless||[]).includes(w)&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
+  const look=w=>({...((page.armless||[]).includes(w)?{armless:true}:{}),...(CHILDREN.includes(w)?{age:'child'}:{}),...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(rank[w]?{auraColor:['jin','bo','mina','spirit','elder'].includes(w)?'#8b3fd0':['han','wol'].includes(w)?'#5fc4ff':'#c7303c'}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!(page.armless||[]).includes(w)&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
   let last;
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{

@@ -8,7 +8,20 @@
 - [x] 6. Demon master spirit: purple human silhouette, only red eyes, looking up
 - [x] 7. Import any novel JSON/text and auto-tag speakers, actions, posture, bubbles
 - [x] 8. New story: three orphans and the Heavenly Demon (story/cheonmah.txt + story JSON)
-- [ ] 9. Rendered checks, tests, notes for the next AI
+- [x] 9. Rendered checks, tests, notes for the next AI
+
+## Notes for the next AI
+- Push one patch at a time. Before each push: `node tools/content-manifest.mjs && node tools/workspace-manifest.mjs && npm test`, or CI fails and the app gets no update.
+- Check art by rendering it: `renderScene()` to SVG, then `rsvg-convert`. Browser test: `CHROMIUM_PATH=/usr/bin/google-chrome node tests/cheonmah-browser.cjs`.
+- Story: edit story/cheonmah.txt, then `node tools/build-cheonmah.mjs`.
+- Tags: `@rank name = Rank`, `name rank Rank`, `name (mood) to other: words`, `name (mood) thinks: words`, `shadow` = demon master, page flag `[armless name]` (built-in story only).
+
+## Still to improve (owner's goal: as close to Nano Machine as possible)
+- [ ] Art is still flat vector, not Nano Machine quality: cloth folds, hands, muscle shading, hair texture.
+- [ ] Three-quarter head turns and look-up/look-down angles from the owner's sketches (only front, side, back exist).
+- [ ] Side-view posture: spine curve and neck angle.
+- [ ] Auto-tagger: English rules only; names with no he/she clue default to "man" (fix in "Check or fix the tags"). Uploads show the first 60 pages.
+- [ ] Distinct adult Sheonma design once he grows up.
 
 # Pose and composition patch — 1.9 (2027-01-01)
 - [x] Reusable handoff/contact choreography: baby, key, small and large objects; paired roles, rich pose and camera formations; grip, forearm support/occlusion, directional departure. Generic source compiler recognizes explicit recipients without inventing cast.

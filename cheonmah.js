@@ -121,7 +121,7 @@ $('nv-generate').onclick=()=>{try{uploaded=null;const raw=$('nv-text').value.tri
  ready(true)}catch(err){ready(false);$('nv-report').textContent=err.message}};
 $('nv-read').onclick=()=>{try{const title=$('new-name').value.trim()||'My story',story=uploaded||parseStory($('nv-script').value,title);const parts=story.chapters.map((c,i)=>directChapter(story,i+1)),pages=parts.flatMap(p=>p.pages);open({...parts[0],pages:pages.slice(0,60)});showReader(project);if(pages.length>60)$('nv-report').textContent='Showing the first 60 of '+pages.length+' pages. Split long books into parts.'}catch(err){$('nv-report').textContent=err.message}};
 $('nv-script').oninput=()=>{uploaded=null;ready(true)};
-try{reading=await (await fetch('cheonmah-story.json?v=3')).json();$('chapter').replaceChildren(...reading.chapters.map((c,i)=>new Option('Chapter '+(i+1)+' · '+c.title,i+1)));$('chapter').onchange=e=>readChapter(+e.target.value)}catch{reading=null}
-try{first=published=validate(await readStoryJSON('cheonmah.json','?v=3'))}catch{first=published=directChapter(reading||parseStory('> The story could not load. Check your connection.','Cheon-Mah'),1)}
+try{reading=await (await fetch('cheonmah-story.json?v=4')).json();$('chapter').replaceChildren(...reading.chapters.map((c,i)=>new Option('Chapter '+(i+1)+' · '+c.title,i+1)));$('chapter').onchange=e=>readChapter(+e.target.value)}catch{reading=null}
+try{first=published=validate(await readStoryJSON('cheonmah.json','?v=4'))}catch{first=published=directChapter(reading||parseStory('> The story could not load. Check your connection.','Cheon-Mah'),1)}
 const wanted=Math.trunc(+new URLSearchParams(location.search).get('chapter'));if(reading&&wanted>1&&wanted<=reading.chapters.length)published=directChapter(reading,wanted);
 if(location.hash==='#create'){showStudio()}else showReader(published,false);
