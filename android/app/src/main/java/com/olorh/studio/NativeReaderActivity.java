@@ -4,6 +4,7 @@ import android.app.*;
 import android.os.*;
 import android.content.*;
 import android.content.pm.PackageInfo;
+import android.content.res.ColorStateList;
 import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -106,11 +107,26 @@ public final class NativeReaderActivity extends Activity {
         ink=Color.parseColor(light?"#17171C":"#F7F7F8");
         muted=Color.parseColor(light?"#66666F":"#A1A1AA");
         edge=Color.parseColor(light?"#E1E1E6":"#292930");
-        accent=themeColor|0xff000000;
+        accent=readableAccent(themeColor|0xff000000,bg);
         getWindow().setStatusBarColor(bg);getWindow().setNavigationBarColor(bg);
         getWindow().getDecorView().setSystemUiVisibility(light?(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR):0);
     }
+    private static double channel(int c){double s=c/255.0;return s<=.04045?s/12.92:Math.pow((s+.055)/1.055,2.4);}
+    private static double luminance(int c){return .2126*channel(Color.red(c))+.7152*channel(Color.green(c))+.0722*channel(Color.blue(c));}
+    private static double ratio(int a,int b){double x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+    private static int readableAccent(int color,int background){if(ratio(color,background)>=3)return color;int goal=luminance(background)>.5?Color.BLACK:Color.WHITE;for(int i=1;i<=10;i++){float a=i/10f;int n=Color.rgb(Math.round(Color.red(color)*(1-a)+Color.red(goal)*a),Math.round(Color.green(color)*(1-a)+Color.green(goal)*a),Math.round(Color.blue(color)*(1-a)+Color.blue(goal)*a));if(ratio(n,background)>=3)return n;}return goal;}
     private int contrast(int color){double r=Color.red(color)*.299+Color.green(color)*.587+Color.blue(color)*.114;return r>150?Color.BLACK:Color.WHITE;}
+    private ColorStateList checkedTint(int inactive,int active){return new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{android.R.attr.state_checked},new int[]{}},new int[]{muted,active,inactive});}
+    private Switch switchControl(){Switch control=new Switch(this);control.setThumbTintList(checkedTint(light?0xffa2a2aa:0xffa1a1aa,accent));control.setTrackTintList(checkedTint(edge,(accent&0xffffff)|0x66000000));return control;}
+    private RadioButton radioControl(){RadioButton control=new RadioButton(this);control.setButtonTintList(checkedTint(muted,accent));return control;}
+    private SeekBar seekControl(){SeekBar control=new SeekBar(this);control.setThumbTintList(ColorStateList.valueOf(accent));control.setProgressTintList(ColorStateList.valueOf(accent));control.setProgressBackgroundTintList(ColorStateList.valueOf(edge));return control;}
+    private void tintChoiceRows(ListView list){if(list==null)return;for(int i=0;i<list.getChildCount();i++){View v=list.getChildAt(i);if(v instanceof CheckedTextView)((CheckedTextView)v).setCheckMarkTintList(checkedTint(muted,accent));}}
+    private void tintDialog(AlertDialog d){for(int which:new int[]{AlertDialog.BUTTON_POSITIVE,AlertDialog.BUTTON_NEGATIVE,AlertDialog.BUTTON_NEUTRAL}){Button b=d.getButton(which);if(b!=null)b.setTextColor(accent);}ListView list=d.getListView();if(list!=null){list.post(()->tintChoiceRows(list));list.setOnScrollListener(new AbsListView.OnScrollListener(){public void onScrollStateChanged(AbsListView v,int state){}public void onScroll(AbsListView v,int first,int visible,int total){tintChoiceRows(list);}});}}
+    private final class AccentDialogBuilder extends AlertDialog.Builder{
+        AccentDialogBuilder(){super(NativeReaderActivity.this,light?android.R.style.Theme_Material_Light_Dialog_Alert:android.R.style.Theme_Material_Dialog_Alert);}
+        @Override public AlertDialog show(){AlertDialog d=create();d.setOnShowListener(x->tintDialog(d));d.show();return d;}
+    }
+    private AlertDialog.Builder dialog(){return new AccentDialogBuilder();}
     private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private LinearLayout col(){LinearLayout a=new LinearLayout(this);a.setOrientation(LinearLayout.VERTICAL);return a;}
     private LinearLayout row(){LinearLayout a=new LinearLayout(this);a.setOrientation(LinearLayout.HORIZONTAL);a.setGravity(Gravity.CENTER_VERTICAL);return a;}
@@ -316,7 +332,7 @@ public final class NativeReaderActivity extends Activity {
         section(p,"Description",null);String desc=s.optString("description");add(p,label(desc.isEmpty()?"An original OlOrh story.":desc,14,muted,false),15);
         section(p,"Chapters",cs.length()>7?()->{allChapters=!allChapters;showDetail(s);}:null);add(p,button("↓ Download chapters",false,()->selectDownloads(s)),8);
         List<JSONObject> ordered=new ArrayList<>();for(int i=0;i<cs.length();i++){JSONObject c=cs.optJSONObject(i);if(c!=null)ordered.add(c);}ordered.sort((a,b)->Double.compare(numberOf(b),numberOf(a)));
-        if(allChapters||ordered.size()<=7){if(allChapters)add(p,button("Show fewer chapters",false,()->{allChapters=false;showDetail(s);}),7);chapterGrid(p,s,ordered);}
+        if(allChapters||ordered.size()<=4){if(allChapters)add(p,button("Show fewer chapters",false,()->{allChapters=false;showDetail(s);}),7);chapterGrid(p,s,ordered);}
         else{add(p,label("Newest",12,muted,true),5);chapterGrid(p,s,new ArrayList<>(ordered.subList(0,4)));add(p,label("Start from the beginning",12,muted,true),5);List<JSONObject> oldest=new ArrayList<>(ordered.subList(Math.max(4,ordered.size()-3),ordered.size()));Collections.reverse(oldest);chapterGrid(p,s,oldest);}
         add(p,label("Tap a chapter to read; hold for download options.",11,muted,false),7);
         if(cs.length()==0)empty(p,"Coming soon","No chapters have been published for this story yet.");
@@ -329,11 +345,11 @@ public final class NativeReaderActivity extends Activity {
     private String compactStatus(String st,int progress){switch(st){case "BUNDLED":return "On device";case "DOWNLOADED":return "✓ Saved";case "QUEUED":return "Queued";case "DOWNLOADING":return progress+"%";case "FAILED":return "Retry";default:return "Online";}}
     private View compactChapter(JSONObject s,JSONObject c){LinearLayout cell=col();cell.setGravity(Gravity.CENTER);cell.setPadding(dp(3),dp(10),dp(3),dp(8));cell.setBackground(rounded(surface,edge,7));cell.setMinimumHeight(dp(61));
         TextView n=label("Ch "+c.optString("number",id(c)),13,ink,true);n.setGravity(Gravity.CENTER);cell.addView(n,new LinearLayout.LayoutParams(-1,-2));String st=store.chapterStatus(id(s),id(c));TextView status=label(compactStatus(st,store.progress(id(s),id(c))),10,available(st)?accent:muted,false);status.setGravity(Gravity.CENTER);status.setMaxLines(1);status.setEllipsize(TextUtils.TruncateAt.END);cell.addView(status,new LinearLayout.LayoutParams(-1,-2));compactStatusLabels.put(key(s,c),status);cell.setClickable(true);cell.setFocusable(true);cell.setContentDescription(chapterTitle(c)+", "+titleOfStatus(st)+", press and hold for chapter actions");cell.setOnClickListener(v->openReader(s,c));cell.setOnLongClickListener(v->{chapterActions(s,c);return true;});return cell;}
-    private void chapterActions(JSONObject s,JSONObject c){String st=store.chapterStatus(id(s),id(c));List<String> labels=new ArrayList<>();List<Runnable> actions=new ArrayList<>();labels.add("Read chapter");actions.add(()->openReader(s,c));if(canQueue(id(s),id(c),st)){labels.add(downloadLabel(id(s),id(c),st));actions.add(()->{store.queueDownload(id(s),id(c));toast("Chapter queued");refreshStatuses();});}if(available(st)){labels.add("Remove offline copy");actions.add(()->new AlertDialog.Builder(this).setTitle("Remove offline copy?").setNegativeButton("Keep",null).setPositiveButton("Remove",(d,x)->{store.deleteDownload(id(s),id(c));refreshStatuses();}).show());}new AlertDialog.Builder(this).setTitle(chapterTitle(c)).setItems(labels.toArray(new String[0]),(dialog,which)->actions.get(which).run()).show();}
+    private void chapterActions(JSONObject s,JSONObject c){String st=store.chapterStatus(id(s),id(c));List<String> labels=new ArrayList<>();List<Runnable> actions=new ArrayList<>();labels.add("Read chapter");actions.add(()->openReader(s,c));if(canQueue(id(s),id(c),st)){labels.add(downloadLabel(id(s),id(c),st));actions.add(()->{store.queueDownload(id(s),id(c));toast("Chapter queued");refreshStatuses();});}if(available(st)){labels.add("Remove offline copy");actions.add(()->dialog().setTitle("Remove offline copy?").setNegativeButton("Keep",null).setPositiveButton("Remove",(d,x)->{store.deleteDownload(id(s),id(c));refreshStatuses();}).show());}dialog().setTitle(chapterTitle(c)).setItems(labels.toArray(new String[0]),(dialog,which)->actions.get(which).run()).show();}
     private void selectDownloads(JSONObject s){
         JSONArray cs=array(s,"chapters");List<JSONObject> choices=new ArrayList<>();List<String> names=new ArrayList<>();for(int i=0;i<cs.length();i++){JSONObject c=cs.optJSONObject(i);if(c==null)continue;if(canQueue(id(s),id(c),store.chapterStatus(id(s),id(c)))){choices.add(c);names.add("Chapter "+c.optString("number",id(c))+"  ·  "+(c.optInt("pageCount",array(c,"pages").length()))+" pages");}}
         if(choices.isEmpty()){toast(store.isOnline()?"All chapters are saved or already queued.":"No new offline copies available. Enable online mode for remote chapters.");return;}boolean[] selected=new boolean[choices.size()];
-        new AlertDialog.Builder(this).setTitle("Download chapters").setMultiChoiceItems(names.toArray(new String[0]),selected,(d,i,checked)->selected[i]=checked).setNegativeButton("Cancel",null).setNeutralButton("All",(d,x)->queueAll(s)).setPositiveButton("Download selected",(d,x)->{int n=0;for(int i=0;i<selected.length;i++)if(selected[i]){store.queueDownload(id(s),id(choices.get(i)));n++;}toast(n>0?"Queued "+n+" chapters.":"No chapters selected.");refreshStatuses();}).show();
+        dialog().setTitle("Download chapters").setMultiChoiceItems(names.toArray(new String[0]),selected,(d,i,checked)->selected[i]=checked).setNegativeButton("Cancel",null).setNeutralButton("All",(d,x)->queueAll(s)).setPositiveButton("Download selected",(d,x)->{int n=0;for(int i=0;i<selected.length;i++)if(selected[i]){store.queueDownload(id(s),id(choices.get(i)));n++;}toast(n>0?"Queued "+n+" chapters.":"No chapters selected.");refreshStatuses();}).show();
     }
     private void queueAll(JSONObject s){
         JSONArray cs=array(s,"chapters");int n=0;for(int i=0;i<cs.length();i++){JSONObject c=cs.optJSONObject(i);if(c==null)continue;String st=store.chapterStatus(id(s),id(c));if(canQueue(id(s),id(c),st)){store.queueDownload(id(s),id(c));n++;}}toast(n>0?"Queued "+n+" chapters. You can keep reading.":"All available chapters are already on this device or queued.");refreshStatuses();
@@ -349,13 +365,13 @@ public final class NativeReaderActivity extends Activity {
         });downloadButtons.put(k,down);down.setEnabled(canQueue(id(s),id(c),st));
         pair(p,read,down);
         // Downloads shows actual saved chapter pages, not unrelated app controls.
-        if(downloadedTab){int n=c.optInt("pageCount",array(c,"pages").length());add(p,label((n>0?n+" illustrated pages":"Novel text")+" · available on this device",12,muted,false),5);if("DOWNLOADED".equals(st))add(p,button("Remove offline copy",false,()->new AlertDialog.Builder(this).setTitle("Remove downloaded chapter?").setMessage("Only the offline copy of this chapter will be removed. You can download it again later.").setNegativeButton("Keep",null).setPositiveButton("Remove",(d,x)->{store.deleteDownload(id(s),id(c));renderCurrent();}).show()),0);else if("BUNDLED".equals(st))add(p,label("Included with this installation",12,muted,false),0);}
+        if(downloadedTab){int n=c.optInt("pageCount",array(c,"pages").length());add(p,label((n>0?n+" illustrated pages":"Novel text")+" · available on this device",12,muted,false),5);if("DOWNLOADED".equals(st))add(p,button("Remove offline copy",false,()->dialog().setTitle("Remove downloaded chapter?").setMessage("Only the offline copy of this chapter will be removed. You can download it again later.").setNegativeButton("Keep",null).setPositiveButton("Remove",(d,x)->{store.deleteDownload(id(s),id(c));renderCurrent();}).show()),0);else if("BUNDLED".equals(st))add(p,label("Included with this installation",12,muted,false),0);}
         return p;
     }
     private void showDownloads(LinearLayout p){
         add(p,label("Chapters saved for reading offline",13,muted,false),8);
         downloadsSummary=label("",13,accent,true);add(p,downloadsSummary,8);prepareDownloadSnapshot();downloadsSignature=downloadSnapshot(downloadsSummary);
-        Switch filter=new Switch(this);filter.setText("Completed downloads only");filter.setTextColor(ink);filter.setChecked(completedOnly);filter.setOnCheckedChangeListener((b,v)->{completedOnly=v;showTab(DOWNLOADS);});add(p,filter,10);JSONArray ss=completedOnly?store.stories(true):array(store.catalog(),"stories");boolean any=false;
+        Switch filter=switchControl();filter.setText("Completed downloads only");filter.setTextColor(ink);filter.setChecked(completedOnly);filter.setOnCheckedChangeListener((b,v)->{completedOnly=v;showTab(DOWNLOADS);});add(p,filter,10);JSONArray ss=completedOnly?store.stories(true):array(store.catalog(),"stories");boolean any=false;
         for(int i=0;i<ss.length();i++){
             JSONObject s=ss.optJSONObject(i);if(s==null)continue;JSONArray cs=array(s,"chapters");boolean heading=false;
             for(int j=0;j<cs.length();j++){JSONObject c=cs.optJSONObject(j);if(c==null)continue;String st=store.chapterStatus(id(s),id(c));if(!completedOnly&&!available(st)&&!isActive(st)&&!"FAILED".equals(st))continue;
@@ -411,28 +427,28 @@ public final class NativeReaderActivity extends Activity {
         }
         if("reading".equals(accountPage)){
             LinearLayout reading=card();
-            Switch online=new Switch(this);online.setText("Online mode");online.setTextColor(ink);online.setChecked(store.isOnline());online.setOnCheckedChangeListener((b,v)->{store.setOnline(v);toast(v?"Online mode enabled":"Offline mode enabled");});add(reading,online,7);add(reading,label("Offline mode blocks new network requests. Included chapters and saved files remain readable.",13,muted,false),13);
-            Switch novel=new Switch(this);novel.setText("Prefer novel text");novel.setTextColor(ink);novel.setChecked(preferNovel);novel.setOnCheckedChangeListener((b,v)->{preferNovel=v;readerNovel=v;prefs.edit().putBoolean("novel",v).apply();});add(reading,novel,12);
+            Switch online=switchControl();online.setText("Online mode");online.setTextColor(ink);online.setChecked(store.isOnline());online.setOnCheckedChangeListener((b,v)->{store.setOnline(v);toast(v?"Online mode enabled":"Offline mode enabled");});add(reading,online,7);add(reading,label("Offline mode blocks new network requests. Included chapters and saved files remain readable.",13,muted,false),13);
+            Switch novel=switchControl();novel.setText("Prefer novel text");novel.setTextColor(ink);novel.setChecked(preferNovel);novel.setOnCheckedChangeListener((b,v)->{preferNovel=v;readerNovel=v;prefs.edit().putBoolean("novel",v).apply();});add(reading,novel,12);
             TextView size=label("Novel text size · "+Math.round(novelScale*100)+"%",14,ink,true);add(reading,size,3);
-            SeekBar scale=new SeekBar(this);scale.setMax(8);scale.setProgress(Math.round((novelScale-.8f)*10));scale.setContentDescription("Novel text size");scale.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onStartTrackingTouch(SeekBar x){}public void onStopTrackingTouch(SeekBar x){prefs.edit().putFloat("fontScale",novelScale).apply();}public void onProgressChanged(SeekBar x,int n,boolean user){novelScale=.8f+n*.1f;size.setText("Novel text size · "+Math.round(novelScale*100)+"%");}});add(reading,scale,0);add(p,reading,12);return;
+            SeekBar scale=seekControl();scale.setMax(8);scale.setProgress(Math.round((novelScale-.8f)*10));scale.setContentDescription("Novel text size");scale.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onStartTrackingTouch(SeekBar x){}public void onStopTrackingTouch(SeekBar x){prefs.edit().putFloat("fontScale",novelScale).apply();}public void onProgressChanged(SeekBar x,int n,boolean user){novelScale=.8f+n*.1f;size.setText("Novel text size · "+Math.round(novelScale*100)+"%");}});add(reading,scale,0);add(p,reading,12);return;
         }
         if("appearance".equals(accountPage)){
-            section(p,"Reader theme",null);LinearLayout block=card();Switch theme=new Switch(this);theme.setText("Light appearance");theme.setTextColor(ink);theme.setChecked(light);theme.setOnCheckedChangeListener((b,v)->{light=v;prefs.edit().putBoolean("light",v).apply();retheme();});add(block,theme,12);
+            section(p,"Reader theme",null);LinearLayout block=card();Switch theme=switchControl();theme.setText("Light appearance");theme.setTextColor(ink);theme.setChecked(light);theme.setOnCheckedChangeListener((b,v)->{light=v;prefs.edit().putBoolean("light",v).apply();retheme();});add(block,theme,12);
             add(block,label("Accent color",16,ink,true),8);
             int[] colors={0xffe1264c,0xfff97316,0xffe8b741,0xff2ba87e,0xff3585d2,0xff9666d7};String[] names={"Crimson","Orange","Gold","Emerald","Blue","Violet"};
             LinearLayout swatches=row();for(int i=0;i<colors.length;i++){final int value=colors[i];TextView b=label(themeColor==value?"✓":"",19,contrast(value),true);b.setGravity(Gravity.CENTER);b.setBackground(rounded(value,themeColor==value?ink:0,40));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(42),1);if(i<colors.length-1)lp.rightMargin=dp(6);swatches.addView(b,lp);b.setContentDescription(names[i]+" accent");b.setFocusable(true);b.setClickable(true);b.setOnClickListener(v->setThemeColor(value));}add(block,swatches,14);
             add(block,button("Custom hex color",false,this::customColor),8);add(block,button("Reset to crimson",false,()->setThemeColor(0xffe1264c)),0);add(p,block,12);return;
         }
         if("updates".equals(accountPage)){
-            LinearLayout app=card();add(app,label("Update source",18,ink,true),7);RadioButton gh=new RadioButton(this);gh.setText("GitHub only");gh.setTextColor(ink);gh.setChecked(true);gh.setClickable(false);add(app,gh,8);add(app,label("Catalog and APK updates use verified releases from the OlOrh GitHub repository. No alternate update service is configured.",13,muted,false),13);
-            Switch online=new Switch(this);online.setText("Online mode");online.setTextColor(ink);online.setChecked(store.isOnline());online.setOnCheckedChangeListener((b,v)->store.setOnline(v));add(app,online,9);
+            LinearLayout app=card();add(app,label("Update source",18,ink,true),7);RadioButton gh=radioControl();gh.setText("GitHub only");gh.setTextColor(ink);gh.setChecked(true);gh.setClickable(false);add(app,gh,8);add(app,label("Catalog and APK updates use verified releases from the OlOrh GitHub repository. No alternate update service is configured.",13,muted,false),13);
+            Switch online=switchControl();online.setText("Online mode");online.setTextColor(ink);online.setChecked(store.isOnline());online.setOnCheckedChangeListener((b,v)->store.setOnline(v));add(app,online,9);
             add(app,label("Installed app · "+installedVersion(),13,muted,false),7);catalogStatus=label(feedMessage(),13,muted,false);add(app,catalogStatus,8);add(app,button("Check catalog updates",false,()->{if(!store.isOnline()){toast("Switch online to check for catalog updates.");return;}store.queueFeedRefresh();toast("Checking story catalog in the background.");}),8);add(app,button("Check APK update",true,this::checkApk),8);add(app,label("APK updates are separate from story downloads. Android verifies the app's signature before installation.",12,muted,false),0);add(p,app,12);return;
         }
         LinearLayout create=card();add(create,label("Advanced Create",20,ink,true),7);add(create,label("The existing illustration and story editing workspace remains available. This optional compatibility editor uses the legacy web activity; the reader and all five main tabs are native Android.",13,muted,false),12);add(create,button("Open Advanced Create",true,()->startActivity(new Intent(this,MainActivity.class).putExtra("advanced_create",true))),0);add(p,create,10);
     }
     private void retheme(){palette();buildShell();showTab(SETTINGS);}
     private void setThemeColor(int value){themeColor=value|0xff000000;prefs.edit().putInt("accentColor",themeColor).apply();retheme();}
-    private void customColor(){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("#E1264C");input.setText(String.format(Locale.ROOT,"#%06X",themeColor&0xffffff));AlertDialog d=new AlertDialog.Builder(this).setTitle("Custom accent color").setView(input).setNegativeButton("Cancel",null).setPositiveButton("Apply",null).create();d.setOnShowListener(x->d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{String value=input.getText().toString().trim();if(!value.matches("#?[0-9a-fA-F]{6}")){input.setError("Use six hexadecimal digits, e.g. #E1264C");return;}int color=Color.parseColor(value.startsWith("#")?value:"#"+value);d.dismiss();setThemeColor(color);}));d.show();}
+    private void customColor(){EditText input=new EditText(this);input.setSingleLine(true);input.setHint("#E1264C");input.setText(String.format(Locale.ROOT,"#%06X",themeColor&0xffffff));AlertDialog d=dialog().setTitle("Custom accent color").setView(input).setNegativeButton("Cancel",null).setPositiveButton("Apply",null).create();d.setOnShowListener(x->{tintDialog(d);d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{String value=input.getText().toString().trim();if(!value.matches("#?[0-9a-fA-F]{6}")){input.setError("Use six hexadecimal digits, e.g. #E1264C");return;}int color=Color.parseColor(value.startsWith("#")?value:"#"+value);d.dismiss();setThemeColor(color);});});d.show();}
     private String installedVersion(){try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "Unknown";}}
     private void checkApk(){
         if(!store.isOnline()){toast("Switch online to check for an APK update.");return;}
@@ -443,7 +459,7 @@ public final class NativeReaderActivity extends Activity {
             GitHubApkUpdate.Update candidate=GitHubApkUpdate.check();
             boolean newer=candidate.versionCode>version,same=candidate.sameSigner(MainActivity.installedCertificate(installed));
             runOnUiThread(()->{checkingUpdate=false;if(dead||isFinishing())return;
-                AlertDialog.Builder d=new AlertDialog.Builder(this).setTitle(newer?"APK update available":"Already up to date").setMessage(newer?"Version "+candidate.versionName+" is published. "+(same?"Signing certificate matches this installation.":"Signing certificate is different or could not be confirmed; export and back up your data before replacement."):"You're on the latest published app.").setNegativeButton("Close",null);
+                AlertDialog.Builder d=dialog().setTitle(newer?"APK update available":"Already up to date").setMessage(newer?"Version "+candidate.versionName+" is published. "+(same?"Signing certificate matches this installation.":"Signing certificate is different or could not be confirmed; export and back up your data before replacement."):"You're on the latest published app.").setNegativeButton("Close",null);
                 if(newer)d.setPositiveButton("Open verified release",(x,y)->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(candidate.releaseUrl))));d.show();
             });
         }catch(Exception e){runOnUiThread(()->{checkingUpdate=false;if(!dead)toast("Update check unavailable. Your current app and downloads are unchanged.");});}});
@@ -452,7 +468,7 @@ public final class NativeReaderActivity extends Activity {
     private void openReader(JSONObject s,JSONObject c){
         String st=store.chapterStatus(id(s),id(c));
         if(store.canRead(id(s),id(c))){showReader(s,c);return;}
-        AlertDialog.Builder d=new AlertDialog.Builder(this).setTitle(chapterTitle(c)).setMessage("QUEUED".equals(st)||"DOWNLOADING".equals(st)?"This chapter is downloading. You can keep reading other chapters.":store.isOnline()?"Download this chapter once and read it even offline.":"This chapter is not on your device. Switch online to download it.").setNegativeButton("Close",null);
+        AlertDialog.Builder d=dialog().setTitle(chapterTitle(c)).setMessage("QUEUED".equals(st)||"DOWNLOADING".equals(st)?"This chapter is downloading. You can keep reading other chapters.":store.isOnline()?"Download this chapter once and read it even offline.":"This chapter is not on your device. Switch online to download it.").setNegativeButton("Close",null);
         if(store.isOnline()&&!"QUEUED".equals(st)&&!"DOWNLOADING".equals(st))d.setPositiveButton("Download",(dialog,which)->{store.queueDownload(id(s),id(c));toast("Download queued. You can keep browsing.");refreshStatuses();});
         else if(!store.isOnline())d.setPositiveButton("Go online",(dialog,which)->{store.setOnline(true);renderCurrent();});
         d.show();
