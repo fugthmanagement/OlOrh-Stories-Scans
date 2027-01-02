@@ -35,7 +35,7 @@ export const RIG={
  'Dive strike':pose([[-48,-52],[-72,-70]],[[48,-6],[78,14]],[[-48,62],[-88,60]],[[46,84],[34,128]],{lean:38,drop:-16}),
  Launched:pose([[-44,-44],[-66,-22]],[[30,-58],[58,-72]],[[-6,92],[30,120]],[[46,60],[86,80]],{lean:-52,drop:-8,rot:-24}),
  Lying:pose([[-30,4],[-30,34]],[[30,0],[8,24]],[[-12,104],[-16,160]],[[16,104],[12,160]],{down:true}),
- Sit:pose([[-30,16],[-6,44]],[[30,14],[12,46]],[[-44,116],[12,138]],[[50,108],[4,150]],{drop:62,lean:4}),
+ Sit:pose([[-36,6],[-7,40]],[[36,6],[7,40]],[[-66,144],[18,154]],[[66,144],[-18,157]],{drop:64,lotus:true}),
  'Arms crossed':pose([[-27,10],[14,2]],[[27,14],[-14,8]],[[-19,104],[-30,160]],[[17,103],[20,160]],{lean:-5}),
  'Look back':pose([[-24,4],[-22,38]],[[28,2],[34,34]],[[-18,104],[-28,158]],[[16,104],[22,160]],{lean:-3})
 };
@@ -63,6 +63,15 @@ export function footAngle(k,a){const shin=Math.atan2(a[1]-k[1],a[0]-k[0])*180/Ma
  const raw=shin-90+40;return{angle:((raw+540)%360)-180,flip:false}}
 function boot(k,a,color,trim,outward=false){const {angle,flip}=footAngle(k,a),mirror=flip||(outward&&a[1]>=148&&a[0]<-8);
  return `<g transform="translate(${a[0]} ${a[1]}) rotate(${f(angle)})${mirror?' scale(-1 1)':''}">`+P('M-7 -15Q0 -18 7 -15L9 -4Q14 -1 19 1Q23 4 21 6L-6 7Q-10 3 -8 -5Z',color,'#06080e',1.5)+P('M-7 -10Q0 -8 8 -11','none',trim,1.6)+'</g>'}
+
+// Cross-legged seat: knees rest wide on the floor, shins cross in front, one bare sole turned up on each thigh.
+function lotusLegs(cloth,trim,line,skin,boots){const dark=mix(cloth,'#000000',.22),foot=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s} 1) rotate(-10)">`+P('M-14 -3Q-6 -9 6 -7Q16 -5 17 0Q14 6 2 6Q-10 7 -14 -3Z',boots,'#06080e',1.4)+P('M-9 -1Q0 2 11 -1','none',trim,1.2)+'</g>';
+ return P('M-20 98Q-50 112 -74 136Q-86 156 -62 164Q-30 168 0 162Q30 168 62 164Q86 156 74 136Q50 112 20 98Z',dark,line,1.6)
+ +P('M62 164Q30 166 -30 150Q-38 140 -24 136Q20 140 70 138Q84 154 62 164Z',dark,line,1.6)
+ +P('M-62 164Q-30 166 30 150Q38 140 24 136Q-20 140 -70 138Q-84 154 -62 164Z',cloth,line,1.6)
+ +foot(25,144,1)+foot(-25,147,-1)
+ +P('M-18 102Q-28 122 -58 146M18 102Q28 122 58 146M-6 110Q-2 128 -12 138M8 112Q6 128 14 136','none','#05070d',1.2,'opacity=".6"')
+ +P('M-74 137Q-52 133 -28 146M74 137Q52 133 28 146','none',trim,1.8)}
 
 // Tapered hair lock: root, curve control, tip.
 const lock=(x,y,cx,cy,tx,ty,w,fill,line='#05070d')=>P(`M${f(x-w)} ${f(y)}Q${f(cx-w*.7)} ${f(cy)} ${f(tx)} ${f(ty)}Q${f(cx+w*.7)} ${f(cy+2)} ${f(x+w)} ${f(y)}Z`,fill,line,.7);
@@ -210,10 +219,12 @@ export function figure(a,era,r){
  const leg=(h,[k,an],far)=>{const c=far?mix(pants,'#000000',.25):pants;return limb([h,k,an],[24,17,15],c,line)+P(`M${f(k[0]+(an[0]-k[0])*.48-8)} ${f(k[1]+(an[1]-k[1])*.48)}l16 2M${f(k[0]+(an[0]-k[0])*.62-7)} ${f(k[1]+(an[1]-k[1])*.62)}l14 3`,'none',trim,1.8,'opacity=".75"')+(R.lotus?'':boot(k,an,boots,trim,!SIDEWAYS.includes(a.pose)))};
  const arm=(sh,[e,h],far,open)=>{const E=up(e),H=up(h),c=far?mix(cloth,'#000000',.24):cloth,fore=[f(E[0]+(H[0]-E[0])*.55),f(E[1]+(H[1]-E[1])*.55)];if(a.build==='muscular'){const sk=far?mix(skin,'#3a1a26',.28):skin,bulge=P(`M${f(sh[0]*.55+E[0]*.45-4)} ${f(sh[1]*.55+E[1]*.45-9)}q11 9 1 20M${f(E[0]-3)} ${f(E[1]+6)}q7 8 3 17`,'none',mix(skin,'#3a1a26',.55),1.6);return limb([sh,E,H],[31,21,11],sk,line)+bulge+limb([fore,H],[15,12],'#1b1c27','#05070d')+hand(H,E,sk,open)}return limb([sh,E,H],[19,15,9],c,line)+limb([fore,H],[12,10],'#1b1c27','#05070d')+hand(H,E,skin,open)};
  const palm=a.pose==='Palm strike',armed=a.weapon==='drawn'||a.weapon==='sheathed';
- out+=arm(sL,R.aL,true,false)+leg(hL,R.lL,true)+leg(hR,R.lR,false);
+ out+=arm(sL,R.aL,true,false);
+ if(!R.lotus)out+=leg(hL,R.lL,true)+leg(hR,R.lR,false);
  // robe skirt panels follow the thighs so the legs stay readable
  const panel=(h,k,dir,fill)=>{const t=ancient?.86:.42,x=h[0]+(k[0]-h[0])*t,y=h[1]+(k[1]-h[1])*t;return P(`M${h[0]-10} ${h[1]-7}L${h[0]+10} ${h[1]-7}Q${f(x+16)} ${f((h[1]+y)/2)} ${f(x+dir*19)} ${f(y+6)}L${f(x+dir*4)} ${f(y-1)} ${f(x-dir*10)} ${f(y+9)}Q${f(x-15)} ${f((h[1]+y)/2)} ${h[0]-10} ${h[1]-7}Z`,fill,'none',0)+P(`M${h[0]+10} ${h[1]}Q${f(x+16)} ${f((h[1]+y)/2)} ${f(x+dir*19)} ${f(y+6)}M${h[0]-10} ${h[1]}Q${f(x-15)} ${f((h[1]+y)/2)} ${f(x-dir*10)} ${f(y+9)}`,'none',line,1.5)+P(`M${h[0]} ${h[1]}Q${f((h[0]+x)/2+3)} ${f((h[1]+y)/2)} ${f(x+dir*5)} ${f(y)}`,'none','#05070d',1.3,'opacity=".7"')+P(`M${f(x+dir*19)} ${f(y+6)}L${f(x+dir*4)} ${f(y-1)} ${f(x-dir*10)} ${f(y+9)}`,'none',trim,1.8)};
- out+=panel(hL,R.lL[0],-1,mix(cloth,'#000000',.2))+panel(hR,R.lR[0],1,cloth);
+ if(!R.lotus)out+=panel(hL,R.lL[0],-1,mix(cloth,'#000000',.2))+panel(hR,R.lR[0],1,cloth);
+ else out+=lotusLegs(cloth,trim,line,skin,boots);
  // torso: shoulders, chest and narrow waist
  const T=(x,y)=>up([x,y]).join(' ');
  const closeUp=a.shot==='close';if(closeUp)out+=arm(sR,RIG.Stand.aR,false,false);
