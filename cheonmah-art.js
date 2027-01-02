@@ -122,6 +122,14 @@ function clash(scene,h,r){const [a,b]=scene.actors,two=b&&b.view!=='back',x=two?
  for(let i=0;i<22;i++){const q=r()*Math.PI*2,d=60+r()*110,z=3+r()*7;s+=path(`M${x+Math.cos(q)*d} ${y+Math.sin(q)*d}l${z} ${z*.4} ${-z*.5} ${z}Z`,i%2?'#1c1418':'#fff1bf','none',0)}
  return s+'</g>'}
 function focus(h,r){let s='';for(let i=0;i<70;i++){const q=r()*Math.PI*2,c=Math.cos(q),n=Math.sin(q),w=.008+r()*.014,d=.72+r()*.25;s+=`M${(360+c*360*d).toFixed(0)} ${(h/2+n*h/2*d).toFixed(0)}L${(360+Math.cos(q-w)*900).toFixed(0)} ${(h/2+Math.sin(q-w)*900).toFixed(0)}L${(360+Math.cos(q+w)*900).toFixed(0)} ${(h/2+Math.sin(q+w)*900).toFixed(0)}Z`}return `<path d="${s}" fill="#0b0d14" opacity=".55"/>`}
+// Motion dust, sword arcs, inner-force glow and fire embers.
+function vfx(scene,h,r){let s='';const A=(scene.actors||[]).filter(a=>a.shot!=='close'&&a.view!=='back');
+ for(const a of A){const z=a.scale,dir=a.facing==='left'?-1:1,foot=a.y+163*z;
+  if(['Run','Sprint','Low sweep','Knocked back','Flying kick'].includes(a.pose))for(let i=0;i<14;i++)s+=ellipse((a.x-dir*(20+r()*90)*z).toFixed(1),(foot-r()*18*z).toFixed(1),((6+r()*14)*z).toFixed(1),((3+r()*7)*z).toFixed(1),'#e9dfc8',`opacity="${(.18+r()*.3).toFixed(2)}"`);
+  if(['Slash','High kick','Flying kick','Low sweep'].includes(a.pose)){const cx=a.x+dir*30*z,cy=a.y+(a.pose==='Low sweep'?130:20)*z,R=95*z;for(const [w,c,o] of [[20,'#8fd8ff',.35],[9,'#dff6ff',.75],[3,'#ffffff',.95]])s+=path(`M${cx-dir*R*.4} ${cy-R*.9}Q${cx+dir*R*1.25} ${cy-R*.3} ${cx-dir*R*.1} ${cy+R*.7}`,'none',c,w*z/2,`opacity="${o}"`)}
+  if(a.pose==='Palm strike'){const x=a.x+dir*88*z,y=a.y-30*z;for(const [q,o] of [[44,.18],[30,.3],[16,.75]])s+=ellipse(x,y,q*z,q*z,'#9fe4ff',`opacity="${o}"`);for(let i=1;i<4;i++)s+=path(`M${x+dir*i*13*z} ${y-(24+i*9)*z}q${dir*18*z} ${(24+i*9)*z} 0 ${(48+i*18)*z}`,'none','#dff6ff',3.5,`opacity="${.8-i*.18}"`)}}
+ if(['Burning village','Blood moon'].includes(scene.background))for(let i=0;i<55;i++){const x=r()*720,y=r()*h,q=1+r()*3.5;s+=ellipse(x.toFixed(1),y.toFixed(1),q*2.6,q*2.6,'#ff8a3a','opacity=".2"')+ellipse(x.toFixed(1),y.toFixed(1),q*.7,q,'#ffd98a')}
+ return s}
 let serial=0;
 export function renderScene(scene,{preview=false}={}){
  const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial);
@@ -132,6 +140,7 @@ export function renderScene(scene,{preview=false}={}){
  const fight=!preview&&(scene.effect==='impact'||scene.effect==='slash');
  for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=figure(a,key,rng((+scene.seed||1)+a.face*97+7));
  if(fight&&(scene.actors||[]).length)art+=clash(scene,h,r);
+ if(!preview)art+=vfx(scene,h,r);
  if(VIEWS.includes(scene.pov)&&scene.pov!=='none')art+=povHands(scene.pov,h,scene.povCloth,scene.povSkin,key);
  if(scene.breath){const a=(scene.actors||[])[0];if(a)for(let i=0;i<14;i++)art+=ellipse((a.x+(i%2?1:-1)*(8+r()*38)*a.scale).toFixed(1),(a.y-56*a.scale+r()*16*a.scale).toFixed(1),(3+r()*10)*a.scale*.5,(2+r()*5)*a.scale*.5,'#eaf4ff',`opacity="${(.03+r()*.07).toFixed(2)}"`)}
  if(scene.effect==='slash'){
