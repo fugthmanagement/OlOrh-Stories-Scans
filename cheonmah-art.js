@@ -172,18 +172,19 @@ function frame(scene,h,r){const b=scene.background;let s='';const c={'Pine fores
 let serial=0,artStyle='painted';
 // 'clean' is flat colour with one even ink line on a pale background, like a printed colour comic.
 export function setArtStyle(value){artStyle=value==='clean'?'clean':'painted';return artStyle}
-const flatLine=id=>['celL','celR'].map(n=>`<filter id="${id}${n}" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="grown"/><feFlood flood-color="#17131a"/><feComposite in2="grown" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join('');
+const flatLine=id=>['celL','celR'].map(n=>`<filter id="${id}${n}" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="grown"/><feFlood flood-color="#17131a"/><feComposite in2="grown" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join('')+`<filter id="${id}flat"><feColorMatrix type="saturate" values="1.8"/></filter>`;
 export function renderScene(scene,{preview=false}={}){
  const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial),clean=artStyle==='clean';
  const light=LIGHT[scene.background]||LIGHT.Courtyard;
  let art=terrain(scene,h,r,era,id,preview);
  const mood={'Night sky':'#7488b8','Ink black':'#8d93ab','Blood moon':'#c98a86','Burning village':'#f0a877','Training cave':'#8fb3c4','Alliance hall':'#d6a98c'}[scene.background]||'#e6ded0';
+ if(!preview&&clean)art=`<g filter="url(#${id}flat)">${art}</g>`;
  if(!preview&&!clean)art=`<g filter="url(#${id}far)">${art}</g>`+wash(id,h,'overlay',.9)+wash(id,h,'soft-light',.6);
  const key=ERAS[scene.era]?scene.era:'ancient';
  const fight=!preview&&(scene.effect==='impact'||scene.effect==='slash');
  if(!preview)art+=props(scene,h,r);
  if(fight)art+=backdrop(scene,h,r);
- else if(clean)art+=`<rect width="720" height="${h}" fill="#dff1ff" opacity=".38"/>`;
+ else if(clean)art+=`<rect width="720" height="${h}" fill="#dff1ff" opacity=".2"/>`;
  for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=preview?figure(a,key,rng((+scene.seed||1)+a.face*97+7)):`<g filter="url(#${id}${a.facing==='left'?'celL':'celR'})">${figure(a,key,rng((+scene.seed||1)+a.face*97+7))}</g>`;
  if(fight&&(scene.actors||[]).length)art+=clash(scene,h,r);
  if(!preview)art+=vfx(scene,h,r)+(clean?'':frame(scene,h,r));
