@@ -52,9 +52,10 @@ function special(m,h,r){
  for(let i=0;i<60;i++){const t=r(),x=r()*720,y=base+35+t*(h-base-40),w=12+t*50;art+=path(`M${x} ${y}l${w*.4} ${-4-t*6} ${w*.6} ${3+t*4}`,'none',hall?'#7c5a3a':'#46525c',1+t,'opacity=".6"')}
  return art;
 }
+function customBackground(scene,h){return scene.backgroundArt&&/^data:image\/png;base64,[\w+/=]+$/.test(scene.backgroundArt)?`<image href="${scene.backgroundArt}" width="720" height="${h}" preserveAspectRatio="xMidYMid slice"/>`:''}
 function terrain(scene,h,r,era,id,preview=false){
- if(['Burning village','Training cave','Alliance hall'].includes(scene.background))return special(scene.background,h,r);
- if(['Night sky','Ink black','Blood moon'].includes(scene.background))return dramatic(scene.background,h,r,id)+(scene.backgroundArt&&/^data:image\/png;base64,[\w+/=]+$/.test(scene.backgroundArt)?`<image href="${scene.backgroundArt}" width="720" height="${h}" preserveAspectRatio="xMidYMid slice"/>`:'');
+ if(['Burning village','Training cave','Alliance hall'].includes(scene.background))return special(scene.background,h,r)+customBackground(scene,h);
+ if(['Night sky','Ink black','Blood moon'].includes(scene.background))return dramatic(scene.background,h,r,id)+customBackground(scene,h);
  const w=720, base=h*.73, m=scene.background, sky=era.sky, forest=m==='Pine forest',gate=m==='Sect gate'||m==='Courtyard'||m==='Village road',bridge=m==='Stone bridge';
  let art=`<rect width="720" height="${h}" fill="url(#${id}sky)"/>`;
  art+=ellipse(525,h*.19,120,100,'#fffaf0','opacity=".35"');
@@ -103,7 +104,7 @@ function terrain(scene,h,r,era,id,preview=false){
  for(let i=0;i<75;i++){let x=r()*720,y=base+r()*(h-base),z=1+r()*6;art+=path(`M${x} ${y}q${z} ${-z*1.4} ${2*z} ${-z*.35}l${z*.5} ${z*.6}z`,'#657469','#2b3c3b',.7)}
  if(scene.prop==='transport')art+=transport(scene.era,380,base+64);
  if(scene.prop==='bell')art+=`<g transform="translate(460 ${base-105})">`+path('M-16 -66H16L12 -51H-12Z','#998c61','#3c3735')+line(0,-90,0,-64,'#4c4136',4)+path('M-34 -2Q-23 -20 -22 -42Q0 -69 22 -42Q23 -20 34 -2Q0 12 -34 -2Z','#93805b','#282b2d',3)+path('M-32 -2Q0 9 32 -2M-23 -32Q0 -23 23 -32','none','#d1bf87',2)+ellipse(0,7,5,7,'#353434')+'</g>';
- if(scene.backgroundArt&&/^data:image\/png;base64,[\w+/=]+$/.test(scene.backgroundArt))art+=`<image href="${scene.backgroundArt}" width="720" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+ art+=customBackground(scene,h);
  if(scene.propArt&&/^data:image\/png;base64,[\w+/=]+$/.test(scene.propArt))art+=`<image href="${scene.propArt}" x="400" y="${base-100}" width="210" height="180" preserveAspectRatio="xMidYMid meet"/>`;
  return art;
 }
