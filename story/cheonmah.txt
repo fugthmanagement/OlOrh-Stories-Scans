@@ -1,309 +1,295 @@
-# The Dead in the Forest
-## Empty pot [wear village] @ village
-> Three orphans shared one hut at the edge of Dry Creek. Jin Ha was the oldest.
-mina (tired): Brother, my stomach is making noises again.
+@rank sheonma = Mortal
+@rank bo = Mortal
+@rank mina = Mortal
+@rank elder = Absolute Master
+@rank mok = Peak Master
+@rank han = Super Peak
+@rank lord = Transcendent
+
+# The Empty Pot
+## Three orphans [kid, wear village] @ village
+> Three orphans shared one broken hut outside the city. Sheonma was the oldest. Back then he was nothing.
+mina (tired) to sheonma: Brother, my stomach is making noises again.
 bo (calm): That's not noises. That's it eating itself.
-jin (smirk): Then tell it to wait. Dinner is on its way.
+sheonma (smirk) to mina: Then tell it to wait. Dinner is on its way.
 mina (calm): You said that yesterday.
-jin (calm): Yesterday I was wrong. Bo, bar the door after me.
-bo (angry): I'm coming with you.
-jin (calm): Someone has to guard her. That's the bigger job.
+sheonma (calm) to bo: Bar the door after me. Guard her.
 bo (grit): Fine. But come back before dark.
-jin walks
-## Looking for food [wear village] @ forest
-> No roots. No berries. Winter had taken everything.
-jin walks
-jin (tired): Even the squirrels moved away.
-> Then he smelled smoke, and something worse than smoke.
-jin runs
-jin (shocked): What happened here?
-soldiers x4 lies
-> Dead men lay between the pines. Some wore white. Some wore black.
-jin (calm): Forgive me. You don't need your rice cakes anymore.
-jin kneels
-## The box [wear village] @ forest
-> One man in black still held a box to his chest.
-mok lies
-mok (tired): Boy... burn it. It must not go to either side.
-jin (calm): Is there food in it?
-mok (closed): Worse.
-> The man did not speak again. Jin opened the box.
+sheonma walks
+## Nothing to eat [kid, wear village] @ forest
+> Past the city wall there was a small patch of forest. Nothing grew in it this winter.
+sheonma walks
+sheonma (tired) thinks: No roots. No berries. Not even a bird.
+sheonma kneels
+sheonma (closed) thinks: If I go home empty, they go to sleep empty.
+> Then he smelled blood.
+sheonma stands
+sheonma (shocked): Who's there?
+## The man without arms [kid, wear village, armless elder] @ forest
+elder lies
+> An old man in black and crimson lay between the roots. Both of his arms had been cut away.
+elder (tired) to sheonma: Child... come here. I have food.
+sheonma (calm): You're bleeding.
+elder (smirk): A scratch. Closer. Let me see your face.
+sheonma walks
+sheonma (calm) thinks: His eyes aren't on my face. They're on my neck.
+elder (smirk) to sheonma: One step more, good boy.
+sheonma (grit): No. You can say it from there.
+## The blood art [kid, wear village, armless elder] @ blood
+> The elder of the Demonic Cult threw himself off the ground, teeth first.
+elder attacks sheonma
+elder (shout) to sheonma: Your blood! Give me your blood!
+sheonma blocks
+sheonma draws
+> The boy had a dull kitchen knife. The master had no arms and barely any breath.
+sheonma slashes elder
+elder falls
+elder (shocked): A nameless brat... ends me?
+elder (closed): Then take it all... and choke on it.
+sheonma sheathes
+## What the dead man carried [kid, wear village] @ forest
+sheonma staggers
+sheonma (tears) thinks: I killed him. He was going to kill me. I killed him.
+sheonma kneels
+> His hands shook for a long time. Then hunger spoke louder, and he searched the robe.
+> Bundles of rare herbs. Bottles of pills. A book wrapped in black cloth.
 item scroll
-> A scroll tied in red. The Nine Demon Forms.
+> The Heavenly Demon Art. Forbidden to all but one.
 item pill
-> Beside it, one black pill. Something inside it was glowing.
-jin (shocked): This could buy rice for ten years.
-jin takes
-## White robes [wear village] @ night
-> Lanterns moved through the trees.
-han (calm): Search every body. The box cannot be far.
-soldiers x4 walks
-han (angry): Whoever carries it dies. No questions.
-jin (shocked): Dies? I only wanted rice.
-han (shocked): You there! Boy!
-jin (grit): Bo. Mina. I have to get home.
-jin runs
-## The swallow [wear village] @ black
-> They cut him off at the ravine. He could not sell the pill, and he could not drop it.
-soldiers x6 surrounds jin
-han (calm): Give it here and I will make it quick.
-jin (closed): If I die, who feeds them?
+> And a single black pill, as big as a sweet.
+
+# Chocolate
+## The first bite [kid, wear village] @ forest
+sheonma sits
+sheonma (shocked): It looks like chocolate.
+> It was the Heavenly Demon Pill. A thousand years of pure demonic ki, passed only from one Heavenly Demon to the next.
 item pill
-> He put the pill in his mouth and swallowed.
-jin (shout): It burns!
-han (shocked): Fool! That pill holds the key to the Demon Throne!
-jin falls
-> The ground gave way, and the ravine took him.
+sheonma (calm) thinks: I'm so hungry. Just one big bite.
+sheonma (smirk): ...It's bitter.
+sheonma (calm) thinks: Still food. Another bite.
+sheonma (shocked) thinks: Wait. The little ones.
+> He had eaten nearly all of it. He wrapped the crumbs in a leaf as if they were gold.
+## Running home [kid, wear village] @ night
+sheonma runs
+sheonma (grit): Why is my chest so hot?
+> His feet cracked the frozen mud. The road home had never been so short.
+sheonma leaps
+sheonma (shocked): Did I just jump over the ditch?
+sheonma runs
+sheonma (grit) thinks: Hold on. Get to them first.
+## Crumbs [kid, wear village] @ village
+bo stands
+bo (angry) to sheonma: You said before dark!
+sheonma (smirk) to bo: I brought sweets.
+mina (shocked): Sweets? Real ones?
+sheonma (calm) to mina: Only crumbs. Share them evenly.
+bo (calm): You're not having any?
+sheonma (tired): I ate mine on the way.
+mina (smirk): Glutton.
+## Fire in the belly [kid, wear village] @ black
+mina falls
+bo staggers
+mina (tears) to sheonma: It burns! Brother, it burns!
+sheonma kneels
+sheonma (shocked): No. No, what did I feed you?
+bo (grit): Something's moving inside me.
+sheonma sits
+sheonma rank Transcendent
+> One thousand five hundred years of demonic ki slammed through a starving body.
+## Three furnaces [kid, wear village] @ night
+bo rank First Rate
+mina rank First Rate
+> Each of the small ones carried two to three hundred years of pure demonic ki.
+bo sits
+mina sits
+bo (shocked): I can hear ants walking.
+mina (tired): I can't stop my hands glowing.
+sheonma (calm) to mina: Breathe with me. Slow. Like when you're pretending to sleep.
+> Having power was one thing. Holding it was another.
 
-# The Key Inside
-## Under the ravine [hurt jin, wear village] @ cave
-> He woke in the dark with a river beside him and fire in his belly.
-jin lies
-jin (tired): I'm alive. Why am I alive?
-jin sits
-item scroll
-> The scroll had fallen open. The letters glowed to match the heat inside him.
-jin (shocked): I can't read. So why can I read this?
-> The pill was a key. The scroll was the lock.
-## The first form [heal jin, wear train] @ cave
-> First Form, Ghost Step. Move before your enemy decides to.
-jin (calm): Like stealing a bun from the baker.
-jin runs
-jin leaps
-> Second Form, Iron Palm. Breathe the fire down into the hand.
-jin strikes
-jin (smirk): The baker is going to be very sorry.
-> Third to Ninth. He did not sleep. The key would not let him.
-jin kicks
-jin sweeps
-jin (closed): Bo. Mina. Three days. Please be alive.
-## Home again [wear train] @ village
-> On the fourth morning he climbed out and ran home.
-bo (angry): You said before dark!
-mina (tears): We thought you were dead like Mother.
-jin kneels
-jin (tears): I'm sorry. I'm here.
-bo (shocked): Brother, your eyes. They're red.
-jin (calm): I ate something. Pack the blanket. We leave now.
-mina (calm): Can we take the pot?
-jin (smirk): We are definitely taking the pot.
-## Too late [wear train] @ night
-> The collectors of the White Alliance reached Dry Creek first.
-soldiers x5 walks
-soldier (angry): That's him! The boy with the key!
-bo (grit): Stay behind me, Mina.
-jin (calm): No, Bo. Both of you stay behind me.
-soldiers draws
-soldiers x7 surrounds jin
-## First fight [wear train] @ village
-soldiers x7 surrounds jin
-jin strikes soldier
-jin sweeps soldier
-soldier slashes jin
-jin blocks soldier
-jin kicks soldier
-soldier (shocked): That's the Demon Iron Palm!
-jin (shocked): It is? I've only known it since yesterday.
-jin runs
-> He carried Mina on his back and pulled Bo by the wrist until sunrise.
+# The Shadow Teacher
+## The man who looks up [kid, wear village] @ black
+sheonma sits
+> That night, behind his closed eyes, a figure stood in the dark.
+shadow stands
+> A man made of purple shadow. No mouth, no face. Only red eyes, lifted to a sky that was not there.
+sheonma (shocked): Who are you?
+shadow (calm) to sheonma: The one who came before. Stand.
+sheonma stands
+shadow (calm): You swallowed a throne. Now learn to sit on it.
+## First lesson [kid, wear train] @ black
+shadow waits
+shadow (calm): Your ki is a flood. You are a paper boat.
+sheonma (grit): Then teach me to swim.
+shadow (calm): No. Teach the flood to kneel.
+sheonma sits
+sheonma (closed): Down. All of it. Down.
+shadow (calm): Again.
+sheonma (tired): How many times?
+shadow (calm): Until you stop asking.
+## The forms [kid, wear train] @ cave
+sheonma stands
+> The book opened, and the arts walked into his head one at a time.
+sheonma strikes
+sheonma kicks
+sheonma sweeps
+sheonma leaps
+shadow (calm): Demon Steps. Move before your enemy decides to.
+sheonma flies
+sheonma (smirk) thinks: Like stealing a bun from the baker.
+## Big brother's school [wear train, kid] @ courtyard
+sheonma stands
+sheonma (calm) to bo: Feet wide. Knees soft. Breathe from the belly.
+bo punches
+bo (grit): Like this?
+sheonma blocks
+sheonma (calm) to mina: Now you. Don't close your eyes when you hit.
+mina strikes sheonma
+sheonma blocks
+mina (smirk): I made you step back!
+bo kicks sheonma
+sheonma (shocked): Both of you? At once?
+## The promise [wear train, kid] @ night
+sheonma sits
+bo sits
+mina sits
+mina (calm) to sheonma: Are we bad people now? It's demon ki.
+sheonma (calm) to mina: It's only a fire. We choose what it burns.
+bo (calm): Then nobody goes hungry again.
+sheonma (closed): Nobody.
+> Far away, a sect was breaking in half.
 
-# Two Black Banners
-## The woman in red [wear travel] @ bridge
-> At the rope bridge, someone was waiting.
-wol (smirk): You run well for someone with no shoes worth naming.
-jin (grit): Move.
-wol (calm): My name is Wol. I serve the Demon Throne.
-wol kneels
-> Then she did something no one had ever done for him. She knelt.
-wol (calm): The one who carries the key is our master.
-bo (shocked): Brother is a master?
-mina (calm): Does a master get soup?
-wol (smirk): As much soup as you like, little one.
-jin (calm): I didn't kneel to anyone for a bowl. I won't buy one with their lives.
-## Two banners [wear travel] @ mountain
-> Below them, two columns climbed the road. Both flew black banners.
-jin (shocked): Your friends?
-wol (angry): One is mine. The other belongs to Young Lord Baek.
-wol (calm): He was raised for twenty years to swallow that pill.
-jin (tired): And I ate it in one bite.
-wol (calm): Half our clan says heaven chose you. Half says cut you open and take it back.
-bo (angry): Nobody is cutting my brother.
-wol (calm): Then your brother had better learn fast.
-## Baek [wear travel] @ bridge
-lord (smirk): So this is the thief. He's smaller than I expected.
-jin (calm): I didn't know it was yours.
-lord (angry): Twenty years. I bled for those forms. You stumbled on them looking for lunch.
-jin (smirk): It was a good day to be hungry.
-lord draws
-wol (shout): Run, Master! Take the children!
-wol blocks lord
-lord kicks wol
-wol falls
-## Iron palm [wear travel] @ bridge
-mina (tears): He hurt the soup lady!
-jin (angry): You kick people who are kneeling?
-jin strikes lord
-lord blocks jin
-lord slashes jin
-jin falls
-lord (smirk): Nine forms in three days. And you learned none of them properly.
-jin (closed): He's right.
-bo (shout): Brother! The ropes!
-## The ropes [hurt jin, wear travel] @ bridge
-jin (smirk): Good eyes, Bo.
-jin sweeps
-> He did not sweep Baek. He swept the rope.
-lord (shocked): You madman!
-lord falls
-wol (shocked): You dropped the heir into the river.
-jin (tired): Can he swim?
-wol (calm): Unfortunately.
+# A House Divided
+## The cult splits [wear demon] @ hall
+> The Demonic Cult was in revolt. With no Heavenly Demon on the throne, brother turned on brother.
+lord stands
+mok kneels
+mok (calm) to lord: We found Elder Seo in the forest. His throat was cut.
+lord (calm): And the pill?
+mok (grit): Gone. The book as well.
+lord (angry) to mok: Whoever holds them holds the throne. Bring me his head.
+mok bows
+## Black banners [wear train, kid] @ village
+soldiers x6 walks
+> The hunters followed the smell of demonic ki to a broken hut.
+mok (calm): Come out, little thief.
+sheonma walks
+sheonma (calm) to mok: You're standing on our vegetables.
+bo (angry): We just planted those!
+soldiers x6 surrounds sheonma
+mok (smirk): A child. The elder died to a child.
+## First blood [wear train, kid] @ fire
+sheonma (calm) to bo: Take your sister out the back. Now.
+bo runs
+mina runs
+mok draws
+mok attacks sheonma
+sheonma blocks
+mok slashes sheonma
+sheonma leaps
+mok (shocked): He read my blade?
+## The demon's palm [wear train, kid] @ fire
+shadow (calm) to sheonma: Do not chase him. Let him arrive.
+mok charges sheonma
+sheonma strikes mok
+mok falls
+sheonma (shocked) thinks: That was only a little.
+soldiers x6 charges
+sheonma sweeps
+mok (tired): That ki... It's the Heavenly Demon's...
+## Leaving home [wear travel, kid] @ night
+> By dawn the hut was ash. There was no going back.
+sheonma stands
+mina (tears): That was our house.
+sheonma (calm) to mina: The house was boards. The home is walking with me.
+bo (calm): Where do we go?
+sheonma (closed): Where no one knows our faces. Into Murim.
+sheonma walks
 
-# The Demon's School
-## The hidden valley [heal jin, wear train] @ courtyard
-> Wol led them to a valley where her people still lit the old lamps.
-wol (calm): Forty families. They have waited a year for a master.
-jin (tired): They can keep waiting. I'm a hungry kid with a bellyache.
-elder walks
-elder (calm): Then you are a hungry kid who will be dead by spring.
-jin (calm): Who's this?
-wol (calm): Elder Seo. He wrote down the forms you swallowed.
-## Lesson one [wear train] @ courtyard
-elder (calm): The key gives you strength. It does not give you sense. Hit me.
-jin punches elder
-elder blocks jin
-elder sweeps jin
-jin falls
-elder (smirk): You fight to end it quickly, because you think someone is waiting for you.
-jin (grit): Someone is. Two someones.
-elder (calm): Good. Then stop fighting as if you can be replaced. Again.
-jin strikes elder
-elder staggers
-elder (shocked): Again already? Hm.
-## The siblings [wear train] @ village
-> Bo practised with a stick. Mina gave everyone names.
-bo (grit): Teach me too.
-jin (calm): No. This thing in me is not a toy.
-bo (angry): You left us once. I'm not going to just wait again.
-> Jin had no answer for that.
-jin kneels
-jin (calm): Then I'll teach you to get her out. Not to fight. To get out.
-bo (calm): Deal.
-mina (calm): I named the old man Grandfather Radish.
-elder (tired): I have been called worse by better.
-## The price [wear train] @ night
-elder (calm): There is something Wol did not tell you.
-elder (tired): The key is not sleeping in you. It is eating.
-jin (calm): How long?
-elder (closed): A year. Unless you finish the tenth form.
-jin (shocked): There are only nine in the scroll.
-elder (calm): The tenth was torn out. The White Alliance has it.
-jin (angry): The people who want me dead.
-elder (tired): The same.
-
-## The long night [wear train] @ cave
-> Jin practised alone under the valley, where the water hid the noise.
-jin strikes
-jin sweeps
-jin (tired): One year. The tenth page is with people who want me dead.
-bo walks
-bo (calm): You didn't eat.
-jin sits
-jin (smirk): Since when do you feed me?
-bo (calm): Since you started forgetting.
-
-# Righteous Blood
-## Smoke [wear demon] @ night
-> Someone sold the valley. White lanterns filled the pass.
-han (calm): Demons of the valley. Give us the boy and the rest may leave.
-wol (angry): You said that at Willow Gorge. None of us left.
-han (calm): That was war.
-bo (grit): Mina, hold my hand. Like we practised.
-jin (calm): Take her to the cave, Bo.
-bo (calm): Come back before dark.
-jin (smirk): It's already dark.
-bo (angry): Then just come back.
-## The pass [wear demon] @ gate
-soldiers x8 guards
-soldier (shout): It's him! The Heavenly Demon!
-jin (calm): I have a name. It's Jin.
-soldiers draws
-soldiers x8 surrounds jin
-jin sweeps soldier
-jin kicks soldier
-jin strikes soldier
-soldier (shocked): He's holding back.
-jin (calm): Carry your friends and go home.
-## Han Seol [wear demon] @ courtyard
-han (calm): You spared my men. Why?
-jin (calm): Somebody is probably waiting for them.
-han (shocked): That is not how a demon talks.
-jin (calm): How many demons have you asked?
-han (closed): None.
+# White Robes
+## The righteous faction hears [wear travel] @ gate
+> The Righteous Faction had spies too. A cult at war with itself was the chance of a lifetime.
+han stands
+han (calm): Their heir is loose on our roads.
+wol (calm) to han: A rumor says the heir is a child.
+han (angry): Then we end it while it is small.
+wol (calm) to han: And if the child has harmed no one?
+han (closed): You ask dangerous questions.
+## Tug of war [wear travel, kid] @ bridge
+sheonma walks
+bo (calm): Brother. White robes ahead.
+mina (shocked): Black banners behind!
+sheonma (calm) thinks: Both sides. On one bridge.
+han (shout): Demon spawn! Lay down the book!
+soldiers x5 surrounds sheonma
+sheonma (smirk) to han: Get in line. They asked first.
+## Between two blades [wear travel, kid] @ bridge
 han draws
-han (grit): I swore an oath. I can't unswear it because you are polite.
-han slashes jin
-jin blocks han
-jin strikes han
+han attacks sheonma
+sheonma blocks
+han slashes sheonma
+sheonma leaps
+han strikes sheonma
+sheonma strikes han
 han staggers
-## Betrayal [hurt jin, wear demon] @ courtyard
-lord (smirk): Finish him, Han Seol. That was our bargain.
-jin (shocked): You two have a bargain?
-wol (angry): Baek sold the valley to the White Alliance.
-han (calm): He gets the key. We get peace.
-lord slashes han
-han falls
-lord (smirk): I lied about the peace.
-jin (angry): He trusted you.
-lord (calm): That made it very easy.
-## Two against one [hurt jin, wear demon] @ hall
-han lies
-han (tired): Boy. The torn page. It is inside my coat.
-jin kneels
-jin (shocked): Why give it to me?
-han (tired): Because you told my men to go home.
-item scroll
-> The Tenth Form had one line. Give back what you took.
+han (shocked): Transcendent... at his age?
+## The sword that stopped [wear travel, kid] @ bridge
+wol stands
+wol (calm) to han: He is shielding the little ones. Look.
+han (angry): He is a demon.
+wol (calm): He had an opening at your throat. He took none.
+sheonma (calm) to wol: I only want somewhere they can eat and sleep.
+wol (calm) to sheonma: Then run west. I saw nothing.
+sheonma bows
+## Into the mountains [wear travel, kid] @ mountain
+sheonma walks
+bo (calm): She was nice.
+mina (smirk): Brother's ears are red.
+sheonma (angry): They're cold.
+> The cult wanted the throne back. The righteous wanted the heir dead. The heir wanted lunch.
+sheonma sits
 
-# The Tenth Form
-## Give it back [hurt jin, wear demon] @ hall
-lord (shout): Give me my key!
-jin (closed): All right.
-jin (calm): You can have it. Come and take it.
-lord charges
-jin guards
-lord strikes jin
-jin (closed): Give back what you took.
-> The fire in his belly ran out through his palm, all of it, at once.
-jin strikes lord
-## Too much [wear demon] @ hall
-lord (shocked): It's too much! Take it back!
-jin (calm): It was too much for me too.
-lord falls
-> Baek had trained twenty years to hold it. He could not hold it for one breath.
-lord lies
-lord (tired): What are you without it?
-jin (tired): Hungry.
-## Who is master [wear demon] @ courtyard
-wol (calm): The key is gone. The clan is asking who leads now.
-jin (calm): Ask them who carried the wounded last night.
-wol (shocked): You did.
-jin (calm): Then they already know.
-elder (smirk): He still hits like a baker's thief.
-wol kneels
-soldiers x6 bows
-## Han wakes [wear travel] @ mountain
-han (tired): You let me live.
-jin (calm): You gave me the page.
-han (calm): The Alliance will not stop looking for you.
-jin (calm): Will you?
-han (closed): I will look very slowly.
-han walks
-## Home [wear travel] @ village
-> In spring there was smoke over Dry Creek. Cooking smoke.
-mina (calm): Is there rice today?
-jin (smirk): There is rice every day.
-bo (calm): And if they come again?
-jin (calm): Then we eat first.
-item pill
-> Far away, in a locked room, a second black pill began to glow.
+# The Road to Heavenly Demon
+## Climbing the realms [wear demon] @ cave
+> Third rate, second rate, first rate, peak, super peak, transcendent, absolute, profound, divine, demon god.
+shadow stands
+sheonma stands
+shadow (calm) to sheonma: Where do you stand?
+sheonma (calm): Transcendent.
+shadow (calm): One step below a man who can end a war.
+sheonma (grit): Then I take the step.
+## The trial [wear demon] @ black
+shadow attacks sheonma
+shadow strikes sheonma
+shadow kicks sheonma
+sheonma staggers
+sheonma sweeps
+shadow punches sheonma
+sheonma (shout): I am not your copy!
+sheonma strikes shadow
+shadow (calm): Good.
+## Absolute [wear demon] @ blood
+sheonma sits
+sheonma rank Absolute Master
+> The flood stopped fighting him. It knelt.
+sheonma stands
+shadow kneels
+shadow (calm) to sheonma: Rise, Heavenly Demon. The tenth lesson is yours to write.
+sheonma (closed): My first law: children eat first.
+## The little demons [wear demon] @ courtyard
+bo rank Peak Master
+mina rank Peak Master
+bo punches
+mina kicks
+bo (smirk) to sheonma: Peak. Both of us.
+mina (calm) to bo: I got there first.
+bo (angry): By one breath!
+sheonma (smirk) thinks: Two little monsters. Good.
+## He starts to walk [wear demon] @ mountain
+sheonma stands
+> A boy went into the forest looking for food. Someone else was about to walk out into Murim.
+sheonma (calm) to bo: Pack the rice.
+mina (shocked): Where are we going?
+sheonma (calm) to mina: To take back a house.
+sheonma walks
+> Behind him, only the shadow looked up.

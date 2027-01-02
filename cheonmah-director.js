@@ -6,7 +6,7 @@ import {rankOf} from './cheonmah-power.js';
 
 export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5,bo:6,mina:7,wol:8,han:9,spirit:10};
 const CHILDREN=['bo','mina'];
-const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother',bo:'bo',mina:'mina',wol:'wol',han:'han','han seol':'han',spirit:'spirit',shadow:'spirit','shadow master':'spirit'};
+const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',sheonma:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother',bo:'bo',mina:'mina',wol:'wol',han:'han','han seol':'han',spirit:'spirit',shadow:'spirit','shadow master':'spirit'};
 export const PLACES={mountain:'Mountain pass',forest:'Pine forest',gate:'Sect gate',bridge:'Stone bridge',courtyard:'Courtyard',village:'Village road',night:'Night sky',black:'Ink black',blood:'Blood moon',fire:'Burning village',cave:'Training cave',hall:'Alliance hall'};
 // word -> [pose, effect, sound, hits someone]
 export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand'],sheathes:['Stand'],surrounds:['Guard'],walks:['Walk','wind'],runs:['Sprint','wind','TAT TAT'],charges:['Sprint','wind','TAT TAT',1],kneels:['Kneel'],bows:['Bow'],waits:['Arms crossed'],turns:['Look back'],
@@ -44,7 +44,7 @@ export function parseStory(text,title='My story'){
 const stand=(h,scale,low)=>Math.round(h-(low?170:55)-165*scale);
 let declared={};
 function person(who,props){const d=declared[who];if(d){const i=Object.keys(declared).indexOf(who),[cloth,hair]=LOOKS[i%LOOKS.length];return makeActor(TYPES[d.type],{name:d.name,tags:[d.type],...(d.type==='elder'?{}:{hair,cloth}),face:i%8,...props})}
- const a=makeActor(WHO[who],props);if(who==='soldier')a.name='Black Pine soldier';return a}
+ const a=makeActor(WHO[who],props);if(who==='soldier')a.name='Cult hunter';return a}
 const GROUND=820;
 // Characters placed on one shared floor, each in the posture the story left them in.
 function stage(b,s,list,scale=2.1){const xs={1:[360],2:[220,510],3:[150,370,580],4:[110,280,450,620],5:[90,225,360,495,630]}[list.length]||[];
@@ -96,7 +96,7 @@ export function directChapter(story,number=1){
   const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
   if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
   const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
-  const look=w=>({...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(w==='spirit'||declared[w]?.type==='spirit'?{auraColor:'#8b3fd0'}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
+  const look=w=>({...((page.armless||[]).includes(w)?{armless:true}:{}),...(CHILDREN.includes(w)?{age:'child'}:{}),...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(w==='spirit'||declared[w]?.type==='spirit'?{auraColor:'#8b3fd0'}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!(page.armless||[]).includes(w)&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
   let last;
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{
