@@ -1,0 +1,1148 @@
+{
+  "schema": 1,
+  "description": "20 original artistically generated illustrated hairstyle presets with matching front, right-facing side and rear heads. Transparent raster WebP, coherent shared portrait identity, native 512x512. Neck anchors measured/estimated from color silhouette for illustrated pose attachment. Side can be reflected for left-facing posing without claiming a separate source view.",
+  "generatedStyles": 20,
+  "generatedViews": 60,
+  "hairStyles": [
+    {
+      "id": "hair-01",
+      "label": "Layered center part",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-01-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-01-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-01-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49894,
+            "y": 0.76029
+          },
+          "headWidth": 0.38062
+        },
+        "side": {
+          "neck": {
+            "x": 0.49907,
+            "y": 0.76072
+          },
+          "headWidth": 0.33753
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49953,
+            "y": 0.76126
+          },
+          "headWidth": 0.39093
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49894,
+          "y": 0.76029,
+          "width": 0.24556
+        },
+        "side": {
+          "x": 0.49907,
+          "y": 0.76072,
+          "width": 0.21776
+        },
+        "rear": {
+          "x": 0.49953,
+          "y": 0.76126,
+          "width": 0.25221
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-02",
+      "label": "Loose straight long",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-02-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-02-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-02-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50023,
+            "y": 0.76029
+          },
+          "headWidth": 0.38097
+        },
+        "side": {
+          "neck": {
+            "x": 0.50006,
+            "y": 0.76136
+          },
+          "headWidth": 0.33747
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50047,
+            "y": 0.76043
+          },
+          "headWidth": 0.39068
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50023,
+          "y": 0.76029,
+          "width": 0.24579
+        },
+        "side": {
+          "x": 0.50006,
+          "y": 0.76136,
+          "width": 0.21772
+        },
+        "rear": {
+          "x": 0.50047,
+          "y": 0.76043,
+          "width": 0.25205
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-03",
+      "label": "High warrior ponytail",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-03-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-03-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-03-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49875,
+            "y": 0.76206
+          },
+          "headWidth": 0.38049
+        },
+        "side": {
+          "neck": {
+            "x": 0.49997,
+            "y": 0.76117
+          },
+          "headWidth": 0.38336
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49977,
+            "y": 0.76127
+          },
+          "headWidth": 0.39051
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49875,
+          "y": 0.76206,
+          "width": 0.24548
+        },
+        "side": {
+          "x": 0.49997,
+          "y": 0.76117,
+          "width": 0.24733
+        },
+        "rear": {
+          "x": 0.49977,
+          "y": 0.76127,
+          "width": 0.25194
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-04",
+      "label": "Tousled wolfcut",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-04-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-04-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-04-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50071,
+            "y": 0.76203
+          },
+          "headWidth": 0.38141
+        },
+        "side": {
+          "neck": {
+            "x": 0.50004,
+            "y": 0.76256
+          },
+          "headWidth": 0.33765
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49911,
+            "y": 0.76115
+          },
+          "headWidth": 0.39009
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50071,
+          "y": 0.76203,
+          "width": 0.24607
+        },
+        "side": {
+          "x": 0.50004,
+          "y": 0.76256,
+          "width": 0.21784
+        },
+        "rear": {
+          "x": 0.49911,
+          "y": 0.76115,
+          "width": 0.25167
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-05",
+      "label": "Slicked-back low bun",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-05-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-05-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-05-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49977,
+            "y": 0.76171
+          },
+          "headWidth": 0.37794
+        },
+        "side": {
+          "neck": {
+            "x": 0.49931,
+            "y": 0.76082
+          },
+          "headWidth": 0.38905
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50052,
+            "y": 0.76079
+          },
+          "headWidth": 0.33767
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49977,
+          "y": 0.76171,
+          "width": 0.24383
+        },
+        "side": {
+          "x": 0.49931,
+          "y": 0.76082,
+          "width": 0.251
+        },
+        "rear": {
+          "x": 0.50052,
+          "y": 0.76079,
+          "width": 0.21785
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-06",
+      "label": "Half-up loose waves",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-06-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-06-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-06-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49893,
+            "y": 0.7616
+          },
+          "headWidth": 0.37307
+        },
+        "side": {
+          "neck": {
+            "x": 0.49967,
+            "y": 0.76266
+          },
+          "headWidth": 0.33778
+        },
+        "rear": {
+          "neck": {
+            "x": 0.5001,
+            "y": 0.76256
+          },
+          "headWidth": 0.38992
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49893,
+          "y": 0.7616,
+          "width": 0.24069
+        },
+        "side": {
+          "x": 0.49967,
+          "y": 0.76266,
+          "width": 0.21792
+        },
+        "rear": {
+          "x": 0.5001,
+          "y": 0.76256,
+          "width": 0.25156
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-07",
+      "label": "Short textured undercut",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-07-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-07-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-07-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49953,
+            "y": 0.76202
+          },
+          "headWidth": 0.38138
+        },
+        "side": {
+          "neck": {
+            "x": 0.4991,
+            "y": 0.76255
+          },
+          "headWidth": 0.39427
+        },
+        "rear": {
+          "neck": {
+            "x": 0.4993,
+            "y": 0.76252
+          },
+          "headWidth": 0.37488
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49953,
+          "y": 0.76202,
+          "width": 0.24605
+        },
+        "side": {
+          "x": 0.4991,
+          "y": 0.76255,
+          "width": 0.25437
+        },
+        "rear": {
+          "x": 0.4993,
+          "y": 0.76252,
+          "width": 0.24186
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-08",
+      "label": "Single side braid",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-08-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-08-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-08-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49949,
+            "y": 0.76187
+          },
+          "headWidth": 0.38164
+        },
+        "side": {
+          "neck": {
+            "x": 0.50029,
+            "y": 0.76261
+          },
+          "headWidth": 0.33753
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49984,
+            "y": 0.76087
+          },
+          "headWidth": 0.33838
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49949,
+          "y": 0.76187,
+          "width": 0.24622
+        },
+        "side": {
+          "x": 0.50029,
+          "y": 0.76261,
+          "width": 0.21776
+        },
+        "rear": {
+          "x": 0.49984,
+          "y": 0.76087,
+          "width": 0.21831
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-09",
+      "label": "Pinned messy bun",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-09-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-09-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-09-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.5002,
+            "y": 0.76206
+          },
+          "headWidth": 0.38239
+        },
+        "side": {
+          "neck": {
+            "x": 0.49964,
+            "y": 0.76253
+          },
+          "headWidth": 0.33751
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49898,
+            "y": 0.76259
+          },
+          "headWidth": 0.33733
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.5002,
+          "y": 0.76206,
+          "width": 0.2467
+        },
+        "side": {
+          "x": 0.49964,
+          "y": 0.76253,
+          "width": 0.21775
+        },
+        "rear": {
+          "x": 0.49898,
+          "y": 0.76259,
+          "width": 0.21763
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-10",
+      "label": "Shoulder-length curls",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-10-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-10-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-10-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50047,
+            "y": 0.76029
+          },
+          "headWidth": 0.37777
+        },
+        "side": {
+          "neck": {
+            "x": 0.50132,
+            "y": 0.76036
+          },
+          "headWidth": 0.33826
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50074,
+            "y": 0.76079
+          },
+          "headWidth": 0.39037
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50047,
+          "y": 0.76029,
+          "width": 0.24372
+        },
+        "side": {
+          "x": 0.50132,
+          "y": 0.76036,
+          "width": 0.21823
+        },
+        "rear": {
+          "x": 0.50074,
+          "y": 0.76079,
+          "width": 0.25185
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-11",
+      "label": "Side-swept undercut",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-11-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-11-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-11-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50056,
+            "y": 0.76027
+          },
+          "headWidth": 0.39274
+        },
+        "side": {
+          "neck": {
+            "x": 0.50036,
+            "y": 0.76255
+          },
+          "headWidth": 0.41091
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50014,
+            "y": 0.76085
+          },
+          "headWidth": 0.38237
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50056,
+          "y": 0.76027,
+          "width": 0.25338
+        },
+        "side": {
+          "x": 0.50036,
+          "y": 0.76255,
+          "width": 0.2651
+        },
+        "rear": {
+          "x": 0.50014,
+          "y": 0.76085,
+          "width": 0.24669
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-12",
+      "label": "Polished short side part",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-12-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-12-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-12-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.4995,
+            "y": 0.76204
+          },
+          "headWidth": 0.38921
+        },
+        "side": {
+          "neck": {
+            "x": 0.49981,
+            "y": 0.76201
+          },
+          "headWidth": 0.40492
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50074,
+            "y": 0.76079
+          },
+          "headWidth": 0.33781
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.4995,
+          "y": 0.76204,
+          "width": 0.2511
+        },
+        "side": {
+          "x": 0.49981,
+          "y": 0.76201,
+          "width": 0.26124
+        },
+        "rear": {
+          "x": 0.50074,
+          "y": 0.76079,
+          "width": 0.21794
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-13",
+      "label": "Crown braid",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-13-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-13-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-13-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50039,
+            "y": 0.76209
+          },
+          "headWidth": 0.37257
+        },
+        "side": {
+          "neck": {
+            "x": 0.49946,
+            "y": 0.76232
+          },
+          "headWidth": 0.33742
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49949,
+            "y": 0.76254
+          },
+          "headWidth": 0.3908
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50039,
+          "y": 0.76209,
+          "width": 0.24037
+        },
+        "side": {
+          "x": 0.49946,
+          "y": 0.76232,
+          "width": 0.21769
+        },
+        "rear": {
+          "x": 0.49949,
+          "y": 0.76254,
+          "width": 0.25213
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-14",
+      "label": "Twin low braids",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-14-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-14-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-14-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50071,
+            "y": 0.76083
+          },
+          "headWidth": 0.37295
+        },
+        "side": {
+          "neck": {
+            "x": 0.50051,
+            "y": 0.76175
+          },
+          "headWidth": 0.33798
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50071,
+            "y": 0.76065
+          },
+          "headWidth": 0.33804
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50071,
+          "y": 0.76083,
+          "width": 0.24061
+        },
+        "side": {
+          "x": 0.50051,
+          "y": 0.76175,
+          "width": 0.21805
+        },
+        "rear": {
+          "x": 0.50071,
+          "y": 0.76065,
+          "width": 0.21809
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-15",
+      "label": "Jaw-length bob",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-15-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-15-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-15-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49902,
+            "y": 0.76198
+          },
+          "headWidth": 0.36937
+        },
+        "side": {
+          "neck": {
+            "x": 0.50033,
+            "y": 0.76259
+          },
+          "headWidth": 0.38517
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49898,
+            "y": 0.76332
+          },
+          "headWidth": 0.33767
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49902,
+          "y": 0.76198,
+          "width": 0.2383
+        },
+        "side": {
+          "x": 0.50033,
+          "y": 0.76259,
+          "width": 0.2485
+        },
+        "rear": {
+          "x": 0.49898,
+          "y": 0.76332,
+          "width": 0.21785
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-16",
+      "label": "Wild windswept long",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-16-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-16-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-16-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.4988,
+            "y": 0.76207
+          },
+          "headWidth": 0.37217
+        },
+        "side": {
+          "neck": {
+            "x": 0.50077,
+            "y": 0.76099
+          },
+          "headWidth": 0.33801
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49898,
+            "y": 0.7608
+          },
+          "headWidth": 0.39
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.4988,
+          "y": 0.76207,
+          "width": 0.24011
+        },
+        "side": {
+          "x": 0.50077,
+          "y": 0.76099,
+          "width": 0.21807
+        },
+        "rear": {
+          "x": 0.49898,
+          "y": 0.7608,
+          "width": 0.25161
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-17",
+      "label": "Formal high topknot",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-17-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-17-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-17-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50051,
+            "y": 0.76172
+          },
+          "headWidth": 0.37701
+        },
+        "side": {
+          "neck": {
+            "x": 0.49888,
+            "y": 0.76111
+          },
+          "headWidth": 0.33744
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50074,
+            "y": 0.7612
+          },
+          "headWidth": 0.3379
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50051,
+          "y": 0.76172,
+          "width": 0.24323
+        },
+        "side": {
+          "x": 0.49888,
+          "y": 0.76111,
+          "width": 0.2177
+        },
+        "rear": {
+          "x": 0.50074,
+          "y": 0.7612,
+          "width": 0.218
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-18",
+      "label": "Temple braids and loose long",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-18-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-18-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-18-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.49902,
+            "y": 0.76029
+          },
+          "headWidth": 0.37722
+        },
+        "side": {
+          "neck": {
+            "x": 0.50059,
+            "y": 0.76114
+          },
+          "headWidth": 0.33788
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49949,
+            "y": 0.76158
+          },
+          "headWidth": 0.3908
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.49902,
+          "y": 0.76029,
+          "width": 0.24337
+        },
+        "side": {
+          "x": 0.50059,
+          "y": 0.76114,
+          "width": 0.21799
+        },
+        "rear": {
+          "x": 0.49949,
+          "y": 0.76158,
+          "width": 0.25213
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-19",
+      "label": "Short soft curls",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-19-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-19-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-19-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.4994,
+            "y": 0.76215
+          },
+          "headWidth": 0.37417
+        },
+        "side": {
+          "neck": {
+            "x": 0.49987,
+            "y": 0.7629
+          },
+          "headWidth": 0.39384
+        },
+        "rear": {
+          "neck": {
+            "x": 0.50121,
+            "y": 0.76114
+          },
+          "headWidth": 0.39076
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.4994,
+          "y": 0.76215,
+          "width": 0.2414
+        },
+        "side": {
+          "x": 0.49987,
+          "y": 0.7629,
+          "width": 0.25409
+        },
+        "rear": {
+          "x": 0.50121,
+          "y": 0.76114,
+          "width": 0.2521
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    },
+    {
+      "id": "hair-20",
+      "label": "Low ribbon ponytail",
+      "kind": "head",
+      "views": {
+        "front": "assets/cheonmah-raster/hair/hair-20-front.webp",
+        "side": "assets/cheonmah-raster/hair/hair-20-side.webp",
+        "rear": "assets/cheonmah-raster/hair/hair-20-rear.webp"
+      },
+      "viewAnchors": {
+        "front": {
+          "neck": {
+            "x": 0.50023,
+            "y": 0.76203
+          },
+          "headWidth": 0.37419
+        },
+        "side": {
+          "neck": {
+            "x": 0.50053,
+            "y": 0.76114
+          },
+          "headWidth": 0.3381
+        },
+        "rear": {
+          "neck": {
+            "x": 0.49962,
+            "y": 0.76121
+          },
+          "headWidth": 0.39007
+        }
+      },
+      "neckAnchor": {
+        "front": {
+          "x": 0.50023,
+          "y": 0.76203,
+          "width": 0.24141
+        },
+        "side": {
+          "x": 0.50053,
+          "y": 0.76114,
+          "width": 0.21813
+        },
+        "rear": {
+          "x": 0.49962,
+          "y": 0.76121,
+          "width": 0.25166
+        }
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "width": 512,
+      "height": 512,
+      "generated": true
+    }
+  ]
+}

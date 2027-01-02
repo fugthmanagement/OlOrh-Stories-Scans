@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "origin": "Original AI-generated raster illustrations created for OlOrh; not extracted from existing webtoon panels.",
+  "presets": [
+    {
+      "id": "hero-stand-front",
+      "cast": "hero",
+      "pose": "Stand",
+      "view": "front",
+      "label": "Jin Ha · front",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/jin-front.webp",
+      "body": "cheonmah-raster/bodies/jin-front.webp",
+      "neckAnchor": {
+        "x": 0.5163,
+        "y": 0.1389,
+        "width": 0.0807
+      },
+      "headBox": {
+        "x": 0.3913,
+        "y": 0.0043,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "hero-walk-side",
+      "cast": "hero",
+      "pose": "Walk",
+      "view": "side",
+      "label": "Jin Ha · walking right",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/jin-walk-right.webp",
+      "facing": "right",
+      "actorIds": [
+        "c1p2s1a0",
+        "c1p2s4a0",
+        "c1p19s1a0",
+        "c1p19s4a0",
+        "c1p23s1a0",
+        "c1p37s1a0",
+        "c2p0s1a0",
+        "c2p5s3a0",
+        "c3p0s1a0",
+        "c4p5s1a0"
+      ],
+      "body": "cheonmah-raster/bodies/jin-walk-right.webp",
+      "neckAnchor": {
+        "x": 0.5007,
+        "y": 0.1484,
+        "width": 0.0677
+      },
+      "headBox": {
+        "x": 0.3757,
+        "y": 0.0139,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "hero-stand-rear",
+      "cast": "hero",
+      "pose": "Stand",
+      "view": "rear",
+      "label": "Jin Ha · back",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/jin-back.webp",
+      "body": "cheonmah-raster/bodies/jin-back.webp",
+      "neckAnchor": {
+        "x": 0.5163,
+        "y": 0.1319,
+        "width": 0.0885
+      },
+      "headBox": {
+        "x": 0.3913,
+        "y": -0.0026,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "brute-stand-rear",
+      "cast": "brute",
+      "pose": "Stand",
+      "view": "rear",
+      "label": "Muscular sleeveless guard · back",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/guard-muscular-back.webp",
+      "body": "cheonmah-raster/bodies/guard-muscular-back.webp",
+      "neckAnchor": {
+        "x": 0.5078,
+        "y": 0.105,
+        "width": 0.0951
+      },
+      "headBox": {
+        "x": 0.3828,
+        "y": -0.0295,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "soldier-look-back-rear",
+      "cast": "soldier",
+      "pose": "Look back",
+      "view": "rear",
+      "label": "Slender guard · rear three-quarter",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/guard-slender-rear.webp",
+      "facing": "right",
+      "body": "cheonmah-raster/bodies/guard-slender-rear.webp",
+      "neckAnchor": {
+        "x": 0.5488,
+        "y": 0.105,
+        "width": 0.0911
+      },
+      "headBox": {
+        "x": 0.4238,
+        "y": -0.0295,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "elder-stand-front",
+      "cast": "elder",
+      "pose": "Stand",
+      "view": "front",
+      "label": "Silver-haired elder · front",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/elder-front.webp",
+      "body": "cheonmah-raster/bodies/elder-front.webp",
+      "neckAnchor": {
+        "x": 0.5046,
+        "y": 0.1267,
+        "width": 0.1016
+      },
+      "headBox": {
+        "x": 0.3796,
+        "y": -0.0078,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "hero-kneel-side",
+      "cast": "hero",
+      "pose": "Kneel",
+      "view": "side",
+      "label": "Jin Ha · kneeling",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/jin-kneel-right.webp",
+      "facing": "right",
+      "body": "cheonmah-raster/bodies/jin-kneel-right.webp",
+      "neckAnchor": {
+        "x": 0.6576,
+        "y": 0.2708,
+        "width": 0.069
+      },
+      "headBox": {
+        "x": 0.5326,
+        "y": 0.1363,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "hero-gesture-front",
+      "cast": "hero",
+      "pose": "Gesture",
+      "view": "front",
+      "label": "Jin Ha · gesturing",
+      "width": 768,
+      "height": 1152,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "composite": "cheonmah-raster/poses/jin-gesture-right.webp",
+      "body": "cheonmah-raster/bodies/jin-gesture-right.webp",
+      "neckAnchor": {
+        "x": 0.4141,
+        "y": 0.1224,
+        "width": 0.0977
+      },
+      "headBox": {
+        "x": 0.2891,
+        "y": -0.0122,
+        "w": 0.25,
+        "h": 0.1606
+      }
+    },
+    {
+      "id": "jin-shout",
+      "cast": "hero",
+      "pose": "Stand",
+      "view": "front",
+      "shot": "close",
+      "expression": "shout",
+      "label": "Jin Ha · shouting",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.587,
+        "y": 0.98
+      },
+      "composite": "cheonmah-raster/portraits/jin-shout.webp",
+      "auto": false
+    },
+    {
+      "id": "jin-tired",
+      "cast": "hero",
+      "pose": "Stand",
+      "view": "front",
+      "shot": "close",
+      "expression": "tired",
+      "label": "Jin Ha · weary",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.618,
+        "y": 0.98
+      },
+      "composite": "cheonmah-raster/portraits/jin-tired.webp",
+      "auto": false,
+      "actorIds": [
+        "c1p2s2a0"
+      ]
+    },
+    {
+      "id": "jin-profile",
+      "cast": "hero",
+      "pose": "Stand",
+      "view": "side",
+      "shot": "close",
+      "expression": "calm",
+      "label": "Jin Ha · right profile",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.631,
+        "y": 0.98
+      },
+      "composite": "cheonmah-raster/portraits/jin-profile.webp",
+      "auto": false,
+      "facing": "right"
+    },
+    {
+      "id": "elder-portrait",
+      "cast": "elder",
+      "pose": "Stand",
+      "view": "front",
+      "shot": "close",
+      "expression": "calm",
+      "label": "Silver-haired elder · portrait",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.588,
+        "y": 0.98
+      },
+      "composite": "cheonmah-raster/portraits/elder-portrait.webp",
+      "auto": false
+    }
+  ],
+  "hairStyles": [],
+  "sceneArt": [
+    {
+      "id": "long-road-walk",
+      "actorId": "c1p2s1a0",
+      "label": "The long road · illustrated side walk",
+      "src": "cheonmah-raster/panels/long-road-walk.webp",
+      "fit": "contain",
+      "auto": true
+    },
+    {
+      "id": "long-road-tired",
+      "actorId": "c1p2s2a0",
+      "label": "The long road · weary portrait",
+      "src": "cheonmah-raster/panels/long-road-tired.webp",
+      "fit": "cover",
+      "auto": true
+    },
+    {
+      "id": "rear-observers-hall",
+      "label": "Two rear observers · timber academy",
+      "src": "cheonmah-raster/panels/rear-observers-hall.webp",
+      "fit": "contain",
+      "auto": false
+    },
+    {
+      "id": "adult-emotional-shout",
+      "label": "Adult emotional shout · misty mountains",
+      "src": "cheonmah-raster/panels/adult-emotional-shout.webp",
+      "fit": "cover",
+      "auto": false
+    },
+    {
+      "id": "mother-child-shout",
+      "actorId": "c1p1s4a0",
+      "label": "Jin Ha age eight · Mother!",
+      "src": "cheonmah-raster/panels/mother-child-shout.webp",
+      "fit": "cover",
+      "auto": true
+    },
+    {
+      "id": "long-road-walk-later",
+      "actorId": "c1p2s4a0",
+      "label": "The long road · rear three-quarter walk",
+      "src": "cheonmah-raster/panels/long-road-walk-later.webp",
+      "fit": "contain",
+      "auto": true
+    }
+  ]
+}

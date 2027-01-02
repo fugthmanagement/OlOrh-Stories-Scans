@@ -1,3 +1,4 @@
+import{normalizeHairStyle,renderRasterHead}from'./cheonmah-raster.js';
 import{HAIRS,hairArt}from'./cheonmah-hair.js';
 // Character tool: anatomy, poses, faces and first-person hands. Used by reader, editor and exports.
 const P=(d,fill='none',stroke='#0b0e16',w=1.4,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${Math.round(w*62)/100}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
@@ -10,6 +11,7 @@ export const mix=(c,to,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2)
 const pose=(aL,aR,lL,lR,o={})=>({aL,aR,lL,lR,lean:0,hip:0,drop:0,...o});
 export const RIG={
  Stand:pose([[-27,2],[-29,36]],[[29,2],[32,36]],[[-14,104],[-19,160]],[[15,104],[21,160]]),
+ Gesture:pose([[-26,2],[-28,35]],[[39,-6],[54,-31]],[[-16,104],[-21,160]],[[18,105],[25,160]],{lean:2}),
  Walk:pose([[-20,2],[-8,34]],[[22,1],[16,34]],[[-18,103],[-38,157]],[[22,100],[29,160]],{lean:4}),
  'Walk step':pose([[-31,0],[-40,30]],[[32,0],[42,27]],[[2,102],[-14,148]],[[12,106],[12,160]],{lean:5}),
  Run:pose([[-40,-8],[-36,-36]],[[34,6],[54,-14]],[[-34,94],[-66,122]],[[34,88],[30,152]],{lean:19}),
@@ -74,7 +76,7 @@ const SHAPES={
 };
 const shapeOf=a=>SHAPES[a.shape]||(a.shape==='soldier'?SHAPES[['soldierA','soldierB','soldierC'][a.face%3]]:a.face%4===1?SHAPES.elder:SHAPES.hero);
 // Head is drawn around (0,0): crown at -30, chin at 28.
-export function head(a,r,{back=false}={}){
+export function head(a,r,{back=false}={}){a={...a,hairStyle:normalizeHairStyle(a)};
  const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),elder=a.face%4===1,narrow=a.face%4===2,scar=a.face%4===3;
  const ex=EXPRESSIONS.includes(a.expression)?a.expression:elder?'calm':'calm';
  const K=shapeOf(a),fem=a.shape==='female',sold=a.shape==='soldier',brute=a.shape==='brute',lord=a.shape==='lord';
@@ -138,7 +140,7 @@ export function head(a,r,{back=false}={}){
  return s}
 
 // Head turned the way the body is travelling (to the right; the figure mirrors it for left).
-export function sideHead(a,r){const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),styled=HAIRS[a.hairStyle]?hairArt(a.hairStyle,'side',hair):null,long=!styled&&a.hairStyle!=='short',mad=['angry','grit','shout'].includes(a.expression);
+export function sideHead(a,r){a={...a,hairStyle:normalizeHairStyle(a)};const skin=okColor(a.skin,'#d2a88e'),hair=okColor(a.hair,'#161a28'),styled=HAIRS[a.hairStyle]?hairArt(a.hairStyle,'side',hair):null,long=!styled&&a.hairStyle!=='short',mad=['angry','grit','shout'].includes(a.expression);
  let s=styled?styled.behind:'';if(long){let m=P('M-4 -30Q-30 -26 -26 12L-8 10Z',hair);for(let i=0;i<7;i++)m+=lock(-16,-16,-34-r()*8,4+i*3,-34-r()*18+i*2,20+r()*20+i*2,6,hair);s+=merge(m)}
  s+=P('M-14 -24Q4 -34 17 -20Q21 -12 20 -6L27 5Q27 8 21 8L21 13L18 15L21 17Q21 25 13 27Q2 27 -6 18L-12 14Z',skin,'#1c1216',1.35);
  s+=P('M-4 -2q-8 -5 -8 5q1 8 8 6',skin,'#241a1c',1.1);
@@ -198,7 +200,7 @@ export function figure(a,era,r){
  // neck and head
  const nk=up([0,-46]),hd=up([back?0:2,-66]);
  out+=P(`M${nk[0]-7} ${nk[1]+3}L${hd[0]-7} ${hd[1]+12}L${hd[0]+8} ${hd[1]+12}L${nk[0]+8} ${nk[1]+3}Z`,mix(skin,'#3a1a26',.35),'#1c1216',1.1);
- out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .88)">`+(!back&&TRAVEL.includes(a.pose)&&a.shot!=='close'?sideHead(a,r):head(a,r,{back}))+'</g>';
+ out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*.35)}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*100)/100} .88)">`+(renderRasterHead(a,back?'rear':a.view==='side'||(TRAVEL.includes(a.pose)&&a.shot!=='close')?'side':'front')||(!back&&(a.view==='side'||(TRAVEL.includes(a.pose)&&a.shot!=='close'))?sideHead(a,r):head(a,r,{back})))+'</g>';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-46)}Q${T(0,-35)} ${T(15,-46)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp&&!back)out+=arm(sR,R.aR,false,palm);
@@ -214,3 +216,4 @@ export function povHands(kind,h,cloth='#27324a',skin='#d2a88e',era='ancient'){
  if(kind==='palm')return arm([760,h+90],[470,h-250],true);
  if(kind==='sword')return `<g transform="translate(440 ${h-150}) rotate(-26) scale(4.6)">`+weapon([0,0],0,era,true,'#b99a5b')+'</g>'+arm([720,h+110],[452,h-135],false);
  return ''}
+
