@@ -15,12 +15,17 @@
       {
        "who": "mother",
        "mood": "shout",
-       "say": "Run, Jin! Do not look back!"
+       "say": "Soldiers! Run, Jin! Do not look back!"
       },
       {
        "who": "soldier",
        "do": "charges",
        "count": 6
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "Mother, who are those men?"
       },
       {
        "who": "mok",
@@ -35,7 +40,15 @@
       {
        "who": "mother",
        "mood": "grit",
-       "say": "There is no book. You will never have it."
+       "say": "There is no book. Tell your lord he burned us for nothing."
+      },
+      {
+       "who": "mok",
+       "mood": "angry",
+       "say": "Then you are no use to him."
+      },
+      {
+       "tell": "Mok raised his sword. Jin watched from behind the well."
       }
      ],
      "scarf": true
@@ -44,6 +57,9 @@
      "title": "The last words @ fire",
      "place": "mountain",
      "beats": [
+      {
+       "tell": "When the soldiers left, Jin crawled back to her."
+      },
       {
        "who": "mother",
        "mood": "tired",
@@ -55,9 +71,14 @@
        "say": "Mother, get up. Please get up!"
       },
       {
+       "who": "jin",
+       "mood": "tears",
+       "say": "Who is Elder Seo?"
+      },
+      {
        "who": "mother",
        "mood": "calm",
-       "say": "He taught me the Empty Palm. I taught it to you."
+       "say": "My teacher. He taught me the Empty Palm, and I taught it to you."
       },
       {
        "tell": "Her hand opened. The palm was empty."
@@ -113,7 +134,12 @@
       {
        "who": "jin",
        "mood": "calm",
-       "say": "I am here to see Elder Seo. Move, please."
+       "say": "I am looking for Elder Seo. Please let me pass."
+      },
+      {
+       "who": "soldier",
+       "mood": "smirk",
+       "say": "The old hermit? Nobody goes up to him."
       },
       {
        "who": "soldier",
@@ -168,7 +194,17 @@
       {
        "who": "elder",
        "mood": "calm",
-       "say": "Boy. Who taught you the Empty Palm?"
+       "say": "Boy. Who taught you that palm?"
+      },
+      {
+       "who": "jin",
+       "mood": "shocked",
+       "say": "Are you Elder Seo?"
+      },
+      {
+       "who": "elder",
+       "mood": "calm",
+       "say": "Come inside. We will talk over tea."
       }
      ],
      "scarf": true
@@ -185,12 +221,12 @@
       {
        "who": "elder",
        "mood": "closed",
-       "say": "I know no one by that name."
+       "say": "I do not know that name."
       },
       {
        "who": "jin",
        "mood": "angry",
-       "say": "You are lying. She told me you were her teacher."
+       "say": "You are lying. With her last breath she told me you were her teacher."
       },
       {
        "who": "elder",
@@ -201,6 +237,16 @@
        "who": "jin",
        "mood": "grit",
        "say": "Soldiers burned my home. I have no home to go to."
+      },
+      {
+       "who": "elder",
+       "mood": "closed",
+       "say": "That is not my concern."
+      },
+      {
+       "who": "jin",
+       "mood": "grit",
+       "say": "Then I will kneel until it is."
       }
      ],
      "scarf": true
@@ -226,7 +272,7 @@
       {
        "who": "jin",
        "mood": "tired",
-       "say": "Elder, who is Lord Baek? Why did he want my mother's book?"
+       "say": "Elder, the man who killed her served a Lord Baek. Who is he?"
       },
       {
        "who": "elder",
@@ -247,12 +293,12 @@
       {
        "who": "elder",
        "mood": "calm",
-       "say": "Dead people do not need answers. Neither do boys who will join them."
+       "say": "Ask about Lord Baek and you will die. The dead need no answers."
       },
       {
        "who": "jin",
        "mood": "angry",
-       "say": "If you will not tell me, I will beat it out of you!"
+       "say": "Then I will make you tell me!"
       },
       {
        "who": "jin",
@@ -262,7 +308,7 @@
       {
        "who": "elder",
        "mood": "smirk",
-       "say": "Try."
+       "say": "Try. Land one blow and I will answer one question."
       }
      ],
      "scarf": true
@@ -385,7 +431,7 @@
       {
        "who": "elder",
        "mood": "tired",
-       "say": "Very well. Yun Hwa was my student. She was like a daughter to me."
+       "say": "A promise is a promise. Yun Hwa was my student. She was like a daughter to me."
       },
       {
        "who": "jin",
@@ -395,7 +441,7 @@
       {
        "who": "elder",
        "mood": "calm",
-       "say": "I taught her a secret. Lord Baek killed your village to steal it."
+       "say": "I taught her a secret art. Lord Baek burned your village to get it."
       },
       {
        "who": "jin",
@@ -437,8 +483,13 @@
       },
       {
        "who": "elder",
-       "mood": "angry",
+       "mood": "calm",
        "say": "It has five steps. Most people break on the first."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "I will not break."
       }
      ],
      "scarf": true
@@ -837,7 +888,7 @@
       {
        "who": "elder",
        "mood": "tired",
-       "say": "He is nineteen now, Yun Hwa. He is almost better than me."
+       "say": "Yun Hwa, your son is twenty now. He is almost better than me."
       }
      ],
      "scarf": true
@@ -860,9 +911,14 @@
        "say": "Black Pine soldiers."
       },
       {
+       "who": "jin",
+       "mood": "grit",
+       "say": "That voice. It is the man from the fire."
+      },
+      {
        "who": "mok",
        "mood": "shout",
-       "say": "Old man! Bring out Yun Hwa's son!"
+       "say": "Old man! My scout saw the boy. Bring out Yun Hwa's son!"
       },
       {
        "who": "elder",
@@ -967,12 +1023,12 @@
       {
        "who": "jin",
        "mood": "angry",
-       "say": "You burned Willow Village."
+       "say": "You killed my mother."
       },
       {
        "who": "mok",
        "mood": "smirk",
-       "say": "On Lord Baek's order. Your mother begged me to spare you."
+       "say": "On Lord Baek's order. She begged me to spare you."
       },
       {
        "who": "jin",
@@ -1093,6 +1149,11 @@
      "place": "bridge",
      "beats": [
       {
+       "who": "elder",
+       "mood": "tired",
+       "say": "He will be back with an army. We have to leave."
+      },
+      {
        "tell": "Mok fled to call for more men. Jin carried the old man across the bridge."
       },
       {
@@ -1182,6 +1243,9 @@
        "who": "jin",
        "mood": "angry",
        "say": "So my village burned because of you."
+      },
+      {
+       "tell": "The old man did not look away."
       },
       {
        "who": "elder",
@@ -1298,7 +1362,17 @@
      "place": "gate",
      "beats": [
       {
-       "tell": "Before Lord Baek, there was Mok. His fort stood at the foot of the mountain."
+       "who": "elder",
+       "mood": "tired",
+       "say": "Go to Baek if you must. My leg is hurt. I will follow."
+      },
+      {
+       "who": "jin",
+       "mood": "calm",
+       "say": "Mok first. He has crawled back to his fort."
+      },
+      {
+       "tell": "The Black Pine fort stood at the foot of the mountain."
       },
       {
        "who": "jin",
@@ -1406,7 +1480,7 @@
       {
        "who": "jin",
        "mood": "calm",
-       "say": "You made him."
+       "say": "You made me one."
       },
       {
        "who": "mok",
@@ -1499,7 +1573,7 @@
    "title": "The Road to the Alliance",
    "pages": [
     {
-     "title": "The village that hid him",
+     "title": "The hungry village",
      "place": "village",
      "beats": [
       {
@@ -1712,9 +1786,12 @@
    "title": "The Alliance Hall",
    "pages": [
     {
-     "title": "The invitation",
+     "title": "The road to the hall",
      "place": "village",
      "beats": [
+      {
+       "tell": "Past the broken gate, Lord Baek waited in the great hall of the Alliance."
+      },
       {
        "tell": "News ran faster than horses. A demon was coming to the Martial Alliance."
       },
@@ -1730,7 +1807,7 @@
       {
        "who": "soldier",
        "mood": "angry",
-       "say": "Lord Baek has a thousand men. You are one."
+       "say": "Turn back! Lord Baek has a thousand men, and you are one."
       },
       {
        "who": "jin",
@@ -1833,7 +1910,7 @@
       {
        "who": "jin",
        "mood": "calm",
-       "say": "The art was in her. Now it is in me."
+       "say": "My mother was the book. Now the art is in me."
       },
       {
        "who": "lord",
@@ -2051,7 +2128,7 @@
       {
        "who": "elder",
        "mood": "tired",
-       "say": "I forgave you too early, once."
+       "say": "Do not ask me, brother. Ask the boy."
       }
      ],
      "scarf": true
@@ -2061,9 +2138,12 @@
      "place": "hall",
      "beats": [
       {
+       "tell": "Elder Seo limped through the broken doors. He had followed his student."
+      },
+      {
        "who": "jin",
        "mood": "calm",
-       "say": "You will not die today. You will kneel before every village you harmed."
+       "say": "I will not forgive you. But you will live, and kneel before every village you harmed."
       },
       {
        "who": "lord",
@@ -2077,7 +2157,7 @@
       {
        "who": "elder",
        "mood": "smirk",
-       "say": "The demon has better manners than you."
+       "say": "Even a demon can show mercy. Remember that."
       },
       {
        "tell": "And so the story of Cheonma began."

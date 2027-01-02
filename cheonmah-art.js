@@ -113,9 +113,15 @@ function wrap(s,max=31){const rows=[''];for(const word of String(s||'').split(/\
 function ragged(x,y,w,h,r){const pts=[];const edge=(ax,ay,bx,by)=>{const n=Math.max(4,Math.round(Math.hypot(bx-ax,by-ay)/14));for(let i=0;i<n;i++){const t=i/n;pts.push((ax+(bx-ax)*t+(r()-.5)*5).toFixed(1)+' '+(ay+(by-ay)*t+(r()-.5)*5).toFixed(1))}};edge(x,y,x+w,y);edge(x+w,y,x+w,y+h);edge(x+w,y+h,x,y+h);edge(x,y+h,x,y);return 'M'+pts.join('L')+'Z'}
 function lettering(text,kind,h,r,who){if(!text)return '';const lines=wrap(String(text).toUpperCase(),24),lh=37,w=Math.min(660,Math.max(260,Math.max(...lines.map(x=>x.length))*20+64)),hh=lines.length*lh+36,x=(720-w)/2,y=kind==='bottom'?h-hh-26:26;
  const box=kind==='speech'?`M${x+42} ${y}H${x+w-42}Q${x+w} ${y} ${x+w} ${y+hh/2}Q${x+w} ${y+hh} ${x+w-42} ${y+hh}H${x+42}Q${x} ${y+hh} ${x} ${y+hh/2}Q${x} ${y} ${x+42} ${y}Z`:ragged(x,y,w,hh,r);
- return '<g>'+(kind==='speech'?path(`M${x+w*.56} ${y+hh-8}l34 40 -6 -44`,'#fff','#08090d',4):'')+path(box,'#fff','#08090d',4.5)+`<text text-anchor="middle" font-family="'Comic Neue','Arial Narrow',Arial,sans-serif" font-size="30" font-weight="800" font-style="italic" fill="#08090d">`+lines.map((l,i)=>`<tspan x="360" y="${y+46+i*lh}">${E(l)}</tspan>`).join('')+'</text>'+(who?nametag(who,x,y):'')+'</g>'}
+ return '<g>'+(kind==='speech'?path(`M${x+w*.56} ${y+hh-8}l34 40 -6 -44`,'#fff','#08090d',4):'')+path(box,kind==='speech'?'#fff':'#141722',kind==='speech'?'#08090d':'#e8d9b0',4.5)+`<text text-anchor="middle" font-family="'Comic Neue','Arial Narrow',Arial,sans-serif" font-size="30" font-weight="800" font-style="italic" fill="${kind==='speech'?'#08090d':'#f3ecd8'}">`+lines.map((l,i)=>`<tspan x="360" y="${y+46+i*lh}">${E(l)}</tspan>`).join('')+'</text>'+(who?nametag(who,x,y):'')+'</g>'}
 function nametag(who,x,y){const t=String(who).slice(0,18).toUpperCase(),w=t.length*13+30,left=Math.max(12,x+10);return `<rect x="${left}" y="${y-18}" width="${w}" height="30" rx="7" fill="#08090d" stroke="#fff" stroke-width="2"/><text x="${left+w/2}" y="${y+4}" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#ffd98a">${E(t)}</text>`}
 function sfx(text,h){if(!text)return '';const t=E(String(text).slice(0,14).toUpperCase());return `<g font-family="Impact,'Arial Black',sans-serif" font-style="italic" font-weight="900" paint-order="stroke" stroke="#08090d" stroke-width="11" stroke-linejoin="round" fill="#fff"><text x="26" y="${h*.6}" font-size="62" transform="rotate(-16 100 ${h*.6})">${t}</text></g>`}
+function star(x,y,big,small,n,fill,r){const p=[];for(let i=0;i<n*2;i++){const q=i/(n*2)*Math.PI*2,d=(i%2?small:big)*(.7+r()*.6);p.push((x+Math.cos(q)*d).toFixed(1)+' '+(y+Math.sin(q)*d).toFixed(1))}return path('M'+p.join('L')+'Z',fill,'none',0)}
+function clash(scene,h,r){const [a,b]=scene.actors,two=b&&b.view!=='back',x=two?(a.x+b.x)/2:a.x+(a.facing==='left'?-70:70)*a.scale,y=a.y-25*a.scale,hot=scene.effect==='slash';
+ let s=`<g data-clash="1">`+star(x,y,105,34,12,hot?'#ff9a5c':'#ffd45c',r)+star(x,y,62,20,10,'#fff8e0',r);
+ for(let i=0;i<22;i++){const q=r()*Math.PI*2,d=60+r()*110,z=3+r()*7;s+=path(`M${x+Math.cos(q)*d} ${y+Math.sin(q)*d}l${z} ${z*.4} ${-z*.5} ${z}Z`,i%2?'#1c1418':'#fff1bf','none',0)}
+ return s+'</g>'}
+function focus(h,r){let s='';for(let i=0;i<70;i++){const q=r()*Math.PI*2,c=Math.cos(q),n=Math.sin(q),w=.008+r()*.014,d=.72+r()*.25;s+=`M${(360+c*360*d).toFixed(0)} ${(h/2+n*h/2*d).toFixed(0)}L${(360+Math.cos(q-w)*900).toFixed(0)} ${(h/2+Math.sin(q-w)*900).toFixed(0)}L${(360+Math.cos(q+w)*900).toFixed(0)} ${(h/2+Math.sin(q+w)*900).toFixed(0)}Z`}return `<path d="${s}" fill="#0b0d14" opacity=".55"/>`}
 let serial=0;
 export function renderScene(scene,{preview=false}={}){
  const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial);
@@ -123,7 +129,9 @@ export function renderScene(scene,{preview=false}={}){
  const mood={'Night sky':'#7488b8','Ink black':'#8d93ab','Blood moon':'#c98a86','Burning village':'#f0a877','Training cave':'#8fb3c4','Alliance hall':'#d6a98c'}[scene.background]||'#e6ded0';
  if(!preview)art=`<g filter="url(#${id}far)">${art}</g><rect width="720" height="${h}" fill="${mood}" opacity=".14"/>`;
  const key=ERAS[scene.era]?scene.era:'ancient';
+ const fight=!preview&&(scene.effect==='impact'||scene.effect==='slash');
  for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=figure(a,key,rng((+scene.seed||1)+a.face*97+7));
+ if(fight&&(scene.actors||[]).length)art+=clash(scene,h,r);
  if(VIEWS.includes(scene.pov)&&scene.pov!=='none')art+=povHands(scene.pov,h,scene.povCloth,scene.povSkin,key);
  if(scene.breath){const a=(scene.actors||[])[0];if(a)for(let i=0;i<14;i++)art+=ellipse((a.x+(i%2?1:-1)*(8+r()*38)*a.scale).toFixed(1),(a.y-56*a.scale+r()*16*a.scale).toFixed(1),(3+r()*10)*a.scale*.5,(2+r()*5)*a.scale*.5,'#eaf4ff',`opacity="${(.03+r()*.07).toFixed(2)}"`)}
  if(scene.effect==='slash'){
@@ -131,6 +139,7 @@ export function renderScene(scene,{preview=false}={}){
  }
  if(scene.effect==='wind'||scene.effect==='slash')for(let i=0;i<58;i++){let x=r()*720,y=r()*h;art+=line(x,y,x+22+r()*60,y-8-r()*15,i%3?'#e4ece5':'#e5b784',.7+r()*1.2,.18+r()*.4)}
  if(scene.effect==='impact'){for(let i=0;i<14;i++){let angle=r()*Math.PI*2,rad=45+r()*135;art+=line(360+Math.cos(angle)*rad,h*.53+Math.sin(angle)*rad,360+Math.cos(angle)*(rad+30),h*.53+Math.sin(angle)*(rad+30),'#eac68f',2,.8)}}
+ if(fight)art=`<g transform="rotate(${scene.seed%2?-4:4} 360 ${h/2}) translate(360 ${h/2}) scale(1.1) translate(-360 ${-h/2})">${art}</g>`+focus(h,r);
  art+=`<rect width="720" height="${h}" fill="${mood}" style="mix-blend-mode:multiply" opacity=".38" pointer-events="none"/>`;
  art+=`<rect width="720" height="${h}" fill="url(#${id}vignette)" pointer-events="none"/><rect width="720" height="${h}" filter="url(#${id}grain)" opacity=".10" pointer-events="none"/>`;
  if(!preview)art+=sfx(scene.sfx,h)+lettering(scene.text,scene.lettering,h,r,scene.speaker);
