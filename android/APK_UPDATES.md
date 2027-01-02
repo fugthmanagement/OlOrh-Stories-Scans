@@ -27,3 +27,18 @@ The native bridge contacts only the fixed HTTPS GitHub Pages project URL. It acc
 Files are first staged into private app storage. The active edition is untouched until all files pass; an incomplete update is discarded. Each edition is served through the existing secure local asset origin with a restrictive Content Security Policy, so IndexedDB and localStorage remain on the same device. Previous or built-in workspace recovery is available even offline. If the updated workspace cannot open, use Android Back at its root to reach native recovery. Keep important draft exports: rolling back web code is not a rollback of changes a newer editor made to your private draft format.
 
 The GitHub publication step must run `node tools/content-manifest.mjs` after story data changes and then `node tools/workspace-manifest.mjs` after all web workspace changes; commit both manifests together with the actual files. CI checks that the snapshot matches the publisher's tree. The native update mechanism rejects older releases and keeps the existing workspace on network, hash or storage failure. Updating Android permissions, WebView settings, native bridges or package signing still requires a signed APK.
+
+## Native Reader 3.0
+
+OlOrh now opens the native Android reader, not the compatibility web workspace. Native story pages are WebP raster images of the existing original illustrations; each logical page keeps its number even if a tall illustration is split into smaller images. Original novel text is bundled with each chapter. The sole launcher is `NativeReaderActivity`; the original studio remains available through **Advanced Create** using the same local draft storage. Device data is not migrated to a different package.
+
+CI generates `android/app/build/generated/native-reader-assets/native-reader/` and `dist/native-content/` once per revision before Gradle, verifies the complete native catalog, text and page hashes against both the chapter ZIP archives and APK bytes, then verifies the APK launcher and signer. For a local build from the repository root, install Playwright and Chromium, run:
+
+```sh
+node android/tools/build-native-content.mjs --out android/app/build/generated/native-reader-assets/native-reader --release-dir dist/native-content --revision "$(git rev-parse HEAD)" --jobs 2
+python3 android/tools/verify-native-content.py android/app/build/generated/native-reader-assets/native-reader dist/native-content
+(cd android && gradle --no-daemon testDebugUnitTest assembleDebug)
+python3 android/tools/verify-native-content.py android/app/build/outputs/apk/debug/app-debug.apk dist/native-content
+```
+
+The content feed is published before the APK on its own immutable `native-content-<7-character SHA>` prerelease. The feed `native-catalog.json` identifies the full commit and the expected archive sizes and SHA-256 hashes. The old web workspace updater remains isolated to Advanced Create. Native app updates still require an APK installation and compatible signer; export important drafts before replacing any preview.

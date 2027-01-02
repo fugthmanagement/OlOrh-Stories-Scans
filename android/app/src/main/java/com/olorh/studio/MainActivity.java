@@ -161,7 +161,12 @@ public final class MainActivity extends Activity {
         // Clean only abandoned export staging files, never the WebView/IndexedDB data.
         File[] stale = getCacheDir().listFiles((dir,name) -> name.startsWith("olorh-export-"));
         if (stale != null) for (File f : stale) f.delete();
-        if (state == null || web.restoreState(state) == null) web.loadUrl(START);
+        if (state == null || web.restoreState(state) == null) {
+            // An explicit native-reader launch always opens the existing drawing editor.
+            // The local origin and Activity preference file remain unchanged.
+            final boolean advancedCreate = getIntent() != null && getIntent().getBooleanExtra("advanced_create", false);
+            web.loadUrl(advancedCreate ? START + "?view=studio" : START);
+        }
     }
 
     static boolean isLocal(Uri u) {

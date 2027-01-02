@@ -1,4 +1,4 @@
-name: OlOrh Android offline preview
+name: OlOrh native Android reader preview
 on:
   push:
     branches: [main]
@@ -32,7 +32,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,6 +50,7 @@ jobs:
           node tools/content-manifest.mjs --check
           node tools/workspace-manifest.mjs --check
           npm test
+          python3 android/tools/test-native-architecture.py
       - name: Verify illustrated reader in Chromium
         run: |
           npm install --no-save --package-lock=false playwright
@@ -58,7 +59,14 @@ jobs:
           node tests/reader-app-browser.cjs
           node tests/cheonmah-browser.cjs
           node tests/android-offline-browser.cjs
-      - name: Build Android offline studio
+      - name: Export native chapter images, text and immutable release archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROMIUM_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          node android/tools/build-native-content.mjs --out android/app/build/generated/native-reader-assets/native-reader --release-dir dist/native-content --revision "$GITHUB_SHA" --jobs 2
+          python3 android/tools/verify-native-content.py android/app/build/generated/native-reader-assets/native-reader dist/native-content
+      - name: Build native Android reader with offline Advanced Create
         working-directory: android
         env:
           OLORH_PREVIEW_KEYSTORE_B64: ${{ secrets.OLORH_PREVIEW_KEYSTORE_B64 }}
@@ -90,8 +98,12 @@ jobs:
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/olorh-apk.txt"
           grep -F "package: name='com.olorh.studio.preview'" "$RUNNER_TEMP/olorh-apk.txt"
           grep -F "application-label:'OlOrh Studio'" "$RUNNER_TEMP/olorh-apk.txt"
+          grep -F "launchable-activity: name='com.olorh.studio.NativeReaderActivity'" "$RUNNER_TEMP/olorh-apk.txt"
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml > "$RUNNER_TEMP/olorh-manifest.txt"
+          test "$(grep -c 'android.intent.category.LAUNCHER' "$RUNNER_TEMP/olorh-manifest.txt")" -eq 1
           "$SIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/olorh-apk-signature.txt"
           python3 android/tools/verify-apk.py "$APK"
+          python3 android/tools/verify-native-content.py "$APK" dist/native-content
           mkdir -p dist
           cp "$APK" "dist/OlOrh-Studio-Preview-${GITHUB_SHA::7}.apk"
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
@@ -112,6 +124,22 @@ jobs:
         with:
           name: olorh-offline-preview
           path: dist
+      - name: Publish immutable native chapter feed before APK
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="native-content-${GITHUB_SHA::7}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern native-catalog.json --pattern '*.zip' --dir "$RUNNER_TEMP/native-feed"
+            for file in dist/native-content/native-catalog.json dist/native-content/*.zip; do
+              cmp "$file" "$RUNNER_TEMP/native-feed/$(basename "$file")"
+            done
+            echo "Existing immutable content release matches this build."
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Native Reader Content · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes "Verified offline raster chapter packs and original novel text. Install the native reader to get these updates." dist/native-content/native-catalog.json dist/native-content/*.zip
+          fi
       - name: Publish the signed separate Android preview
         shell: bash
         env:
@@ -123,8 +151,8 @@ jobs:
             echo "Release exists; its assets will not be overwritten."
             exit 1
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Studio Offline Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt dist/apk-update.json <<'NOTES'
-          Standalone bundled Android preview. Open the studio, blueprint editor, story reader and novel compiler without an Internet connection. The Downloads tab checks optional story updates when online; story downloads do not alter drafts or executable code. The separate Live workspace button verifies a complete GitHub Pages snapshot of the web drawing tools and stories, then activates it at the existing local origin with rollback. Settings can also check for a newer signed Android APK using the official GitHub release metadata. Import and export through Android's document picker.
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "OlOrh Studio Native Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt dist/apk-update.json <<'NOTES'
+          Native Android reader launches directly into native screens, with bundled story images and text available offline. Download chapter packs from the separate verified GitHub content feed. Advanced Create opens the original offline studio, preserving drafts and import/export tools.
 
           Package `com.olorh.studio.preview` has its own device storage, separate from your browser and other apps. Export project JSON backups before replacing any installation. This is a debug-signed preview, not a Play Store release. It is signed using the build runner's test key unless the owner configures a private persistent preview key; a later APK may require an explicit backup/restore when signatures differ. Do not uninstall an app containing important drafts before exporting them.
           NOTES

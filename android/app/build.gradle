@@ -8,8 +8,8 @@ android {
         minSdk 24
         targetSdk 34
         def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as int
-        versionCode 20000 + run
-        versionName "2.2.${run}-preview"
+        versionCode 30000 + run
+        versionName "3.0.${run}-preview"
     }
     // The existing preview package uses the runner debug key by default. The owner
     // can supply a persistent private preview key via repository secrets for
@@ -26,6 +26,7 @@ android {
         }
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/olorh-assets'))
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/native-reader-assets'))
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -48,3 +49,15 @@ tasks.register('bundleOfflineSite', Exec) {
     outputs.dir layout.buildDirectory.dir('generated/olorh-assets')
 }
 tasks.named('preBuild') { dependsOn 'bundleOfflineSite' }
+
+// Native raster pages are generated once before Gradle by the release exporter.
+// Fail early rather than silently emitting a web-only or empty APK.
+tasks.register('verifyNativeReaderContent') {
+    doLast {
+        def files = fileTree(layout.buildDirectory.dir('generated/native-reader-assets/native-reader'))
+        if (!files.files.any { it.name.endsWith('.json') } || !files.files.any { it.name.endsWith('.webp') || it.name.endsWith('.png') || it.name.endsWith('.jpg') }) {
+            throw new GradleException("Missing native reader pages: run android/tools/build-native-content.mjs before building")
+        }
+    }
+}
+tasks.named('preBuild') { dependsOn 'verifyNativeReaderContent' }
