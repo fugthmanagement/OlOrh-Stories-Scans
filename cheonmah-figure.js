@@ -1,6 +1,6 @@
 import{HAIRS,hairArt}from'./cheonmah-hair.js';
 // Character tool: anatomy, poses, faces and first-person hands. Used by reader, editor and exports.
-const P=(d,fill='none',stroke='#0b0e16',w=1.4,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${Math.round(w*62)/100}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const P=(d,fill='none',stroke='#0b0e16',w=1.4,extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${Math.round(w*55)/100}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
 const f=n=>Math.round(n*10)/10;
 const okColor=(c,d)=>/^#[a-f\d]{6}$/i.test(c||'')?c:d;
 export const mix=(c,to,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-t)+parseInt(to.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
@@ -50,7 +50,7 @@ function limb(points,widths,fill,line){
  const dots=(stroke)=>points.map((p,i)=>stroke&&!i?'':`<circle cx="${p[0]}" cy="${p[1]}" r="${f(widths[i]/2*.96)}" fill="${stroke?line:fill}"${stroke?` stroke="${line}" stroke-width="2"`:''}/>`).join('');
  const root=(a,b,wa,wb)=>{const d=shape(a,b,wa,wb),m=d.match(/^M(.+?)Q(.+?) (\S+ \S+)L(\S+ \S+)Q(\S+ \S+) (.+)Z$/);return m?`M${m[2]} ${m[3]}M${m[4]}Q${m[5]} ${m[6]}`:d};
  let out=parts.map((d,i)=>i?P(d,line,line,2):P(root(points[0],points[1],widths[0],widths[1]),'none',line,2)).join('')+dots(true)+parts.map(d=>P(d,fill,'none',0)).join('')+dots(false);
- const [a,b]=points.slice(-2);out+=P(shape(a,b,widths.at(-2)*.35,widths.at(-1)*.35),'#05070d','none',0,'opacity=".22"');
+ const [a,b]=points.slice(-2);out+=P(shape(a,b,widths.at(-2)*.35,widths.at(-1)*.35),'#05070d','none',0,'opacity=".1"');
  return out}
 function hand(p,prev,skin,open){const hang=!open&&Math.abs(Math.atan2(p[1]-prev[1],p[0]-prev[0])-Math.PI/2)<1;const ang=Math.atan2(p[1]-prev[1],p[0]-prev[0])*180/Math.PI;
  let s=`<g transform="translate(${p[0]} ${p[1]}) rotate(${f(ang)})${hang?' scale(1 -1)':''}">`;
@@ -226,11 +226,11 @@ export function figure(a,era,r){
  // Seen from behind, both shoulders tuck under the back so the arms grow out of it.
  if(back&&!closeUp)out+=arm(sR,R.aR,false,palm);
  out+=P(`M${T(-9,-46)}L${T(9,-46)}Q${T(23,-44)} ${T(26,-33)}L${T(19,-6)} ${T(13,22)} ${T(17,50)}Q${T(0,58)} ${T(-17,50)}L${T(-13,22)} ${T(-20,-6)} ${T(-26,-33)}Q${T(-23,-44)} ${T(-9,-46)}Z`,cloth,'none',0)+P(`M${T(-17,50)}L${T(-13,22)} ${T(-20,-6)} ${T(-26,-33)}Q${T(-23,-44)} ${T(-9,-46)}M${T(9,-46)}Q${T(23,-44)} ${T(26,-33)}L${T(19,-6)} ${T(13,22)} ${T(17,50)}`,'none',line,1.8);
- out+=P(`M${T(-26,-33)}L${T(-20,-6)} ${T(-13,22)} ${T(-17,50)} ${T(-6,52)} ${T(-6,10)} ${T(-14,-26)}Z`,'#05070d','none',0,'opacity=".45"');
+ out+=P(`M${T(-26,-33)}L${T(-20,-6)} ${T(-13,22)} ${T(-17,50)} ${T(-9,51)}Q${T(-3,6)} ${T(-18,-32)}Z`,'#05070d','none',0,'opacity=".2"');
  
  if(back){out+=P(`M${T(0,-44)}Q${T(3,0)} ${T(0,48)}M${T(-17,-30)}Q${T(-6,-18)} ${T(-4,0)}M${T(17,-30)}Q${T(6,-18)} ${T(4,0)}`,'none','#05070d',1.5,'opacity=".75"')}
  else{out+=P(`M${T(-9,-46)}L${T(1,-18)} ${T(9,-46)}Z`,skin,line,1)+P(`M${T(-12,-46)}L${T(-5,-47)} ${T(10,-12)} ${T(-8,24)} ${T(-13,20)} ${T(3,-10)}Z`,trim,'#0b0e16',1.2)+P(`M${T(11,-46)}L${T(5,-47)} ${T(-1,-29)} ${T(3,-22)}Z`,trim,'#0b0e16',1.2)}
- for(let i=0;i<9;i++){const x=-15+i*3.7;out+=P(`M${T(x,27)}q${f((r()-.5)*7)} -8 ${f((r()-.5)*9)} -${f(10+r()*12)}`,'none','#05070d',.8,'opacity=".6"')}
+ for(let i=0;i<4;i++){const x=-11+i*7;out+=P(`M${T(x,27)}q${f((r()-.5)*7)} -8 ${f((r()-.5)*9)} -${f(10+r()*12)}`,'none','#05070d',.7,'opacity=".35"')}
  // sash and its trailing ends
  out+=P(`M${T(-15,23)}Q${T(0,29)} ${T(15,23)}L${T(16,37)}Q${T(0,43)} ${T(-16,37)}Z`,ancient?'#7e2a2d':'#232633','#0b0e16',1.4)+P(`M${T(-14,28)}Q${T(0,33)} ${T(14,28)}M${T(-15,33)}Q${T(0,38)} ${T(15,33)}`,'none','#05070d',.8,'opacity=".7"');
  if(ancient)out+=P(`M${T(-13,33)}C${T(-36,38)} ${T(-30,62)} ${T(-56,66)}L${T(-42,70)} ${T(-50,80)}C${T(-24,72)} ${T(-26,50)} ${T(-8,39)}Z`,'#8f3032','#12070a',1.2);
