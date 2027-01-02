@@ -1,3 +1,13 @@
+# Patch list B (2027-01-02, second owner request). One push each. [x] = pushed.
+- [x] 10. Persistent identity: unique face/body per character, no twins in crowds, scars/lost arms/outfits/eyes remembered across chapters (`cheonmah-identity.js`)
+- [ ] 11. Bigger bodies, true side view (torso and arms in profile), front-facing feet, several footwear designs, proper kneel/bend
+- [ ] 12. Death system: varied dead poses, dead eyes, pale skin, wounds, blood pools, decapitation, heads on pikes (adults only)
+- [ ] 13. Procedural persistent world: locations with seed and layers, continuity across panels/pages, remains stay, scene tags for GOAP
+- [ ] 14. Combat impact: speed lines, debris, blood spray, dust, inner thoughts and friction
+- [ ] 15. Rewrite the whole story with a strong cold open (webtoon pacing) and regenerate
+
+Story tags from patch 10: `Mok gains scar cheek` (brow, cheek, eye, lip, nose, chest), `elder loses arm left|right|both`, `Jin wears demon` (village, travel, train, demon), `mother closes eyes` / `opens eyes`.
+
 # Patch list (2027-01-02) — owner request. Each number is its own push. [x] = pushed.
 - [x] 0. Rounder female skull, softer hero jaw (e75dad2)
 - [x] 1. Feet follow the legs (kicks, jumps, kneeling, front stance)

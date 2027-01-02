@@ -3,6 +3,7 @@
 // (a shortest-path search that satisfies each beat's goal and avoids repeating a shot).
 import {makeActor,makeScene,groupActor,changeEra,CAST} from './cheonmah-art.js';
 import {rankOf} from './cheonmah-power.js';
+import {emptyLedger,remember,isStateBeat,SCARS} from './cheonmah-identity.js';
 
 export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5,bo:6,mina:7,wol:8,han:9,spirit:10};
 const CHILDREN=['bo','mina'];
@@ -33,6 +34,9 @@ export function parseStory(text,title='My story'){
   else if((m=line.match(/^#\s*(.+)$/))){chapter={title:m[1],pages:[]};story.chapters.push(chapter);page=null}
   else if((m=line.match(/^>\s*(.+)$/)))needPage().beats.push({tell:m[1]});
   else if((m=line.match(/^([a-z ]+?)(?:\s+x(\d+))?(?:\s*\((\w+)\))?(?:\s+(thinks|to\s+[a-z ]+?))?\s*:\s*(.+)$/i))){const who=name(m[1]);if(!who)fail('I do not know that character');const mood=(m[3]||'calm').toLowerCase();if(!MOODS.includes(mood))fail('unknown face');const extra=(m[4]||'').toLowerCase(),listener=extra.startsWith('to ')?name(extra.slice(3)):undefined;if(extra.startsWith('to ')&&!listener)fail('I do not know the second character');needPage().beats.push({who,mood,say:m[5],...(m[2]?{count:+m[2]}:{}),...(extra==='thinks'?{thought:true}:{}),...(listener?{listener}:{})})}
+  // Permanent changes: "Mok gains scar cheek", "elder loses arm left", "Jin wears demon", "mother closes eyes".
+  else if((m=line.match(/^([a-z ]+?)\s+(?:gains\s+scar\s+(\w+)|loses\s+arm(?:\s+(left|right|both))?|wears\s+(\w+)|(closes|opens)\s+eyes)$/i))){const who=name(m[1]);if(!who)fail('I do not know that character');const scar=m[2]?.toLowerCase(),wear=m[4]?.toLowerCase();if(scar&&!SCARS.includes(scar))fail('scar must be '+SCARS.join(', '));if(wear&&!OUTFIT[wear])fail('unknown outfit');
+   needPage().beats.push({who,...(scar?{scar}:wear?{wear}:m[5]?{eyes:m[5].toLowerCase()}:{lose:{left:'L',right:'R'}[m[3]?.toLowerCase()]||'both'})})}
   else if((m=line.match(/^item\s+(scroll|pill)$/i)))needPage().beats.push({item:m[1].toLowerCase()});
   else if((m=line.match(ACT))&&ACTIONS[m[3].toLowerCase()]){const to=m[4]?name(m[4]):undefined;if(m[4]&&!to)fail('I do not know the second character');needPage().beats.push({who:name(m[1]),do:m[3].toLowerCase(),...(to?{to}:{}),...(m[2]?{count:+m[2]}:{})})}
   else fail('write "Jin: words", "Jin kicks Elder" or "> what happens"');
@@ -90,17 +94,19 @@ export function directChapter(story,number=1){
  const n=Math.max(1,Math.min(story.chapters.length,Math.trunc(+number)||1)),chapter=story.chapters[n-1];
  let seed=n*10000;
  // Ranks earned in earlier chapters carry forward.
- const rank={...story.ranks};for(const c of story.chapters.slice(0,n-1))for(const p of c.pages)for(const b of p.beats)if(b.rank)rank[b.who]=b.rank;const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord','han','wol','elder']),drawn=new Set();
+ const rank={...story.ranks};for(const c of story.chapters.slice(0,n-1))for(const p of c.pages)for(const b of p.beats)if(b.rank)rank[b.who]=b.rank;// What the body remembers from earlier chapters: scars, lost limbs, clothes.
+ const ledger=emptyLedger();for(const c of story.chapters.slice(0,n-1))for(const p of c.pages)for(const b of p.beats)remember(ledger,b);
+ const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord','han','wol','elder']),drawn=new Set();
  const pages=chapter.pages.map((page,pi)=>{
   (page.hurt||[]).forEach(w=>wounded.add(w));(page.heal||[]).forEach(w=>wounded.delete(w));if(page.scarf)scarf.add('jin');
   const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
   if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
   const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
-  const look=w=>({...((page.armless||[]).includes(w)?{armless:true}:{}),...(CHILDREN.includes(w)?{age:'child'}:{}),...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(rank[w]?{auraColor:['jin','bo','mina','spirit','elder'].includes(w)?'#8b3fd0':['han','wol'].includes(w)?'#5fc4ff':'#c7303c'}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!(page.armless||[]).includes(w)&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
+  const look=w=>({...((page.armless||[]).includes(w)?{armless:true}:{}),...(CHILDREN.includes(w)?{age:'child'}:{}),...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(ledger.scars[w]?{scars:[...ledger.scars[w]]}:{}),...(ledger.lost[w]?{lostArm:ledger.lost[w]}:{}),...(ledger.shut[w]?{eyesShut:true}:{}),...(w==='jin'?{cloth:(OUTFIT[ledger.outfit.jin]||wear)[0],trim:(OUTFIT[ledger.outfit.jin]||wear)[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(rank[w]?{auraColor:['jin','bo','mina','spirit','elder'].includes(w)?'#8b3fd0':['han','wol'].includes(w)?'#5fc4ff':'#c7303c'}:{}),...(ledger.outfit[w]&&w!=='jin'?{cloth:OUTFIT[ledger.outfit[w]][0],trim:OUTFIT[ledger.outfit[w]][1]}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!(page.armless||[]).includes(w)&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
   let last;
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{
-   const b={...raw};if(b.rank){rank[b.who]=b.rank;b.mood='calm'}if(b.say&&(b.listener||last)&&(b.listener||last)!==b.who&&!b.thought)b.other=b.listener||last;
+   const b={...raw};if(isStateBeat(b)){remember(ledger,b);return}if(b.rank){rank[b.who]=b.rank;b.mood='calm'}if(b.say&&(b.listener||last)&&(b.listener||last)!==b.who&&!b.thought)b.other=b.listener||last;
    // State first: what this beat changes stays true for the panels after it.
    if(b.do==='lies'||b.do==='sits'||b.do==='kneels')posture[b.who]=ACTIONS[b.do][0];else if(b.do&&b.who&&b.do!=='surrounds')delete posture[b.who];
    if(b.do==='takes')owns.add(b.who);if(b.do==='draws'){owns.add(b.who);drawn.add(b.who)}if(b.do==='sheathes')drawn.delete(b.who);if(SWORD.includes(b.do)){owns.add(b.who);drawn.add(b.who)}
