@@ -46,6 +46,17 @@ def image_size(b):
     raise AssertionError("Missing WebP dimension header")
 
 
+def authored_chapters():
+    """Use the checked-out story sources, not a previous edition's page total."""
+    root = pathlib.Path(__file__).resolve().parents[2]
+    mael = json.loads((root / "adaptation-long/manifest.json").read_text())
+    cheon = json.loads((root / "cheonmah-story.json").read_text())
+    return {
+        "maelstory": [(str(c["chapter"]), c["title"], c.get("pageCount", 0)) for c in mael["chapters"]],
+        "cheonmah": [(str(i + 1), c["title"], len(c["pages"])) for i, c in enumerate(cheon["chapters"])],
+    }
+
+
 def verify(read, names, release, label):
     catalog = json.loads(read("catalog.json"))
     assert catalog["schemaVersion"] == 1
@@ -57,7 +68,9 @@ def verify(read, names, release, label):
     pages = images = chapters = novels = 0
     assert {s["id"] for s in catalog["stories"]} == {"maelstory", "cheonmah"}
     assert len(catalog["stories"]) == 2
+    authored = authored_chapters()
     for story in expected["stories"]:
+        assert [(c["id"], c["title"], c["pageCount"]) for c in story["chapters"]] == authored[story["id"]], "Native export differs from authored chapter list"
         ids = set()
         assert story["title"] and story["chapters"]
         for chapter in story["chapters"]:
@@ -108,7 +121,8 @@ def verify(read, names, release, label):
             pages += page_count
             images += image_count
     assert pages == catalog["pageCount"] and images == catalog["imageCount"]
-    assert pages >= 427 and images >= pages and chapters >= 13 and novels == chapters
+    assert pages == sum(c[2] for cs in authored.values() for c in cs) and pages > 0
+    assert images >= pages and chapters == sum(map(len, authored.values())) and novels == chapters
     assert expected == feed, "Remote feed differs from bundled edition"
     assert seen == names, "Unexpected/unindexed files in native asset directory"
     print(f"Native catalog verified: {chapters} chapters, {pages} logical pages, {images} raster images, {novels} novel texts; all archive and {label} hashes exact.")
