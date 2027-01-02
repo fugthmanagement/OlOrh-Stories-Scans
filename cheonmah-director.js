@@ -3,6 +3,7 @@
 // (a shortest-path search that satisfies each beat's goal and avoids repeating a shot).
 import {makeActor,makeScene,groupActor,changeEra,CAST} from './cheonmah-art.js';
 import {rankOf} from './cheonmah-power.js';
+import {visit,worldTags} from './cheonmah-world.js';
 import {battlefield,dieAs,canDie,WOUNDS} from './cheonmah-death.js';
 import {emptyLedger,remember,isStateBeat,SCARS} from './cheonmah-identity.js';
 
@@ -103,13 +104,16 @@ export function directChapter(story,number=1){
  const rank={...story.ranks};for(const c of story.chapters.slice(0,n-1))for(const p of c.pages)for(const b of p.beats)if(b.rank)rank[b.who]=b.rank;// What the body remembers from earlier chapters: scars, lost limbs, clothes.
  const ledger=emptyLedger();for(const c of story.chapters.slice(0,n-1))for(const p of c.pages)for(const b of p.beats)remember(ledger,b);
  const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord','han','wol','elder']),drawn=new Set();
+ // The world remembers: each land keeps its layout, its bloodstains, its dead and where people stood.
+ const memory={};for(const c of story.chapters.slice(0,n-1))for(const p of c.pages){const at=visit(memory,p.place,story.title);for(const b of p.beats)if(b.remains||b.dies){at.stains.push({x:at.stains.length*170});}}
  const pages=chapter.pages.map((page,pi)=>{
+  const land=visit(memory,page.place,story.title);
   (page.hurt||[]).forEach(w=>wounded.add(w));(page.heal||[]).forEach(w=>wounded.delete(w));if(page.scarf)scarf.add('jin');
   const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
   if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
   const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
   const look=w=>({...((page.armless||[]).includes(w)?{armless:true}:{}),...(CHILDREN.includes(w)?{age:'child'}:{}),...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(ledger.scars[w]?{scars:[...ledger.scars[w]]}:{}),...(ledger.lost[w]?{lostArm:ledger.lost[w]}:{}),...(ledger.shut[w]?{eyesShut:true}:{}),...(w==='jin'?{cloth:(OUTFIT[ledger.outfit.jin]||wear)[0],trim:(OUTFIT[ledger.outfit.jin]||wear)[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(rank[w]?{auraColor:['jin','bo','mina','spirit','elder'].includes(w)?'#8b3fd0':['han','wol'].includes(w)?'#5fc4ff':'#c7303c'}:{}),...(ledger.outfit[w]&&w!=='jin'?{cloth:OUTFIT[ledger.outfit[w]][0],trim:OUTFIT[ledger.outfit[w]][1]}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!(page.armless||[]).includes(w)&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
-  let last,remains=[];const fallen={};
+  let last,remains=land.remains;const fallen={};
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{
    const b={...raw};if(isStateBeat(b)){remember(ledger,b);return}
@@ -122,6 +126,10 @@ export function directChapter(story,number=1){
    const cast=(seen.length?[...seen]:[...new Set(everyone)].filter(w=>w!=='soldier').slice(0,3)).slice(-4);
    b.low=!!(b.say&&(posture[b.who]||(b.other&&posture[b.other])));
    const pair=q=>[...new Set([q.who,q.other||cast.find(w=>w!==q.who)].filter(Boolean))].sort(w=>posture[w]==='Lying'?-1:1);
+   // Positions along the land: newcomers stand a few steps on, runners move forward.
+   const spot=w=>land.actors[w]??=Object.keys(land.actors).length*110+(land.here||0);
+   if(b.who){spot(b.who);if(['walks','runs','charges','attacks','leaps','flies'].includes(b.do)){land.actors[b.who]+=b.do==='walks'?140:320;land.here=land.actors[b.who]}}
+   if(b.remains||b.dies){const x=b.who?spot(b.who):(land.here||0);land.stains.push({x},{x:x-210},{x:x+230});if(b.remains)land.remains=remains}
    const tools={remains,corpse:w=>{const a=dieAs(person(w,{...look(w)}),n*100+pi*10+j,w.length,fallen[w]);return canDie(a)?{dead:a.dead,pose:a.pose,view:a.view,weapon:'none',aura:0,...(a.lostArm?{lostArm:a.lostArm}:{})}:{}},look,posture,dead,drawn,cast,pair,kid:w=>['boy','girl'].includes(declared[w]?.type)||CHILDREN.includes(w)||kid&&w==='jin',mood:q=>['falls','staggers'].includes(q.do)?'grit':['punches','kicks','strikes','sweeps','slashes','flies','charges','attacks'].includes(q.do)?'shout':'calm',reaction:d=>d==='blocks'?'Lunge punch':['strikes','flies'].includes(d)?'Launched':['punches','slashes'].includes(d)?'Knocked back':d==='kicks'?'Block':d==='sweeps'?'Jump':'Guard'};
    // Choose this shot by what was already used, so the camera keeps moving.
    const goal=goalOf(b),options=Object.entries(SHOTS).filter(([,x])=>x.goals.includes(goal)&&(!x.need||x.need(b)));
@@ -132,7 +140,9 @@ export function directChapter(story,number=1){
    if(!b.remains&&remains.length&&['wide','tableau','two'].includes(key))built.actors=[...remains.filter(a=>!a.pike&&a.y<720).slice(0,Math.max(0,11-built.actors.length)).slice(0,4),...built.actors];
    const s=makeScene({background:PLACES[page.place],title:page.title+' · '+(j+1),text:b.tell||b.say||(b.rank?person(b.who,{}).name+' — '+rankOf(b.rank).name:''),speaker:b.say?person(b.who,{}).name:'',lettering:b.say?'speech':'caption',...(b.say&&(b.thought||b.mood==='shout')?{bubble:b.thought?'thought':'shout'}:{}),effect:b.to||act[1]==='wind'?act[1]||'none':'none',sfx:act[2]||'',...built,seed:++seed});
    if(b.say==='She did not breathe again.'||/did not breathe again/.test(b.tell||''))dead.add('mother');
-   s.actors.forEach((a,k)=>{a.id=`c${n}p${pi}s${j}a${k}`;if(a.groupId)a.groupId=`c${n}p${pi}s${j}g`});scenes.push(s);
+   s.actors.forEach((a,k)=>{a.id=`c${n}p${pi}s${j}a${k}`;if(a.groupId)a.groupId=`c${n}p${pi}s${j}g`});const focus=[b.who,b.to||b.other].filter(Boolean).map(spot);
+   s.world={biome:land.biome,time:land.time,seed:land.seed,x:Math.round(focus.length?focus.reduce((x,y)=>x+y,0)/focus.length:land.here||0),stains:land.stains.map(t=>({...t})),...(land.remains.length?{remains:land.remains.map(a=>a.name)}:{}),positions:Object.fromEntries(s.actors.filter(a=>!a.dead).map(a=>[a.name,Math.round((land.here||0)+a.x-360)]))};
+   s.tags=worldTags(s.world);scenes.push(s);
    if(b.do==='falls')posture[b.who]='Lying';
    if(b.who)last=b.to||b.who});
   return{title:String(pi+1).padStart(2,'0')+' · '+page.title,scenes};

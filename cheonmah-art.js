@@ -1,4 +1,5 @@
 import {distinctFaces} from './cheonmah-identity.js';
+import {drawWorld} from './cheonmah-world.js';
 // Reusable scene tools. All output (reader, editor, print, pose previews) uses this renderer.
 import{figure,povHands,POSES,EXPRESSIONS,mix,headPoint}from'./cheonmah-figure.js';
 export {POSES,EXPRESSIONS};
@@ -181,13 +182,14 @@ const flatLine=id=>['celL','celR'].map(n=>`<filter id="${id}${n}" x="-15%" y="-1
 export function renderScene(scene,{preview=false}={}){
  const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial),clean=artStyle==='clean';
  const light=LIGHT[scene.background]||LIGHT.Courtyard;
- let art=terrain(scene,h,r,era,id,preview);
+ const built=scene.world&&!preview;
+ let art=built?drawWorld(scene.world,h):terrain(scene,h,r,era,id,preview);
  const mood={'Night sky':'#7488b8','Ink black':'#8d93ab','Blood moon':'#c98a86','Burning village':'#f0a877','Training cave':'#8fb3c4','Alliance hall':'#d6a98c'}[scene.background]||'#e6ded0';
  if(!preview&&clean)art=`<g filter="url(#${id}flat)">${art}</g>`;
  if(!preview&&!clean)art=`<g filter="url(#${id}far)">${art}</g>`+wash(id,h,'overlay',.9)+wash(id,h,'soft-light',.6);
  const key=ERAS[scene.era]?scene.era:'ancient';
  const fight=!preview&&(scene.effect==='impact'||scene.effect==='slash');
- if(!preview)art+=props(scene,h,r);
+ if(!preview&&!built)art+=props(scene,h,r);
  if(fight)art+=backdrop(scene,h,r);
  else if(clean)art+=`<rect width="720" height="${h}" fill="#dff1ff" opacity=".2"/>`;
  for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=preview?figure(a,key,rng((+scene.seed||1)+a.face*97+7)):`<g filter="url(#${id}${a.facing==='left'?'celL':'celR'})">${figure(a,key,rng((+scene.seed||1)+a.face*97+7))}</g>`;
