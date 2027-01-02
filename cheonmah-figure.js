@@ -227,7 +227,7 @@ export function figure(a,era,r){
  const nk=up([0,-46]),hd=up([back?0:side?4:2,-66]);
  const nl=`M${nk[0]-12} ${nk[1]+4}Q${nk[0]-8} ${nk[1]-2} ${hd[0]-9} ${hd[1]+8}`,nr=`M${nk[0]+12} ${nk[1]+4}Q${nk[0]+8} ${nk[1]-2} ${hd[0]+9} ${hd[1]+8}`;
  out+=P(`${nl}L${hd[0]+9} ${hd[1]+8}Q${nk[0]+8} ${nk[1]-2} ${nk[0]+12} ${nk[1]+4}L${T(1,-30)}Z`,back?mix(skin,'#3a1a26',.2):skin,'none',0)+P(`M${hd[0]-9} ${hd[1]+8}L${hd[0]+9} ${hd[1]+8}L${hd[0]+8} ${hd[1]+23}Q${hd[0]} ${hd[1]+28} ${hd[0]-8} ${hd[1]+20}Z`,mix(skin,'#3a1a26',.35),'none',0,'opacity=".6"')+P(nl+nr,'none','#2a1a1e',1.3);
- out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2))}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*(kid?1.4:1)*100)/100} ${kid?1.18:.84})">`+(side?sideHead(a,r):head(a,r,{back}))+'</g>';
+ out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2)+(a.gaze==='down'?20:0))}) scale(${f((a.pose==='Look back'?-.88:.88)*shapeOf(a).w*(kid?1.4:1)*100)/100} ${kid?1.18:.84})">`+(side?sideHead(a,r):head(a,r,{back}))+'</g>';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-46)}Q${T(0,-35)} ${T(15,-46)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp&&!back)out+=arm(sR,R.aR,false,palm);

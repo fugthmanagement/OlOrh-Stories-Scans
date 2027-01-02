@@ -37,7 +37,9 @@ function person(who,props){const a=makeActor(WHO[who],props);if(who==='soldier')
 const GROUND=820;
 // Characters placed on one shared floor, each in the posture the story left them in.
 function stage(b,s,list,scale=2.1){const xs={1:[360],2:[220,510],3:[150,370,580],4:[110,280,450,620],5:[90,225,360,495,630]}[list.length]||[];
- return list.map((w,i)=>{const down=s.posture[w]==='Lying',x=down?360:xs[i];return person(w,{x,y:GROUND-170*scale+(down?34:0),scale,facing:down?'right':x>360?'left':'right',weapon:'none',...s.look(w),expression:w===b.who&&b.mood?b.mood:s.posture[w]==='Lying'&&s.dead.has(w)?'closed':'calm'})})}
+ return list.map((w,i)=>{const down=s.posture[w]==='Lying',x=down?360:xs[i];return person(w,{x,y:GROUND-170*scale+(down?34:0),scale,facing:down?'right':x>360?'left':'right',weapon:'none',...s.look(w),expression:w===b.who&&b.mood?b.mood:s.posture[w]==='Lying'&&s.dead.has(w)?'closed':'calm'})})
+ // Whoever kneels beside someone lying down moves in close and looks down at them.
+ .map((a,i,all)=>a.pose==='Kneel'&&all.some(o=>o.pose==='Lying')?{...a,x:470,view:'side',facing:'left',gaze:'down'}:a)}
 function ring(b,s){const who=b.who,n=Math.min(8,b.count||6),target=b.to||'jin';
  const spots=[[150,430,1.15],[360,405,1.05],[570,430,1.15],[70,520,1.65],[650,520,1.65],[120,760,2.7],[610,770,2.7],[255,400,1]].slice(0,n);
  const men=groupActor(person(who,{pose:'Guard',expression:'angry',...s.look(who),weapon:s.drawn.has(who)?'drawn':'none'}),Math.max(2,n)).slice(0,n);
@@ -48,7 +50,7 @@ const SHOTS={
  wide:{goals:['place'],cost:1,build:(b,s)=>({height:900,actors:stage({},s,s.cast,1.55)})},
  ring:{goals:['ring'],cost:1,build:(b,s)=>({height:1060,actors:ring(b,s)})},
  tableau:{goals:['tableau'],cost:1,build:(b,s)=>({height:960,actors:stage(b,s,s.pair(b),2)})},
- tableauNear:{goals:['tableau'],cost:1.2,build:(b,s)=>({height:960,camera:{z:1.55,x:300,y:640,tilt:-4},actors:stage(b,s,s.pair(b),2)})},
+ tableauNear:{goals:['tableau'],cost:1.2,build:(b,s)=>({height:960,camera:{z:1.55,x:340,y:640,tilt:-4},actors:stage(b,s,s.pair(b),2)})},
  close:{goals:['face'],cost:1,build:(b,s)=>({height:900,breath:true,actors:[person(b.who,{x:360,y:s.kid(b.who)?640:900,scale:7.4,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
  eyesClose:{goals:['face'],cost:1.7,build:(b,s)=>({height:640,camera:{z:1.9,x:360,y:250,tilt:3},actors:[person(b.who,{x:360,y:s.kid(b.who)?420:720,scale:6.6,shot:'close',weapon:'none',...s.look(b.who),expression:b.mood})]})},
  reply:{goals:['face'],cost:1.5,need:b=>b.other,build:(b,s)=>({height:1000,actors:[person(b.who,{x:465,y:520,scale:2.2,facing:'left',pose:'Stand',weapon:'none',...s.look(b.who),expression:b.mood}),person(b.other,{x:150,y:1010,scale:4.6,view:'back',shot:'close',weapon:'none',...s.look(b.other)})]})},
