@@ -113,3 +113,6 @@ listed file and keeps previous/bundled rollback editions. Web story and tool
 changes can then be installed without replacing the APK. Future native Android
 changes still require a compatible signed APK. Export private drafts and reader
 memory before replacing an older preview with a different signing certificate.
+
+### Pocket Coder engine tools
+The discovery manifest is `plugins/pocket/manifest.json` and the isolated browser runner is `plugins/pocket/index.html`. `window.PocketPlugin.invoke(action,args)` is synchronous: compileNovel, saveDraft, listDrafts, readDraft, openDraft and renderPanel. CompileNovel never writes. SaveDraft compiles with the same Cheon-Mah director and renderer and saves a **private local draft** under a project-specific browser storage key; updates require the current expectedRevision from listDrafts. The Pocket Stories library can read saved novels and switch to real illustrated panels. Published series remain separate. Saving is not publishing; the browser profile / WebView storage is local and not shared across browsers, devices or APK packages. No account, GitHub connector, or new network API is used for these actions. The legacy root runner still works for older integrations.

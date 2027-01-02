@@ -1,1 +1,68 @@
-{"schema":1,"id":"olorh","name":"OlOrh Story & Scans","version":"1.0","runner":"https://fugthmanagement.github.io/OlOrh-Stories-Scans/pocket-plugin.html","actions":[{"id":"compileNovel","effects":"compute-only","input":{"title":"string","manuscript":"string","slug":"optional-string"},"output":"olorh-pocket-story-v1","description":"Tags the user's manuscript, uses the existing GOAP director and renders each page as editable visual scene data. Does not publish."}],"publish":{"repository":"fugthmanagement/OlOrh-Stories-Scans","registry":"pocket-stories.json","directory":"pocket-stories/"}}
+{
+  "schema": 1,
+  "id": "olorh",
+  "name": "OlOrh Story & Scans",
+  "version": "1.1",
+  "runner": "https://fugthmanagement.github.io/OlOrh-Stories-Scans/pocket-plugin.html",
+  "actions": [
+    {
+      "id": "compileNovel",
+      "effects": "compute-only",
+      "input": {
+        "title": "string",
+        "manuscript": "string",
+        "slug": "optional-string"
+      },
+      "description": "Compile a novel with OlOrh's existing story director and scene renderer. No storage."
+    },
+    {
+      "id": "saveDraft",
+      "effects": "write",
+      "input": {
+        "title": "string",
+        "manuscript": "string",
+        "slug": "optional-string",
+        "expectedRevision": "optional-number"
+      },
+      "description": "Compile and save a private local draft, visible in Pocket Stories. New slugs need no revision; overwrite requires the current revision."
+    },
+    {
+      "id": "listDrafts",
+      "effects": "read",
+      "input": {},
+      "description": "List local draft metadata and revisions."
+    },
+    {
+      "id": "readDraft",
+      "effects": "read",
+      "input": {
+        "slug": "string"
+      },
+      "description": "Read a saved local bundle including original manuscript and generated chapters."
+    },
+    {
+      "id": "openDraft",
+      "effects": "read",
+      "input": {
+        "slug": "string"
+      },
+      "description": "Return the same-origin local Pocket Stories reader URL."
+    },
+    {
+      "id": "renderPanel",
+      "effects": "compute-only",
+      "input": {
+        "slug": "string",
+        "chapter": "number",
+        "page": "number",
+        "panel": "number"
+      },
+      "description": "Render a saved scene as an actual SVG. All indices are one-based."
+    }
+  ],
+  "storage": {
+    "scope": "browser-local",
+    "publish": false,
+    "transfer": "Copy the original manuscript into another browser to compile there. Drafts are not synced."
+  }
+}
