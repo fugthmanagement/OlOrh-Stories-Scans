@@ -71,9 +71,9 @@ const merge=(pieces,line='#05070d',w=2.4)=>{const re=/<path d="([^"]+)" fill="([
 // Each character type has its own skull, eyes, brows and hairline.
 const SHAPES={
  child:{w:1.06,jaw:15,jy:10,chin:19,cw:5,eye:1.35,tilt:0,brow:.5},
- hero:{w:1,jaw:17.5,jy:12,chin:23,cw:5,eye:1,tilt:0,brow:1},
+ hero:{w:1,jaw:16.5,jy:13,chin:23.5,cw:4,eye:1.08,tilt:0,brow:.8},
  elder:{w:1,jaw:18,jy:13,chin:24,cw:5,eye:.75,tilt:1,brow:1},
- female:{w:.93,jaw:13,jy:11,chin:22,cw:2.5,eye:1.22,tilt:-1,brow:.45},
+ female:{w:.96,jaw:15.5,jy:13,chin:23,cw:4,eye:1.22,tilt:-1,brow:.45},
  brute:{w:1.16,jaw:22,jy:15,chin:25,cw:10,eye:.72,tilt:-2,brow:1.7},
  lord:{w:.9,jaw:13,jy:10,chin:27,cw:2,eye:.6,tilt:-3.5,brow:.7},
  soldierA:{w:1.08,jaw:20,jy:12,chin:22,cw:7,eye:1.1,tilt:1,brow:1.3},
@@ -96,7 +96,8 @@ export function head(a,r,{back=false}={}){
  if(back){const low=fem?46:long?34:14;s+=P(`M-23 -8Q-27 -38 0 -38Q27 -38 23 -8Q24 12 ${long?25:18} ${low}Q14 ${low-6} 9 ${low+3}Q4 ${low-6} 0 ${low+6}Q-5 ${low-6} -10 ${low+2}Q-15 ${low-6} ${long?-25:-18} ${low}Q-24 12 -23 -8Z`,hair,'#05070d',1.3)+P(`M-6 -34Q-19 -14 -14 ${low-8}M6 -34Q19 -14 14 ${low-8}M0 -28Q3 -4 0 ${low-6}`,'none',rim,.9,'opacity=".55"');if(a.hairStyle==='tied')s+=P('M-7 -36Q-6 -52 6 -50Q17 -44 11 -20Q9 -34 3 -34Q-2 -30 -7 -36Z',hair,'#05070d',1.2)+P('M-8 -39h15v6h-15Z','#8d2f2c','#14070a',1);return s}
  s+=P('M-19 -3q-9 -6 -7 6q2 8 8 7M20 -3q8 -6 6 6q-2 8 -8 7',skin,'#241a1c',1.1);
  const chin=K.chin,jaw=K.jaw,cw=K.cw;
- s+=P(`M-20 -17Q-21 -31 1 -31Q23 -31 21 -15L20 3L${jaw} ${K.jy}L${cw+1} ${chin}L${-cw+1} ${chin}L${-jaw} ${K.jy-1}L-20 2Z`,skin,'#1c1216',1.35);
+ const skull=fem?`M-20 -17Q-23 -31 1 -31Q25 -31 21 -15Q23 -4 ${jaw} ${K.jy}Q${cw+5} ${chin} 0 ${chin}Q${-cw-5} ${chin} ${-jaw} ${K.jy-1}Q-23 -4 -20 -17Z`:`M-20 -17Q-21 -31 1 -31Q23 -31 21 -15L20 3L${jaw} ${K.jy}L${cw+1} ${chin}L${-cw+1} ${chin}L${-jaw} ${K.jy-1}L-20 2Z`;
+ s+=P(skull,skin,'#1c1216',1.35);
  // cel shadows: fringe, cheek, jaw
  s+=P(`M-20 -17Q-14 -8 -8 -11L-4 -5 2 -12 7 -6 12 -12 17 -7 21 -12L21 -24 -20 -24Z`,shade,'none',0,'opacity=".34"');
  s+=P(`M21 -10L20 3 ${jaw} ${K.jy} ${cw+1} ${chin} 2 ${chin} 12 12 15 1Z`,shade,'none',0,'opacity=".28"')+P(`M-20 1L${-jaw} ${K.jy-1} -10 19 -15 6Z`,shade,'none',0,'opacity=".3"');
