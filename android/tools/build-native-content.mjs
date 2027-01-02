@@ -25,8 +25,16 @@ const read=f=>fs.readFile(path.join(root,f),'utf8').then(JSON.parse);
 async function write(base,file,bytes){const f=path.join(base,file);await fs.mkdir(path.dirname(f),{recursive:true});await fs.writeFile(f,bytes);await fs.utimes(f,epoch,epoch);return {path:file,bytes:bytes.length,sha256:hash(bytes)}}
 function safe(id){id=String(id);if(!/^[a-zA-Z0-9_.-]+$/.test(id)||id==='.'||id==='..')throw Error('Invalid ID '+id);return id}
 const manifest=await read('adaptation-long/manifest.json'), source=await read('cheonmah-story.json'), first=await read('cheonmah.json');
-const cheonManuscript=(await fs.readFile(path.join(root,'story/cheonmah.txt'),'utf8')).split(/(?=^# [^\r\n]+)/m).filter(s=>s.trim());
-if(cheonManuscript.length!==source.chapters.length||cheonManuscript.some((s,i)=>s.split(/\r?\n/,1)[0].slice(2)!==source.chapters[i].title))throw Error('Cheon-Mah manuscript/illustrated chapter mismatch');
+const cheonRaw=(await fs.readFile(path.join(root,'story/cheonmah.txt'),'utf8')).replace(/^\uFEFF/,'');
+// Manuscript metadata (e.g. @rank) precedes the first chapter and is not a chapter itself.
+// Keep the actual chapter bodies byte-for-byte apart from trailing whitespace; still reject
+// unexpected preamble text and any mismatch between authored and illustrated chapter titles.
+const cheonHeadings=[...cheonRaw.matchAll(/^# ([^\r\n]+)$/gm)];
+if(!cheonHeadings.length)throw Error('Cheon-Mah manuscript has no chapter headings');
+const preamble=cheonRaw.slice(0,cheonHeadings[0].index);
+if(preamble.split(/\r?\n/).some(line=>line.trim()&&!/^@rank\s+[^=\r\n]+\s*=\s*[^\r\n]+$/i.test(line.trim())))throw Error('Unexpected Cheon-Mah manuscript preamble');
+const cheonManuscript=cheonHeadings.map((heading,i)=>cheonRaw.slice(heading.index,cheonHeadings[i+1]?.index??cheonRaw.length));
+if(cheonManuscript.length!==source.chapters.length||cheonHeadings.some((h,i)=>h[1]!==source.chapters[i].title))throw Error('Cheon-Mah manuscript/illustrated chapter mismatch');
 function cheonText(i){return cheonManuscript[i].trimEnd()+'\n'}
 const mael={id:'maelstory',title:manifest.title,description:manifest.description,chapters:[]};
 const cheon={id:'cheonmah',title:source.title,description:'Original Wuxia story',chapters:[]};
