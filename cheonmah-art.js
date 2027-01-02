@@ -169,20 +169,24 @@ function frame(scene,h,r){const b=scene.background;let s='';const c={'Pine fores
   else if(b==='Burning village'||b==='Alliance hall')s+=path(`M${X(-10)} 0H${X(26)}L${X(38)} ${h}H${X(-10)}ZM${X(-10)} ${h*.05}L${X(150)} -10H${X(205)}L${X(-10)} ${h*.11}Z`,c,'none',0);
   else{for(let i=0;i<26;i++){const x=r()*110,y=r()*h*.17;s+=path(`M${X(x)} ${y}q${(side?-1:1)*22} -14 ${(side?-1:1)*52} 8q${(side?1:-1)*24} 14 ${(side?1:-1)*52} -8Z`,c,'none',0)}for(let i=0;i<14;i++){const x=r()*70,y=h-r()*40;s+=path(`M${X(x-16)} ${h}L${X(x)} ${y-30}L${X(x+12)} ${h}Z`,c,'none',0)}}}
  return s}
-let serial=0;
+let serial=0,artStyle='painted';
+// 'clean' is flat colour with one even ink line on a pale background, like a printed colour comic.
+export function setArtStyle(value){artStyle=value==='clean'?'clean':'painted';return artStyle}
+const flatLine=id=>['celL','celR'].map(n=>`<filter id="${id}${n}" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="grown"/><feFlood flood-color="#17131a"/><feComposite in2="grown" operator="in" result="line"/><feMerge><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`).join('');
 export function renderScene(scene,{preview=false}={}){
- const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial);
+ const h=Math.max(360,Math.min(1100,+scene.height||760)),r=rng(scene.seed),era=ERAS[scene.era]||ERAS.ancient,id='ink'+(++serial),clean=artStyle==='clean';
  const light=LIGHT[scene.background]||LIGHT.Courtyard;
  let art=terrain(scene,h,r,era,id,preview);
  const mood={'Night sky':'#7488b8','Ink black':'#8d93ab','Blood moon':'#c98a86','Burning village':'#f0a877','Training cave':'#8fb3c4','Alliance hall':'#d6a98c'}[scene.background]||'#e6ded0';
- if(!preview)art=`<g filter="url(#${id}far)">${art}</g>`+wash(id,h,'overlay',.9)+wash(id,h,'soft-light',.6);
+ if(!preview&&!clean)art=`<g filter="url(#${id}far)">${art}</g>`+wash(id,h,'overlay',.9)+wash(id,h,'soft-light',.6);
  const key=ERAS[scene.era]?scene.era:'ancient';
  const fight=!preview&&(scene.effect==='impact'||scene.effect==='slash');
  if(!preview)art+=props(scene,h,r);
  if(fight)art+=backdrop(scene,h,r);
+ else if(clean)art+=`<rect width="720" height="${h}" fill="#dff1ff" opacity=".38"/>`;
  for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=preview?figure(a,key,rng((+scene.seed||1)+a.face*97+7)):`<g filter="url(#${id}${a.facing==='left'?'celL':'celR'})">${figure(a,key,rng((+scene.seed||1)+a.face*97+7))}</g>`;
  if(fight&&(scene.actors||[]).length)art+=clash(scene,h,r);
- if(!preview)art+=vfx(scene,h,r)+frame(scene,h,r);
+ if(!preview)art+=vfx(scene,h,r)+(clean?'':frame(scene,h,r));
  const cam=scene.camera;if(cam&&!preview)art=`<g transform="translate(360 ${h/2}) rotate(${+cam.tilt||0}) scale(${+cam.z||1}) translate(${-(+cam.x||360)} ${-(+cam.y||h/2)})">${art}</g>`;
  if(VIEWS.includes(scene.pov)&&scene.pov!=='none')art+=povHands(scene.pov,h,scene.povCloth,scene.povSkin,key);
  if(scene.breath){const a=(scene.actors||[])[0];if(a)for(let i=0;i<14;i++)art+=ellipse((a.x+(i%2?1:-1)*(8+r()*38)*a.scale).toFixed(1),(a.y-56*a.scale+r()*16*a.scale).toFixed(1),(3+r()*10)*a.scale*.5,(2+r()*5)*a.scale*.5,'#eaf4ff',`opacity="${(.03+r()*.07).toFixed(2)}"`)}
@@ -192,11 +196,11 @@ export function renderScene(scene,{preview=false}={}){
  if(scene.effect==='wind'||scene.effect==='slash')for(let i=0;i<58;i++){let x=r()*720,y=r()*h;art+=line(x,y,x+22+r()*60,y-8-r()*15,i%3?'#e4ece5':'#e5b784',.7+r()*1.2,.18+r()*.4)}
  if(scene.effect==='impact'){for(let i=0;i<14;i++){let angle=r()*Math.PI*2,rad=45+r()*135;art+=line(360+Math.cos(angle)*rad,h*.53+Math.sin(angle)*rad,360+Math.cos(angle)*(rad+30),h*.53+Math.sin(angle)*(rad+30),'#eac68f',2,.8)}}
  if(fight)art=`<g transform="rotate(${scene.seed%2?-4:4} 360 ${h/2}) translate(360 ${h/2}) scale(1.1) translate(-360 ${-h/2})">${art}</g>`+focus(h,r);
- if(!preview){art+=wash(id,h,'soft-light',.75)+wash(id,h,'multiply',.14);
+ if(!preview&&!clean){art+=wash(id,h,'soft-light',.75)+wash(id,h,'multiply',.14);
   art+=`<rect y="${h*.6}" width="720" height="${h*.4}" fill="url(#${id}bounce)" style="mix-blend-mode:screen" pointer-events="none"/>`}
- art+=`<rect width="720" height="${h}" fill="url(#${id}vignette)" pointer-events="none"/><rect width="720" height="${h}" filter="url(#${id}grain)" opacity=".10" pointer-events="none"/>`;
+ if(!clean)art+=`<rect width="720" height="${h}" fill="url(#${id}vignette)" pointer-events="none"/><rect width="720" height="${h}" filter="url(#${id}grain)" opacity=".10" pointer-events="none"/>`;
  if(!preview)art+=sfx(scene.sfx,h)+lettering(scene.text,scene.lettering,h,r,scene.speaker,speakerPoint(scene,h));
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}" role="img" aria-label="${E(scene.title||scene.background)}"><defs>${cel(id,light[2],light[0])}<linearGradient id="${id}grade" x2="0" y2="1"><stop stop-color="${light[0]}"/><stop offset="1" stop-color="${light[1]}"/></linearGradient><linearGradient id="${id}bounce" x2="0" y2="1"><stop stop-color="${light[1]}" stop-opacity="0"/><stop offset="1" stop-color="${light[1]}" stop-opacity=".4"/></linearGradient><linearGradient id="${id}sky" x2=".1" y2="1"><stop stop-color="${era.sky[0]}"/><stop offset="1" stop-color="${era.sky[1]}"/></linearGradient><radialGradient id="${id}fog"><stop stop-color="#eef5ef" stop-opacity=".9"/><stop offset="1" stop-color="#d5e3e0" stop-opacity="0"/></radialGradient><radialGradient id="${id}vignette"><stop offset=".48" stop-color="#101a2a" stop-opacity="0"/><stop offset="1" stop-color="#101a2a" stop-opacity=".25"/></radialGradient><filter id="${id}far" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur stdDeviation="1.3"/><feColorMatrix type="saturate" values="1.5"/></filter><filter id="${id}grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".66" numOctaves="3" seed="${(+scene.seed||1)%100}" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter></defs>${art}</svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 ${h}" width="720" height="${h}" role="img" aria-label="${E(scene.title||scene.background)}"><defs>${clean?flatLine(id):cel(id,light[2],light[0])}<linearGradient id="${id}grade" x2="0" y2="1"><stop stop-color="${light[0]}"/><stop offset="1" stop-color="${light[1]}"/></linearGradient><linearGradient id="${id}bounce" x2="0" y2="1"><stop stop-color="${light[1]}" stop-opacity="0"/><stop offset="1" stop-color="${light[1]}" stop-opacity=".4"/></linearGradient><linearGradient id="${id}sky" x2=".1" y2="1"><stop stop-color="${era.sky[0]}"/><stop offset="1" stop-color="${era.sky[1]}"/></linearGradient><radialGradient id="${id}fog"><stop stop-color="#eef5ef" stop-opacity=".9"/><stop offset="1" stop-color="#d5e3e0" stop-opacity="0"/></radialGradient><radialGradient id="${id}vignette"><stop offset=".48" stop-color="#101a2a" stop-opacity="0"/><stop offset="1" stop-color="#101a2a" stop-opacity=".25"/></radialGradient><filter id="${id}far" x="-2%" y="-2%" width="104%" height="104%"><feGaussianBlur stdDeviation="1.3"/><feColorMatrix type="saturate" values="1.5"/></filter><filter id="${id}grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".66" numOctaves="3" seed="${(+scene.seed||1)%100}" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter></defs>${art}</svg>`;
 }
 export function makeActor(preset=0,props={}){return {...CAST[preset%CAST.length],id:'a'+Math.random().toString(36).slice(2),pose:'Stand',x:360,y:410,scale:1.9,shot:'full',facing:'right',weapon:'sheathed',...props}}
 export function groupActor(a,count=4){return Array.from({length:Math.max(2,Math.min(8,count))},(_,i)=>({...a,id:a.id+'-'+i,groupId:'group-'+a.id,name:a.name+' '+(i+1),face:(a.face%4===1?[1,5]:[0,2,3,4,6,7])[(Math.max(0,[0,2,3,4,6,7].indexOf(a.face))+i)%(a.face%4===1?2:6)],x:360+(i-(count-1)/2)*(510/Math.max(count-1,1)),y:a.y+(i%2)*18,scale:a.scale*Math.min(.8,3/count),tags:[...a.tags,'formation']}))}

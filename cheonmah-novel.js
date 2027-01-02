@@ -63,7 +63,7 @@ export function novelToScript(input){
      const act=clean.match(new RegExp('^('+N+'|He|She)\\s+('+Object.keys(ACTS).join('|')+')\\b(?:[^.]*?\\b('+N+')\\b)?'));
      const first=clean.match(new RegExp('\\b('+N+')\\b'));if(first)note(first[1]);
      tell(clean);
-     if(act){const who=act[1]==='He'?lastHe:act[1]==='She'?lastShe:act[1];if(who){push(who+' '+ACTS[act[2]]+(act[3]&&act[3]!==who?' '+act[3]:''));report.actions++}}
+     if(act){const who=act[1]==='He'?lastHe:act[1]==='She'?lastShe:act[1];if(who){push(who+' '+ACTS[act[2]]+(act[3]&&act[3]!==who&&/^(punches|kicks|strikes|sweeps|blocks|slashes|charges|attacks)$/.test(ACTS[act[2]])?' '+act[3]:''));report.actions++}}
     }
    }
   });

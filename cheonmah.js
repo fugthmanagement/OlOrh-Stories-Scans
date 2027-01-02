@@ -1,5 +1,5 @@
 import{HAIRS}from'./cheonmah-hair.js';
-import {ERAS,BACKGROUNDS,POSES,CAST,renderScene,EXPRESSIONS,VIEWS,makeScene,makeActor,groupActor,changeEra} from './cheonmah-art.js';
+import {ERAS,BACKGROUNDS,POSES,CAST,renderScene,setArtStyle,EXPRESSIONS,VIEWS,makeScene,makeActor,groupActor,changeEra} from './cheonmah-art.js';
 import {planFight} from './cheonmah-fight.js';
 import {parseStory,directChapter,PLACES} from './cheonmah-director.js';
 import {novelToScript} from './cheonmah-novel.js';
@@ -39,6 +39,10 @@ function appendChapter(p){
  for(const [i,pg] of p.pages.entries()){const page=el('article',undefined,'long-page');page.dataset.page=i+1;page.book=p;page.append(el('div',pg.title,'page-number'));for(const s of pg.scenes){const div=el('div',undefined,'panel');div.style.aspectRatio='720 / '+s.height;div.scene=s;page.append(div);painter.observe(div)}$('pages').append(page);spy.observe(page)}
 }
 function appendNext(){if(!reading||draftReader||loaded>=reading.chapters.length){return}appendChapter(directChapter(reading,++loaded));$('the-end').textContent=loaded>=reading.chapters.length?'The End':'Loading the next chapter…';more.unobserve($('the-end'));more.observe($('the-end'))}
+const STYLE_KEY='olorh:art-style';
+function applyStyle(value){const style=setArtStyle(value);$('reader').classList.toggle('clean',style==='clean');$('art-style').value=style;try{localStorage.setItem(STYLE_KEY,style)}catch{}}
+$('art-style').onchange=e=>{applyStyle(e.target.value);showReader(onScreen||published,false)};
+try{applyStyle(localStorage.getItem(STYLE_KEY))}catch{applyStyle('painted')}
 function showReader(p=published,push=true){if(push&&location.hash!=='#read')history.pushState({view:'read'},'','#read');$('studio').hidden=true;$('reader').hidden=false;$('mode').textContent='Create';draftReader=p!==published;painter.disconnect();spy.disconnect();more.disconnect();
  const intro=$('reader').querySelector('.intro'),isBook=!draftReader&&!!reading;intro.querySelector('h1').textContent=p.title;intro.querySelector('p').textContent=isBook?reading.chapters.length+' chapters · swipe down to keep reading':p.chapterTitle;
  $('chapter').parentElement.hidden=!isBook;$('pages').replaceChildren();onScreen=p;loaded=p.chapter;appendChapter(p);$('the-end').textContent=isBook&&loaded<reading.chapters.length?'Loading the next chapter…':'The End';if(isBook)more.observe($('the-end'));window.scrollTo(0,0)}
