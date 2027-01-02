@@ -117,7 +117,8 @@
         "y": -0.0295,
         "w": 0.25,
         "h": 0.1606
-      }
+      },
+      "hairStyle": "Bald"
     },
     {
       "id": "soldier-look-back-rear",
@@ -240,7 +241,7 @@
         "y": 0.98
       },
       "composite": "cheonmah-raster/portraits/jin-shout.webp",
-      "auto": false
+      "auto": true
     },
     {
       "id": "jin-tired",
@@ -257,7 +258,7 @@
         "y": 0.98
       },
       "composite": "cheonmah-raster/portraits/jin-tired.webp",
-      "auto": false,
+      "auto": true,
       "actorIds": [
         "c1p2s2a0"
       ]
@@ -295,7 +296,7 @@
         "y": 0.98
       },
       "composite": "cheonmah-raster/portraits/elder-portrait.webp",
-      "auto": false
+      "auto": true
     },
     {
       "id": "soldier-stand-front",
@@ -681,6 +682,140 @@
       "composite": "assets/cheonmah-raster/poses/soldier-knocked-drawn-b.webp",
       "weapon": "drawn",
       "facing": "right"
+    },
+    {
+      "id": "elder-rear-close",
+      "cast": "elder",
+      "pose": "Stand",
+      "view": "rear",
+      "shot": "close",
+      "label": "Elder Seo · close rear",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.499,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/elder-rear-close.webp",
+      "weapon": "none"
+    },
+    {
+      "id": "hero-rear-close",
+      "cast": "hero",
+      "pose": "Stand",
+      "view": "rear",
+      "shot": "close",
+      "label": "Jin Ha · close rear",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.57,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/hero-rear-close.webp",
+      "weapon": "none"
+    },
+    {
+      "id": "soldier-rear-close",
+      "cast": "soldier",
+      "pose": "Stand",
+      "view": "rear",
+      "shot": "close",
+      "label": "Sect guard · close rear",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/soldier-rear-close.webp",
+      "weapon": "none"
+    },
+    {
+      "id": "brute-rear-close",
+      "cast": "brute",
+      "pose": "Stand",
+      "view": "rear",
+      "shot": "close",
+      "label": "Bald muscular guard · close rear",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/brute-rear-close.webp",
+      "weapon": "none",
+      "hairStyle": "Bald"
+    },
+    {
+      "id": "elder-calm-close",
+      "cast": "elder",
+      "pose": "Stand",
+      "view": "front",
+      "shot": "close",
+      "label": "Elder Seo · calm close-up",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.594,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/elder-calm-close.webp",
+      "weapon": "none",
+      "expression": "calm"
+    },
+    {
+      "id": "hero-grit-close",
+      "cast": "hero",
+      "pose": "Stand",
+      "view": "front",
+      "shot": "close",
+      "label": "Jin Ha · resolute close-up",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.593,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/hero-grit-close.webp",
+      "weapon": "none",
+      "expression": "grit"
+    },
+    {
+      "id": "elder-angry-close",
+      "cast": "elder",
+      "pose": "Stand",
+      "view": "front",
+      "shot": "close",
+      "label": "Elder Seo · stern close-up",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.556,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/elder-angry-close.webp",
+      "weapon": "none",
+      "expression": "angry"
+    },
+    {
+      "id": "brute-smirk-close",
+      "cast": "brute",
+      "pose": "Stand",
+      "view": "front",
+      "shot": "close",
+      "label": "Bald muscular guard · smirk",
+      "width": 768,
+      "height": 768,
+      "anchor": {
+        "x": 0.539,
+        "y": 0.98
+      },
+      "composite": "assets/cheonmah-raster/portraits/brute-smirk-close.webp",
+      "weapon": "none",
+      "expression": "smirk",
+      "hairStyle": "Bald"
     }
   ],
   "hairStyles": [],
@@ -729,6 +864,39 @@
       "label": "The long road · rear three-quarter walk",
       "src": "cheonmah-raster/panels/long-road-walk-later.webp",
       "fit": "contain",
+      "auto": true
+    },
+    {
+      "id": "willow-village-fire",
+      "sceneSeed": 10001,
+      "sceneTitle": "The night of fire · 1",
+      "label": "Willow Village · burning village establishing shot",
+      "src": "assets/cheonmah-raster/panels/willow-village-fire.webp",
+      "fit": "cover",
+      "auto": true
+    },
+    {
+      "id": "yun-hwa-warning",
+      "actorId": "c1p0s1a0",
+      "label": "Yun Hwa · warning to Jin",
+      "src": "assets/cheonmah-raster/panels/yun-hwa-warning.webp",
+      "fit": "cover",
+      "auto": true
+    },
+    {
+      "id": "black-pine-rush",
+      "actorId": "c1p0s2a0",
+      "label": "Black Pine soldiers · varied group rushing",
+      "src": "assets/cheonmah-raster/panels/black-pine-rush.webp",
+      "fit": "cover",
+      "auto": true
+    },
+    {
+      "id": "captain-mok-portrait",
+      "actorId": "c1p0s3a0",
+      "label": "Captain Mok · confrontation",
+      "src": "assets/cheonmah-raster/panels/captain-mok-portrait.webp",
+      "fit": "cover",
       "auto": true
     }
   ]

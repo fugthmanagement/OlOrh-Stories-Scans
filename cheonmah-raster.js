@@ -27,7 +27,8 @@ export function rasterView(a){if(a?.view==='back'||a?.view==='rear')return 'rear
 const exactActor=(p,a)=>Array.isArray(p.actorIds)&&p.actorIds.includes(a.id);
 const eligibleEra=(p,era)=>Array.isArray(p.eras)?p.eras.includes(era):String(p.era||'ancient')===era;
 const weaponMatch=(p,a)=>(p.weapon||'none')===(a.weapon||'none');
-const poseMatch=(p,a)=>p.cast===(a.shape||'hero')&&p.pose===(a.pose||'Stand')&&p.view===rasterView(a)&&p.shot===shot(a.shot)&&(!p.expression||p.expression===(a.expression||'calm'))&&weaponMatch(p,a);
+const hairMatch=(p,a)=>!p.hairStyle||(p.body&&(a.rasterHair||a.rasterHeadImport||a.artMode==='layered'))||normalizeHairStyle(a)===p.hairStyle;
+const poseMatch=(p,a)=>p.cast===(a.shape||'hero')&&p.pose===(a.pose||'Stand')&&p.view===rasterView(a)&&p.shot===shot(a.shot)&&(!p.expression||p.expression===(a.expression||'calm'))&&weaponMatch(p,a)&&hairMatch(p,a);
 // Authored variants of an identical character, pose and equipment state are
 // chosen deterministically by actor ID. No pose or weapon changes, no random flicker.
 function stableVariant(xs,a){if(xs.length<=1)return xs[0];let h=2166136261;for(const c of String(a.id||a.name||'actor'))h=Math.imul(h^c.charCodeAt(0),16777619);return xs[(h>>>0)%xs.length]}
@@ -82,7 +83,7 @@ export function renderRasterActor(a,era='ancient'){
  }else if(p.hairFront)out+=img(p.hairFront,x,y,width,height,'data-raster-layer="hairFront"');
  return out+'</g>'
 }
-export function sceneArtworkFor(s){if(!s||s.sceneArtMode==='layered')return null;if(s.sceneArtData&&safeImage(s.sceneArtData))return {id:'local-scene',label:'Imported panel drawing',src:s.sceneArtData,fit:'cover'};const p=registry.sceneArt.find(x=>s.sceneArtworkId===x.id)||registry.sceneArt.find(x=>x.auto!==false&&((x.sceneId&&x.sceneId===s.id)||(x.actorId&&(s.actors||[]).some(a=>a.id===x.actorId))));return p||null}
+export function sceneArtworkFor(s){if(!s||s.sceneArtMode==='layered')return null;if(s.sceneArtData&&safeImage(s.sceneArtData))return {id:'local-scene',label:'Imported panel drawing',src:s.sceneArtData,fit:'cover'};const p=registry.sceneArt.find(x=>s.sceneArtworkId===x.id)||registry.sceneArt.find(x=>x.auto!==false&&((x.sceneId&&x.sceneId===s.id)||(x.actorId&&(s.actors||[]).some(a=>a.id===x.actorId))||(x.sceneSeed!==undefined&&Number(x.sceneSeed)===Number(s.seed)&&x.sceneTitle===s.title&&!(s.actors||[]).length)));return p||null}
 export function renderSceneArtwork(s,h){const p=sceneArtworkFor(s);if(!p)return '';return '<g data-raster-panel="'+E(p.id)+'"><rect width="720" height="'+h+'" fill="#171925"/><image href="'+E(source(p.src))+'" x="0" y="0" width="720" height="'+h+'" preserveAspectRatio="xMidYMid '+(p.fit==='contain'?'meet':'slice')+'"/></g>'}
 export function validateActorRaster(a){if(a.artMode&&!['auto','layered','vector'].includes(a.artMode))return false;if(a.rasterPreset&&!idRE.test(a.rasterPreset))return false;if(a.rasterHair&&!idRE.test(a.rasterHair))return false;if(a.rasterImport&&!validatePreset({...a.rasterImport,id:'local'}))return false;if(a.rasterHeadImport&&(!safeImage(a.rasterHeadImport.src)||!['front','side','rear','back'].includes(a.rasterHeadImport.view)))return false;return true}
 const exportsCache=new Map();
