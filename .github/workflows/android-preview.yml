@@ -28,7 +28,8 @@ permissions:
   contents: read
 concurrency:
   group: olorh-android-${{ github.ref }}
-  cancel-in-progress: true
+  # Finish one verified APK before building the latest queued update.
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
