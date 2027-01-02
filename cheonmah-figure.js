@@ -29,6 +29,11 @@ export const RIG={
  Stagger:pose([[-30,12],[-26,46]],[[14,14],[2,6]],[[-10,106],[-40,158]],[[30,102],[22,160]],{lean:17,drop:12}),
  Kneel:pose([[-26,28],[-10,58]],[[32,22],[30,56]],[[-26,152],[-68,158]],[[40,106],[38,160]],{drop:52,lean:8}),
  Bow:pose([[-8,2],[22,2]],[[32,-2],[26,-2]],[[-14,106],[-19,160]],[[14,106],[19,160]],{lean:32}),
+ 'Lunge punch':pose([[-44,-4],[-30,-22]],[[54,-34],[96,-38]],[[-46,96],[-88,150]],[[54,92],[52,160]],{lean:30,drop:16}),
+ 'Rising kick':pose([[-44,-18],[-70,-4]],[[-4,8],[-34,24]],[[-2,108],[-16,160]],[[54,18],[92,-36]],{lean:-34}),
+ 'Rising slash':pose([[-40,8],[-62,30]],[[46,-52],[62,-94]],[[-46,100],[-72,158]],[[42,90],[48,160]],{lean:8,drop:14}),
+ 'Dive strike':pose([[-48,-52],[-72,-70]],[[48,-6],[78,14]],[[-48,62],[-88,60]],[[46,84],[34,128]],{lean:38,drop:-16}),
+ Launched:pose([[-44,-44],[-66,-22]],[[30,-58],[58,-72]],[[-6,92],[30,120]],[[46,60],[86,80]],{lean:-52,drop:-8,rot:-24}),
  'Arms crossed':pose([[-27,10],[14,2]],[[27,14],[-14,8]],[[-19,104],[-30,160]],[[17,103],[20,160]],{lean:-5}),
  'Look back':pose([[-24,4],[-22,38]],[[28,2],[34,34]],[[-18,104],[-28,158]],[[16,104],[22,160]],{lean:-3})
 };
@@ -175,14 +180,14 @@ function weapon(p,angle,era,drawn,trim){const len=drawn?96:78,blade=!drawn?'#1c2
  if(era==='modern')s+=P(`M-3 -11V${-len*.72}Q0 ${-len*.76} 3 ${-len*.72}V-11Z`,blade,'#06080e',1.2);
  else{s+=P(`M-3.8 -11L-3.2 ${-len}L0 ${-len-13}L3.2 ${-len}L3.8 -11Z`,blade,'#06080e',1.3);if(drawn)s+=P(`M0 -14V${-len-6}`,'none','#7890ad',1)+P(`M-2.4 -16V${-len}`,'none','#ffffff',1,'opacity=".9"');else s+=P(`M-3.6 -22H3.6M-3.4 ${-len+10}H3.4`,'none',trim,2.4)}
  return s+'</g>'}
-const BLADE={Slash:58,'Sword high':-52,Guard:-28,Draw:74,Block:-58,Run:118,Sprint:-104,Stand:148,Walk:150,Punch:130};
+const BLADE={'Rising slash':32,'Lunge punch':96,Slash:58,'Sword high':-52,Guard:-28,Draw:74,Block:-58,Run:118,Sprint:-104,Stand:148,Walk:150,Punch:130};
 
 const SIDEWAYS=['Walk','Walk step','Run','Sprint','Bow','Look back'];
 export function figure(a,era,r){
  const R=RIG[a.pose]||RIG.Stand,cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=okColor(a.skin,'#d2a88e'),back=a.view==='back';
  const scale=+a.scale||1,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
  const ancient=era==='ancient'||era==='medieval';
- let out=`<g transform="translate(${+a.x||360} ${+a.y||380}) scale(${f(scale*turn*(a.shape==='female'?88:a.shape==='brute'?112:100))/100} ${scale})">`;
+ let out=`<g transform="translate(${+a.x||360} ${+a.y||380}) scale(${f(scale*turn*(a.shape==='female'?88:a.shape==='brute'?112:100))/100} ${scale})${R.rot?` rotate(${R.rot} 0 40)`:''}">`;
  if(a.art&&/^data:image\/png;base64,[\w+/=]+$/.test(a.art))return out+`<image href="${a.art}" x="-100" y="-110" width="200" height="290"/></g>`;
  const air=a.pose==='Jump'||a.pose==='Flying kick';
  if(a.shot!=='close')out+=`<ellipse cx="2" cy="165" rx="${air?30:54}" ry="${air?5:8}" fill="#1a1c22" opacity="${air?.1:.16}"/>`+(air?'':`<ellipse cx="2" cy="163" rx="40" ry="5" fill="#101218" opacity=".3"/>`);

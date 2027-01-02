@@ -1,0 +1,2 @@
+import test from'node:test';import assert from'node:assert/strict';import{planMoves,planFight}from'../cheonmah-fight.js';import{renderScene}from'../cheonmah-art.js';
+test('fight planner chains legal moves to a knockdown and every panel draws',()=>{for(let seed=1;seed<30;seed++){const s={range:'far',guard:true,air:false,down:false};for(const m of planMoves(seed)){for(const[k,v]of Object.entries(m.need))assert.equal(s[k],v,m.name);Object.assign(s,m.gives)}assert.ok(s.down)}for(const p of planFight(null,null,{seed:4}))assert.ok(!renderScene(p).match(/NaN|undefined/))});
