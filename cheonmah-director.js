@@ -13,16 +13,20 @@ export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand
  leaps:['Jump','wind','HUP'],flies:['Flying kick','impact','KWAA',1],slashes:['Slash','slash','KAANG',1],draws:['Draw','','SHIING'],raises:['Sword high','','HUMM'],falls:['Knocked back','','THUD'],staggers:['Stagger'],attacks:['Sprint','wind','RAAH',1]};
 const MOODS=['calm','angry','grit','shout','smirk','shocked','tired','tears','closed'];
 const SWORD=['slashes','draws','raises'];
-const NAMES=Object.keys(ALIAS).sort((a,b)=>b.length-a.length).join('|');
-const ACT=new RegExp('^('+NAMES+')(?:\\s+x(\\d+))?\\s+(\\w+)(?:\\s+(?:at\\s+|to\\s+)?(.+))?$','i');
-const name=w=>ALIAS[String(w||'').toLowerCase().trim()];
+// Looks for characters declared by an uploaded story: "@ Name = type".
+const TYPES={man:0,woman:5,boy:6,girl:7,elder:1,villain:3,soldier:2};
+const LOOKS=[['#343e53','#222536'],['#6b4a2f','#2b1d14'],['#2f5a4a','#15101a'],['#5a2f5f','#3a2a24'],['#7a3030','#101018'],['#2f4f7a','#4a3626']];
+const actRe=names=>new RegExp('^('+names.sort((a,b)=>b.length-a.length).join('|')+')(?:\\s+x(\\d+))?\\s+(\\w+)(?:\\s+(?:at\\s+|to\\s+)?(.+))?$','i');
 
 export function parseStory(text,title='My story'){
- const story={format:'olorh-story-v1',title,chapters:[]};let chapter,page;
+ const story={format:'olorh-story-v1',title,chapters:[]};let chapter,page;const custom={};let ACT=actRe(Object.keys(ALIAS));
+ const name=w=>{const key=String(w||'').toLowerCase().trim();return custom[key]?key:ALIAS[key]};
  const needPage=()=>{if(!chapter){chapter={title:'Chapter 1',pages:[]};story.chapters.push(chapter)}if(!page){page={title:'Page '+(chapter.pages.length+1),place:'mountain',beats:[]};chapter.pages.push(page)}return page};
  String(text||'').split(/\r?\n/).forEach((raw,i)=>{const line=raw.trim();if(!line)return;let m;
   const fail=why=>{throw Error('Line '+(i+1)+': '+why+' — "'+line.slice(0,60)+'"')};
-  if((m=line.match(/^##\s*(.+?)(?:\s*@\s*(\w+))?$/))){if(!chapter){chapter={title:'Chapter 1',pages:[]};story.chapters.push(chapter)}const place=(m[2]||'mountain').toLowerCase();if(!PLACES[place])fail('unknown place');page={title:m[1],place,beats:[]};chapter.pages.push(page)}
+  if((m=line.match(/^@era\s+(ancient|medieval|modern|future)$/i))){story.era=m[1].toLowerCase()}
+  else if((m=line.match(/^@\s*([a-z][a-z ]{0,30}?)\s*=\s*(\w+)$/i))){const type=m[2].toLowerCase(),key=m[1].toLowerCase();if(!(type in TYPES))fail('unknown character type');custom[key]=true;(story.cast??={})[key]={name:m[1],type};ACT=actRe([...new Set([...Object.keys(ALIAS),...Object.keys(custom)])])}
+  else if((m=line.match(/^##\s*(.+?)(?:\s*@\s*(\w+))?$/))){if(!chapter){chapter={title:'Chapter 1',pages:[]};story.chapters.push(chapter)}const place=(m[2]||'mountain').toLowerCase();if(!PLACES[place])fail('unknown place');page={title:m[1],place,beats:[]};chapter.pages.push(page)}
   else if((m=line.match(/^#\s*(.+)$/))){chapter={title:m[1],pages:[]};story.chapters.push(chapter);page=null}
   else if((m=line.match(/^>\s*(.+)$/)))needPage().beats.push({tell:m[1]});
   else if((m=line.match(/^([a-z ]+?)(?:\s+x(\d+))?(?:\s*\((\w+)\))?\s*:\s*(.+)$/i))){const who=name(m[1]);if(!who)fail('I do not know that character');const mood=(m[3]||'calm').toLowerCase();if(!MOODS.includes(mood))fail('unknown face');needPage().beats.push({who,mood,say:m[4],...(m[2]?{count:+m[2]}:{})})}
@@ -35,14 +39,16 @@ export function parseStory(text,title='My story'){
 }
 
 const stand=(h,scale,low)=>Math.round(h-(low?170:55)-165*scale);
-function person(who,props){const a=makeActor(WHO[who],props);if(who==='soldier')a.name='Black Pine soldier';return a}
+let declared={};
+function person(who,props){const d=declared[who];if(d){const i=Object.keys(declared).indexOf(who),[cloth,hair]=LOOKS[i%LOOKS.length];return makeActor(TYPES[d.type],{name:d.name,tags:[d.type],...(d.type==='elder'?{}:{hair,cloth}),face:i%8,...props})}
+ const a=makeActor(WHO[who],props);if(who==='soldier')a.name='Black Pine soldier';return a}
 const GROUND=820;
 // Characters placed on one shared floor, each in the posture the story left them in.
 function stage(b,s,list,scale=2.1){const xs={1:[360],2:[220,510],3:[150,370,580],4:[110,280,450,620],5:[90,225,360,495,630]}[list.length]||[];
  return list.map((w,i)=>{const down=s.posture[w]==='Lying',x=down?360:xs[i];return person(w,{x,y:GROUND-170*scale+(down?34:0),scale,facing:down?'right':x>360?'left':'right',weapon:'none',...s.look(w),expression:w===b.who&&b.mood?b.mood:s.posture[w]==='Lying'&&s.dead.has(w)?'closed':'calm'})})
  // Whoever kneels beside someone lying down moves in close and looks down at them.
  .map((a,i,all)=>a.pose==='Kneel'&&all.some(o=>o.pose==='Lying')?{...a,x:470,view:'side',facing:'left',gaze:'down'}:a)}
-function ring(b,s){const who=b.who,n=Math.min(8,b.count||6),target=b.to||'jin';
+function ring(b,s){const who=b.who,n=Math.min(8,b.count||6),target=b.to||s.cast.find(w=>w!==who)||'jin';
  const spots=[[150,430,1.15],[360,405,1.05],[570,430,1.15],[70,520,1.65],[650,520,1.65],[120,760,2.7],[610,770,2.7],[255,400,1]].slice(0,n);
  const men=groupActor(person(who,{pose:'Guard',expression:'angry',...s.look(who),weapon:s.drawn.has(who)?'drawn':'none'}),Math.max(2,n)).slice(0,n);
  men.forEach((a,i)=>{const [x,y,scale]=spots[i];Object.assign(a,{x,y,scale,facing:x>360?'left':'right',view:scale>2.5?'back':'side'})});
@@ -77,6 +83,7 @@ export function planShots(beats){
 }
 
 export function directChapter(story,number=1){
+ declared=story.cast||{};
  const n=Math.max(1,Math.min(story.chapters.length,Math.trunc(+number)||1)),chapter=story.chapters[n-1];
  let seed=n*10000;const wounded=new Set(),scarf=new Set(),owns=new Set(['mok','lord','han','wol','elder']),drawn=new Set();
  const pages=chapter.pages.map((page,pi)=>{
@@ -93,10 +100,10 @@ export function directChapter(story,number=1){
    if(b.do==='lies'||b.do==='sits'||b.do==='kneels')posture[b.who]=ACTIONS[b.do][0];else if(b.do&&b.who&&b.do!=='surrounds')delete posture[b.who];
    if(b.do==='takes')owns.add(b.who);if(b.do==='draws'){owns.add(b.who);drawn.add(b.who)}if(b.do==='sheathes')drawn.delete(b.who);if(SWORD.includes(b.do)){owns.add(b.who);drawn.add(b.who)}
    if(b.who&&!b.count&&!seen.includes(b.who))seen.push(b.who);
-   const cast=(seen.length?[...seen]:[...new Set(everyone)].filter(w=>w!=='soldier').slice(0,2)).slice(-4);
+   const cast=(seen.length?[...seen]:[...new Set(everyone)].filter(w=>w!=='soldier').slice(0,3)).slice(-4);
    b.low=!!(b.say&&(posture[b.who]||(b.other&&posture[b.other])));
    const pair=q=>[...new Set([q.who,q.other||cast.find(w=>w!==q.who)].filter(Boolean))].sort(w=>posture[w]==='Lying'?-1:1);
-   const tools={look,posture,dead,drawn,cast,pair,kid:w=>CHILDREN.includes(w)||kid&&w==='jin',mood:q=>['falls','staggers'].includes(q.do)?'grit':['punches','kicks','strikes','sweeps','slashes','flies','charges','attacks'].includes(q.do)?'shout':'calm',reaction:d=>d==='blocks'?'Lunge punch':['strikes','flies'].includes(d)?'Launched':['punches','slashes'].includes(d)?'Knocked back':d==='kicks'?'Block':d==='sweeps'?'Jump':'Guard'};
+   const tools={look,posture,dead,drawn,cast,pair,kid:w=>['boy','girl'].includes(declared[w]?.type)||CHILDREN.includes(w)||kid&&w==='jin',mood:q=>['falls','staggers'].includes(q.do)?'grit':['punches','kicks','strikes','sweeps','slashes','flies','charges','attacks'].includes(q.do)?'shout':'calm',reaction:d=>d==='blocks'?'Lunge punch':['strikes','flies'].includes(d)?'Launched':['punches','slashes'].includes(d)?'Knocked back':d==='kicks'?'Block':d==='sweeps'?'Jump':'Guard'};
    // Choose this shot by what was already used, so the camera keeps moving.
    const goal=goalOf(b),options=Object.entries(SHOTS).filter(([,x])=>x.goals.includes(goal)&&(!x.need||x.need(b)));
    const key=options.map(([k,x])=>[k,x.cost+(history.at(-1)===k?2.5:0)+(history.at(-2)===k?1:0)+history.filter(h=>h===k).length*.15]).sort((p,q)=>p[1]-q[1])[0][0];history.push(key);
@@ -108,5 +115,5 @@ export function directChapter(story,number=1){
    if(b.who)last=b.to||b.who});
   return{title:String(pi+1).padStart(2,'0')+' · '+page.title,scenes};
  });
- return changeEra({format:'olorh-visual-story-v1',title:story.title,chapter:n,chapterTitle:chapter.title,era:'ancient',assets:[],pages},'ancient');
+ return changeEra({format:'olorh-visual-story-v1',title:story.title,chapter:n,chapterTitle:chapter.title,era:'ancient',assets:[],pages},story.era||'ancient');
 }
