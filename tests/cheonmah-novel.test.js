@@ -22,3 +22,11 @@ test('a plain novel is tagged and every bubble goes to the right person',()=>{
  for(let n=1;n<=story.chapters.length;n++)for(const page of directChapter(story,n).pages)for(const s of page.scenes)if(s.lettering==='speech')assert.equal(speakerPoint(s,s.height)&&true,true,s.speaker);
 });
 test('empty input is explained',()=>{assert.throws(()=>novelToScript('  '),/story/)});
+test('a downloaded novel in JSON is tagged: listeners, thoughts, posture, rank and bubbles',async()=>{
+ const {jsonToNovel}=await import('../cheonmah-novel.js');
+ const text=jsonToNovel({title:'Book',chapters:[{title:'Chapter 1',content:'<p>Taro met his sister Nami in the cave.</p><p>"Eat this," said Taro to Nami.</p><p>"It is bitter," Nami thought.</p><p>Taro sat cross-legged.</p><p>That night Taro became a Peak Master.</p><p>"Run!" shouted Taro.</p>'}]});
+ const {script}=novelToScript(text);
+ assert.match(script,/# Chapter 1/);assert.match(script,/Taro \(calm\) to Nami: Eat this\./);assert.match(script,/Nami \(calm\) thinks: It is bitter\./);assert.match(script,/Taro sits/);assert.match(script,/Taro rank Peak Master/);
+ const scenes=directChapter(parseStory(script,'B'),1).pages.flatMap(p=>p.scenes);
+ assert(scenes.some(s=>s.bubble==='thought'));assert(scenes.some(s=>s.bubble==='shout'));assert.throws(()=>jsonToNovel({a:1}),/No story text/);
+});

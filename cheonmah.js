@@ -2,7 +2,7 @@ import{HAIRS}from'./cheonmah-hair.js';
 import {ERAS,BACKGROUNDS,POSES,CAST,renderScene,setArtStyle,EXPRESSIONS,VIEWS,makeScene,makeActor,groupActor,changeEra} from './cheonmah-art.js';
 import {planFight} from './cheonmah-fight.js';
 import {parseStory,directChapter,PLACES} from './cheonmah-director.js';
-import {novelToScript} from './cheonmah-novel.js';
+import {novelToScript,jsonToNovel} from './cheonmah-novel.js';
 import {downloadBlob} from './native-export.js';
 import {readStoryJSON} from './content-store.js';
 const $=id=>document.getElementById(id),cl=x=>JSON.parse(JSON.stringify(x)), key='olorh:visual-story-v1';
@@ -111,11 +111,13 @@ $('make-pictures').onclick=()=>{try{const title=$('new-name').value.trim()||'My 
 // Three steps: add a story, tag it, read it as a comic.
 let uploaded=null;
 const ready=on=>{$('nv-read').disabled=!on};
-$('nv-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2*1024*1024)throw Error('That file is too large (2 MB limit).');const t=await f.text();uploaded=null;ready(false);$('nv-text').value=t;$('nv-report').textContent=f.name+' added. Tap generate.'}catch(err){$('nv-report').textContent=err.message}};
+$('nv-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>8*1024*1024)throw Error('That file is too large (8 MB limit).');const t=await f.text();uploaded=null;ready(false);$('nv-text').value=t;$('nv-report').textContent=f.name+' added. Tap generate.'}catch(err){$('nv-report').textContent=err.message}};
 $('nv-text').oninput=()=>ready(false);
 $('nv-generate').onclick=()=>{try{uploaded=null;const raw=$('nv-text').value.trim();$('nv-tags').hidden=true;
- if(raw.startsWith('{')){const data=JSON.parse(raw);if(data.format==='olorh-story-v1')uploaded=data;else if(data.format==='olorh-visual-story-v1'){open(data);showReader(project);return}else throw Error('That JSON is not an OlOrh story.');$('nv-report').textContent=data.chapters.length+' chapters ready.'}
- else{const tagged=/^##? /m.test(raw)&&/^(##.*@|@ )/m.test(raw)?{script:raw}:novelToScript(raw);$('nv-script').value=tagged.script;$('nv-tags').hidden=false;const r=tagged.report;$('nv-report').textContent=r?`${r.chapters} chapters · ${r.characters.map(c=>c.name+' ('+c.type+')').join(', ')||'no names found'} · ${r.lines} spoken lines (${r.guessed} speakers guessed) · ${r.actions} actions · ${r.places.join(', ')} · ${r.era}`:'Tagged script ready.'}
+ let data=null;if(raw.startsWith('{')||raw.startsWith('['))try{data=JSON.parse(raw)}catch{throw Error('That JSON has a mistake in it, so it cannot be read.')}
+ if(data?.format==='olorh-visual-story-v1'){open(data);showReader(project);return}
+ if(data?.format==='olorh-story-v1'){uploaded=data;$('nv-report').textContent=data.chapters.length+' chapters ready.'}
+ else{const source=data?jsonToNovel(data):raw,tagged=!data&&/^##? /m.test(raw)&&/^(##.*@|@ )/m.test(raw)?{script:raw}:novelToScript(source);$('nv-script').value=tagged.script;$('nv-tags').hidden=false;const r=tagged.report;$('nv-report').textContent=r?`${r.chapters} chapters · ${r.characters.map(c=>c.name+' ('+c.type+')').join(', ')||'no names found'} · ${r.lines} spoken lines (${r.guessed} speakers guessed) · ${r.actions} actions · ${r.places.join(', ')} · ${r.era}`:'Tagged script ready.'}
  ready(true)}catch(err){ready(false);$('nv-report').textContent=err.message}};
 $('nv-read').onclick=()=>{try{const title=$('new-name').value.trim()||'My story',story=uploaded||parseStory($('nv-script').value,title);const parts=story.chapters.map((c,i)=>directChapter(story,i+1)),pages=parts.flatMap(p=>p.pages);open({...parts[0],pages:pages.slice(0,60)});showReader(project);if(pages.length>60)$('nv-report').textContent='Showing the first 60 of '+pages.length+' pages. Split long books into parts.'}catch(err){$('nv-report').textContent=err.message}};
 $('nv-script').oninput=()=>{uploaded=null;ready(true)};

@@ -32,7 +32,7 @@ export function parseStory(text,title='My story'){
   else if((m=line.match(/^##\s*(.+?)(?:\s*@\s*(\w+))?$/))){if(!chapter){chapter={title:'Chapter 1',pages:[]};story.chapters.push(chapter)}const place=(m[2]||'mountain').toLowerCase();if(!PLACES[place])fail('unknown place');page={title:m[1],place,beats:[]};chapter.pages.push(page)}
   else if((m=line.match(/^#\s*(.+)$/))){chapter={title:m[1],pages:[]};story.chapters.push(chapter);page=null}
   else if((m=line.match(/^>\s*(.+)$/)))needPage().beats.push({tell:m[1]});
-  else if((m=line.match(/^([a-z ]+?)(?:\s+x(\d+))?(?:\s*\((\w+)\))?\s*:\s*(.+)$/i))){const who=name(m[1]);if(!who)fail('I do not know that character');const mood=(m[3]||'calm').toLowerCase();if(!MOODS.includes(mood))fail('unknown face');needPage().beats.push({who,mood,say:m[4],...(m[2]?{count:+m[2]}:{})})}
+  else if((m=line.match(/^([a-z ]+?)(?:\s+x(\d+))?(?:\s*\((\w+)\))?(?:\s+(thinks|to\s+[a-z ]+?))?\s*:\s*(.+)$/i))){const who=name(m[1]);if(!who)fail('I do not know that character');const mood=(m[3]||'calm').toLowerCase();if(!MOODS.includes(mood))fail('unknown face');const extra=(m[4]||'').toLowerCase(),listener=extra.startsWith('to ')?name(extra.slice(3)):undefined;if(extra.startsWith('to ')&&!listener)fail('I do not know the second character');needPage().beats.push({who,mood,say:m[5],...(m[2]?{count:+m[2]}:{}),...(extra==='thinks'?{thought:true}:{}),...(listener?{listener}:{})})}
   else if((m=line.match(/^item\s+(scroll|pill)$/i)))needPage().beats.push({item:m[1].toLowerCase()});
   else if((m=line.match(ACT))&&ACTIONS[m[3].toLowerCase()]){const to=m[4]?name(m[4]):undefined;if(m[4]&&!to)fail('I do not know the second character');needPage().beats.push({who:name(m[1]),do:m[3].toLowerCase(),...(to?{to}:{}),...(m[2]?{count:+m[2]}:{})})}
   else fail('write "Jin: words", "Jin kicks Elder" or "> what happens"');
@@ -100,7 +100,7 @@ export function directChapter(story,number=1){
   let last;
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{
-   const b={...raw};if(b.rank){rank[b.who]=b.rank;b.mood='calm'}if(b.say&&last&&last!==b.who)b.other=last;
+   const b={...raw};if(b.rank){rank[b.who]=b.rank;b.mood='calm'}if(b.say&&(b.listener||last)&&(b.listener||last)!==b.who&&!b.thought)b.other=b.listener||last;
    // State first: what this beat changes stays true for the panels after it.
    if(b.do==='lies'||b.do==='sits'||b.do==='kneels')posture[b.who]=ACTIONS[b.do][0];else if(b.do&&b.who&&b.do!=='surrounds')delete posture[b.who];
    if(b.do==='takes')owns.add(b.who);if(b.do==='draws'){owns.add(b.who);drawn.add(b.who)}if(b.do==='sheathes')drawn.delete(b.who);if(SWORD.includes(b.do)){owns.add(b.who);drawn.add(b.who)}
@@ -113,7 +113,7 @@ export function directChapter(story,number=1){
    const goal=goalOf(b),options=Object.entries(SHOTS).filter(([,x])=>x.goals.includes(goal)&&(!x.need||x.need(b)));
    const key=options.map(([k,x])=>[k,x.cost+(history.at(-1)===k?2.5:0)+(history.at(-2)===k?1:0)+history.filter(h=>h===k).length*.15]).sort((p,q)=>p[1]-q[1])[0][0];history.push(key);
    const act=b.do?ACTIONS[b.do]:[],built=SHOTS[key].build(b,tools);
-   const s=makeScene({background:PLACES[page.place],title:page.title+' · '+(j+1),text:b.tell||b.say||(b.rank?person(b.who,{}).name+' — '+rankOf(b.rank).name:''),speaker:b.say?person(b.who,{}).name:'',lettering:b.say?'speech':'caption',effect:b.to||act[1]==='wind'?act[1]||'none':'none',sfx:act[2]||'',...built,seed:++seed});
+   const s=makeScene({background:PLACES[page.place],title:page.title+' · '+(j+1),text:b.tell||b.say||(b.rank?person(b.who,{}).name+' — '+rankOf(b.rank).name:''),speaker:b.say?person(b.who,{}).name:'',lettering:b.say?'speech':'caption',...(b.say&&(b.thought||b.mood==='shout')?{bubble:b.thought?'thought':'shout'}:{}),effect:b.to||act[1]==='wind'?act[1]||'none':'none',sfx:act[2]||'',...built,seed:++seed});
    if(b.say==='She did not breathe again.'||/did not breathe again/.test(b.tell||''))dead.add('mother');
    s.actors.forEach((a,k)=>{a.id=`c${n}p${pi}s${j}a${k}`;if(a.groupId)a.groupId=`c${n}p${pi}s${j}g`});scenes.push(s);
    if(b.do==='falls')posture[b.who]='Lying';

@@ -6,7 +6,7 @@
 - [x] 4. Flowing hair and softer line blending
 - [x] 5. Murim power scale JSON, third rate to Demon God, usable from story tags
 - [x] 6. Demon master spirit: purple human silhouette, only red eyes, looking up
-- [ ] 7. Import any novel JSON/text and auto-tag speakers, actions, posture, bubbles
+- [x] 7. Import any novel JSON/text and auto-tag speakers, actions, posture, bubbles
 - [ ] 8. New story: three orphans and the Heavenly Demon (story/cheonmah.txt + story JSON)
 - [ ] 9. Rendered checks, tests, notes for the next AI
 
