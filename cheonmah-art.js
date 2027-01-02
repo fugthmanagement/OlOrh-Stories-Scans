@@ -19,7 +19,8 @@ export const CAST=[
  {name:'Bo',shape:'child',age:'child',skin:'#c99f86',hair:'#2a2430',cloth:'#5f6b3c',trim:'#d9c596',face:2,hairStyle:'short',tags:['brother','child']},
  {name:'Mina',shape:'female',age:'child',skin:'#dbb7a0',hair:'#2b1d1c',cloth:'#a8566b',trim:'#f0d9b0',face:0,hairStyle:'long',tags:['sister','child']},
  {name:'Wol',shape:'female',skin:'#d3ac95',hair:'#15101a',cloth:'#7d1620',trim:'#1b1418',face:0,hairStyle:'tied',tags:['demon sect','loyalist']},
- {name:'Han Seol',shape:'hero',skin:'#cfa98f',hair:'#5a4636',cloth:'#dfe3e6',trim:'#5b7fae',face:2,hairStyle:'tied',tags:['white alliance','righteous','swordsman']}
+ {name:'Han Seol',shape:'hero',skin:'#cfa98f',hair:'#5a4636',cloth:'#dfe3e6',trim:'#5b7fae',face:2,hairStyle:'tied',tags:['white alliance','righteous','swordsman']},
+ {name:'Shadow Master',shape:'spirit',skin:'#5b2a96',hair:'#5b2a96',cloth:'#5b2a96',trim:'#5b2a96',face:0,hairStyle:'long',tags:['spirit','demon master','teacher']}
 ];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 const hue=(s,f='#344455')=>/^#[a-f\d]{6}$/i.test(s||'')?s:f;

@@ -4,9 +4,9 @@
 import {makeActor,makeScene,groupActor,changeEra,CAST} from './cheonmah-art.js';
 import {rankOf} from './cheonmah-power.js';
 
-export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5,bo:6,mina:7,wol:8,han:9};
+export const WHO={jin:0,elder:1,soldier:2,mok:3,lord:4,mother:5,bo:6,mina:7,wol:8,han:9,spirit:10};
 const CHILDREN=['bo','mina'];
-const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother',bo:'bo',mina:'mina',wol:'wol',han:'han','han seol':'han'};
+const ALIAS={jin:'jin','jin ha':'jin',hero:'jin',elder:'elder','elder seo':'elder','old man':'elder',seo:'elder',soldier:'soldier',soldiers:'soldier',guard:'soldier',guards:'soldier',mok:'mok',captain:'mok','captain mok':'mok',lord:'lord','lord baek':'lord',baek:'lord',mother:'mother',mom:'mother','yun hwa':'mother',bo:'bo',mina:'mina',wol:'wol',han:'han','han seol':'han',spirit:'spirit',shadow:'spirit','shadow master':'spirit'};
 export const PLACES={mountain:'Mountain pass',forest:'Pine forest',gate:'Sect gate',bridge:'Stone bridge',courtyard:'Courtyard',village:'Village road',night:'Night sky',black:'Ink black',blood:'Blood moon',fire:'Burning village',cave:'Training cave',hall:'Alliance hall'};
 // word -> [pose, effect, sound, hits someone]
 export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand'],sheathes:['Stand'],surrounds:['Guard'],walks:['Walk','wind'],runs:['Sprint','wind','TAT TAT'],charges:['Sprint','wind','TAT TAT',1],kneels:['Kneel'],bows:['Bow'],waits:['Arms crossed'],turns:['Look back'],
@@ -15,7 +15,7 @@ export const ACTIONS={stands:['Stand'],lies:['Lying'],sits:['Sit'],takes:['Stand
 const MOODS=['calm','angry','grit','shout','smirk','shocked','tired','tears','closed'];
 const SWORD=['slashes','draws','raises'];
 // Looks for characters declared by an uploaded story: "@ Name = type".
-const TYPES={man:0,woman:5,boy:6,girl:7,elder:1,villain:3,soldier:2};
+const TYPES={man:0,woman:5,boy:6,girl:7,elder:1,villain:3,soldier:2,spirit:10};
 const LOOKS=[['#343e53','#222536'],['#6b4a2f','#2b1d14'],['#2f5a4a','#15101a'],['#5a2f5f','#3a2a24'],['#7a3030','#101018'],['#2f4f7a','#4a3626']];
 const actRe=names=>new RegExp('^('+names.sort((a,b)=>b.length-a.length).join('|')+')(?:\\s+x(\\d+))?\\s+(\\w+)(?:\\s+(?:at\\s+|to\\s+)?(.+))?$','i');
 
@@ -96,7 +96,7 @@ export function directChapter(story,number=1){
   const kid=!!page.kid,wear=OUTFIT[(page.wear||[])[0]]||OUTFIT.travel,posture={},dead=new Set(),seen=[];
   if(['train','demon','travel'].includes((page.wear||[])[0])&&n>1)owns.add('jin');
   const everyone=page.beats.filter(b=>b.who&&!b.count).map(b=>b.who);
-  const look=w=>({...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
+  const look=w=>({...(rank[w]?{aura:rankOf(rank[w]).aura}:{}),...(wounded.has(w)?{wounded:true}:{}),...(w==='jin'?{cloth:wear[0],trim:wear[1],...(kid?{age:'child',shape:'child',hairStyle:'short'}:{}),...(scarf.has('jin')?{scarf:'#b3262b'}:{})}:{}),...(w==='spirit'||declared[w]?.type==='spirit'?{auraColor:'#8b3fd0'}:{}),weapon:drawn.has(w)?'drawn':owns.has(w)&&w!=='mother'&&!CHILDREN.includes(w)?'sheathed':'none',...(posture[w]?{pose:posture[w]}:{})});
   let last;
   const scenes=[],history=[];
   page.beats.forEach((raw,j)=>{

@@ -199,7 +199,14 @@ const SIDEWAYS=['Walk','Walk step','Run','Sprint','Bow','Look back'];
 export function headPoint(a){const R=RIG[a.pose]||RIG.Stand,kid=a.age==='child',base=+a.scale||1,k=base*(kid?.64:1),turn=a.facing==='left'?-1:1,y=(+a.y||380)+(kid?base*.36*170:0),x=+a.x||360;
  if(R.down&&a.shot!=='close')return{x:x-106*k*turn,y:y+152*k,r:30*k};
  return{x,y:y+((R.drop||0)-66)*k,r:30*k}}
+// The shadow master: a human outline of purple ki with no features but red eyes, chin lifted, face empty.
+function spirit(a,era,r){const body=figure({...a,shape:'hero',hairStyle:'long',weapon:'none',aura:0,wounded:false,scarf:null,art:null},era,r)
+  .replace(/<g data-head="1"[\s\S]*?<!--head-->/,'<!--face-->').replace(/<ellipse[^>]*\/>/g,'').replace(/fill="#[0-9a-f]{3,6}"/gi,'fill="#5b2a96"').replace(/stroke="#[0-9a-f]{3,6}"/gi,'stroke="#5b2a96"').replace(/opacity="[.\d]+"/g,'opacity="0"');
+ const eye=s=>P(`M${s*3} -1Q${s*8} -6 ${s*15} -4Q${s*10} 2 ${s*3} -1Z`,'#ff1f2d','none',0);
+ const head=`<g transform="translate(0 ${(RIG[a.pose]||RIG.Stand).drop-66}) rotate(-9) scale(.95 .9)">`+P('M-19 -12C-19 -38 19 -38 19 -12C19.5 2 12 16 0 24C-12 16 -19.5 2 -19 -12Z','#5b2a96','none',0)+P('M-20 -20C-32 4 -24 30 -34 52C-18 46 -14 30 -12 14L12 14C14 30 18 46 34 52C24 30 32 4 20 -20Z','#5b2a96','none',0)+`<g transform="translate(0 -3)">`+eye(-1)+eye(1)+'</g></g>';
+ return body.replace('<!--face-->',head).replace(/^<g /,'<g data-spirit="1" opacity=".9" ')}
 export function figure(a,era,r){
+ if(a.shape==='spirit')return spirit(a,era,r);
  const R=RIG[a.pose]||RIG.Stand,kid=a.age==='child',cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=okColor(a.skin,'#d2a88e'),back=a.view==='back';
  const scale=(+a.scale||1)*(kid?.64:1),feet=kid?(+a.scale||1)*.36*170:0,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
  const ancient=era==='ancient'||era==='medieval';
@@ -244,7 +251,7 @@ export function figure(a,era,r){
  const nk=up([0,-46]),hd=up([back?0:side?4:2,-66]);
  const nl=`M${nk[0]-12} ${nk[1]+4}Q${nk[0]-8} ${nk[1]-2} ${hd[0]-9} ${hd[1]+8}`,nr=`M${nk[0]+12} ${nk[1]+4}Q${nk[0]+8} ${nk[1]-2} ${hd[0]+9} ${hd[1]+8}`;
  out+=P(`${nl}L${hd[0]+9} ${hd[1]+8}Q${nk[0]+8} ${nk[1]-2} ${nk[0]+12} ${nk[1]+4}L${T(1,-30)}Z`,back?mix(skin,'#3a1a26',.2):skin,'none',0)+P(`M${hd[0]-9} ${hd[1]+8}L${hd[0]+9} ${hd[1]+8}L${hd[0]+8} ${hd[1]+23}Q${hd[0]} ${hd[1]+28} ${hd[0]-8} ${hd[1]+20}Z`,mix(skin,'#3a1a26',.35),'none',0,'opacity=".6"')+P(nl+nr,'none','#2a1a1e',1.3);
- out+=`<g transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2)+(a.gaze==='down'?20:0))}) scale(${f((a.pose==='Look back'?-.95:.95)*shapeOf(a).w*(kid?1.36:1)*100)/100} ${kid?1.2:.9})">`+(side?sideHead(a,r):head(a,r,{back}))+'</g>';
+ out+=`<g data-head="1" transform="translate(${hd[0]} ${hd[1]}) rotate(${f(R.lean*(side?.6:.35)+(back?0:(a.face%3-1)*3+2)+(a.gaze==='down'?20:0))}) scale(${f((a.pose==='Look back'?-.95:.95)*shapeOf(a).w*(kid?1.36:1)*100)/100} ${kid?1.2:.9})">`+(side?sideHead(a,r):head(a,r,{back}))+'</g><!--head-->';
  // collar scarf wraps over the chin line
  if(a.scarf)out+=P(`M${T(-15,-46)}Q${T(0,-35)} ${T(15,-46)}L${T(20,-36)}Q${T(0,-24)} ${T(-20,-36)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.4)+P(`M${T(-16,-44)}Q${T(0,-32)} ${T(17,-43)}M${T(-18,-39)}Q${T(0,-28)} ${T(19,-37)}`,'none','#12070a',1)+P(`M${T(-16,-42)}C${T(-42,-46)} ${T(-46,-18)} ${T(-74,-22)}L${T(-58,-14)} ${T(-68,-4)}C${T(-38,-8)} ${T(-34,-30)} ${T(-14,-33)}Z`,okColor(a.scarf,'#8f2e2c'),'#12070a',1.3);
  if(!closeUp&&!back)out+=arm(sR,R.aR,false,palm);
