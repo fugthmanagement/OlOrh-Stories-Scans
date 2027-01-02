@@ -186,6 +186,10 @@ function weapon(p,angle,era,drawn,trim){const len=drawn?96:78,blade=!drawn?'#1c2
 const BLADE={'Rising slash':32,'Lunge punch':96,Slash:58,'Sword high':-52,Guard:-28,Draw:74,Block:-58,Run:118,Sprint:-104,Stand:148,Walk:150,Punch:130};
 
 const SIDEWAYS=['Walk','Walk step','Run','Sprint','Bow','Look back'];
+// Where a character's head ends up in the panel, so speech tails can point at it.
+export function headPoint(a){const R=RIG[a.pose]||RIG.Stand,kid=a.age==='child',base=+a.scale||1,k=base*(kid?.64:1),turn=a.facing==='left'?-1:1,y=(+a.y||380)+(kid?base*.36*170:0),x=+a.x||360;
+ if(R.down&&a.shot!=='close')return{x:x-106*k*turn,y:y+152*k,r:30*k};
+ return{x,y:y+((R.drop||0)-66)*k,r:30*k}}
 export function figure(a,era,r){
  const R=RIG[a.pose]||RIG.Stand,kid=a.age==='child',cloth=okColor(a.cloth,'#27324a'),trim=okColor(a.trim,'#b99a5b'),skin=okColor(a.skin,'#d2a88e'),back=a.view==='back';
  const scale=(+a.scale||1)*(kid?.64:1),feet=kid?(+a.scale||1)*.36*170:0,turn=a.facing==='left'?-1:1,line=mix(cloth,'#000000',.7),pants=mix(cloth,'#05070d',.35),boots='#15161e';
