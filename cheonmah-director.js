@@ -83,6 +83,7 @@ const SHOTS={
  high:{goals:['body'],cost:1.4,build:(b,s)=>({height:900,camera:{z:1.18,x:360,y:470,tilt:-7},actors:[person(b.who,{x:360,y:420,scale:2,expression:s.mood(b),...s.look(b.who),pose:ACTIONS[b.do][0]})]})},
  side:{goals:['contact'],cost:1,need:b=>b.to,build:(b,s)=>{const y=stand(980,2.15);return{height:980,actors:[person(b.who,{x:225,y:y+30,scale:2.5,facing:'right',view:'side',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]}),person(b.to,{x:545,y:y-40,scale:1.85,facing:'left',view:'side',expression:'grit',...s.look(b.to),pose:s.reaction(b.do)})]}}},
  shoulder:{goals:['contact'],cost:1.4,need:b=>b.to,build:(b,s)=>({height:1000,camera:{z:1.12,x:360,y:520,tilt:6},actors:[person(b.who,{x:465,y:520,scale:2.2,facing:'left',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]}),person(b.to,{x:150,y:1010,scale:4.6,view:'back',shot:'close',...s.look(b.to),weapon:'none'})]})},
+ blow:{goals:['contact'],cost:1.8,need:b=>b.to&&b.to!=='jin',build:(b,s)=>({height:900,hit:{x:250,y:470,kind:SWORD.includes(b.do)?'blade':'blow',dir:1},actors:[person(b.to,{x:440,y:790,scale:5.6,shot:'close',facing:'left',...s.look(b.to),weapon:'none',wounded:true,expression:'grit'})]})},
  eyes:{goals:['contact'],cost:1.6,need:b=>b.to==='jin',build:(b,s)=>({height:1040,pov:SWORD.includes(b.do)?'sword':b.do==='strikes'?'palm':'fists',povCloth:s.look('jin').cloth,povSkin:CAST[0].skin,actors:[person(b.who,{x:360,y:480,scale:3,facing:'left',expression:'shout',...s.look(b.who),pose:ACTIONS[b.do][0]})]})}
 };
 const OUTFIT={village:['#8a6234','#e0c99a'],travel:['#3d5247','#c9b184'],train:['#4a5a7a','#d5c59a'],demon:['#17101c','#c9303c']};
@@ -135,6 +136,11 @@ export function directChapter(story,number=1){
    const goal=goalOf(b),options=Object.entries(SHOTS).filter(([,x])=>x.goals.includes(goal)&&(!x.need||x.need(b)));
    const key=options.map(([k,x])=>[k,x.cost+(history.at(-1)===k?2.5:0)+(history.at(-2)===k?1:0)+history.filter(h=>h===k).length*.15]).sort((p,q)=>p[1]-q[1])[0][0];history.push(key);
    const act=b.do?ACTIONS[b.do]:[],built=SHOTS[key].build(b,tools);
+   // The instant of contact, and what it leaves behind.
+   if(b.to&&b.do){const blade=SWORD.includes(b.do);
+    if(key==='side')built.hit={x:395,y:600,kind:blade?'blade':'blow',dir:1};
+    if(b.do!=='blocks'&&built.hit)built.actors=built.actors.map(a=>a.name===person(b.to,{}).name?{...a,wounded:true}:a);
+    if(blade){wounded.add(b.to);land.stains.push({x:spot(b.to)})}}
    // Whoever has died stays dead in every later panel, and the remains stay on the ground behind the living.
    built.actors=built.actors.map(a=>{const w=Object.keys(fallen).find(w=>a.name===person(w,{}).name);return w&&!a.dead?{...a,...tools.corpse(w),shot:a.shot}:a});
    if(!b.remains&&remains.length&&['wide','tableau','two'].includes(key))built.actors=[...remains.filter(a=>!a.pike&&a.y<720).slice(0,Math.max(0,11-built.actors.length)).slice(0,4),...built.actors];

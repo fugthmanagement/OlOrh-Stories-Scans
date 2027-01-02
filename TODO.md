@@ -3,7 +3,7 @@
 - [x] 11. Bigger bodies, true side view (torso and arms in profile), front-facing feet, several footwear designs, proper kneel/bend
 - [x] 12. Death system: varied dead poses, dead eyes, pale skin, wounds, blood pools, decapitation, heads on pikes (adults only)
 - [x] 13. Procedural persistent world: locations with seed and layers, continuity across panels/pages, remains stay, scene tags for GOAP
-- [ ] 14. Combat impact: speed lines, debris, blood spray, dust, inner thoughts and friction
+- [x] 14. Combat impact: speed lines, debris, blood spray, dust, inner thoughts and friction
 - [ ] 15. Rewrite the whole story with a strong cold open (webtoon pacing) and regenerate
 
 Story tags from patch 10: `Mok gains scar cheek` (brow, cheek, eye, lip, nose, chest), `elder loses arm left|right|both`, `Jin wears demon` (village, travel, train, demon), `mother closes eyes` / `opens eyes`.

@@ -1,5 +1,6 @@
 import {distinctFaces} from './cheonmah-identity.js';
 import {drawWorld} from './cheonmah-world.js';
+import {impact} from './cheonmah-impact.js';
 // Reusable scene tools. All output (reader, editor, print, pose previews) uses this renderer.
 import{figure,povHands,POSES,EXPRESSIONS,mix,headPoint}from'./cheonmah-figure.js';
 export {POSES,EXPRESSIONS};
@@ -194,6 +195,7 @@ export function renderScene(scene,{preview=false}={}){
  else if(clean)art+=`<rect width="720" height="${h}" fill="#dff1ff" opacity=".2"/>`;
  for(const a of [...(scene.actors||[])].sort((a,b)=>a.y-b.y))art+=preview?figure(a,key,rng((+scene.seed||1)+a.face*97+7)):`<g filter="url(#${id}${a.facing==='left'?'celL':'celR'})">${figure(a,key,rng((+scene.seed||1)+a.face*97+7))}</g>`;
  if(fight&&(scene.actors||[]).length)art+=clash(scene,h,r);
+ if(scene.hit&&!preview)art+=impact(scene.hit,h,rng((+scene.seed||1)*13+5));
  if(!preview)art+=vfx(scene,h,r)+(clean?'':frame(scene,h,r));
  const cam=scene.camera;if(cam&&!preview)art=`<g transform="translate(360 ${h/2}) rotate(${+cam.tilt||0}) scale(${+cam.z||1}) translate(${-(+cam.x||360)} ${-(+cam.y||h/2)})">${art}</g>`;
  if(VIEWS.includes(scene.pov)&&scene.pov!=='none')art+=povHands(scene.pov,h,scene.povCloth,scene.povSkin,key);

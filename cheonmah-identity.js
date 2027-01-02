@@ -18,7 +18,7 @@ const calm={beard:'none',mole:0,freckles:false,skin:0};
 const NAMED={
  Sheonma:{...calm,w:1,jaw:1,chin:1,eye:1,tilt:-1.6,gap:1,brow:1.1,nose:.95,mouth:.95,tall:1.02,bulk:1.04},
  'Elder Seo':{...calm,w:.96,jaw:1.05,chin:1.08,eye:.82,tilt:1.4,gap:.96,brow:1.2,nose:1.3,mouth:1,tall:.95,bulk:.94},
- 'Captain Mok':{...calm,w:1.08,jaw:1.16,chin:.98,eye:.8,tilt:-2.4,gap:1.08,brow:1.7,nose:1.3,mouth:1.25,beard:'stubble',tall:1.06,bulk:1.14,scars:['brow']},
+ 'Captain Mok':{...calm,w:1,jaw:.92,chin:.98,eye:.8,tilt:-2.4,gap:1.08,brow:1.7,nose:1.3,mouth:1.25,beard:'stubble',tall:1.06,bulk:1.14,scars:['brow']},
  'Lord Baek':{...calm,w:.91,jaw:.86,chin:1.14,eye:.78,tilt:-2.5,gap:.9,brow:.7,nose:1.15,mouth:.85,beard:'goatee',tall:1.05,bulk:.94},
  'Yun Hwa':{...calm,w:.97,jaw:.95,chin:.98,eye:1.08,tilt:.8,gap:1,brow:.8,nose:.8,mouth:.9,tall:.97,bulk:.94},
  Bo:{...calm,w:1.07,jaw:1.16,chin:.88,eye:1.12,tilt:1.6,gap:1.1,brow:1.2,nose:.74,mouth:1.18,freckles:true,skin:.14,tall:1,bulk:1.08},
