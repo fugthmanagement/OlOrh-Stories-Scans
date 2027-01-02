@@ -55,7 +55,7 @@ function hand(p,prev,skin,open){const hang=!open&&Math.abs(Math.atan2(p[1]-prev[
  if(open){s+=P('M-3 -7L6 -9 12 -10 19 -9 13 -6 22 -5 22 -2 14 -2 23 0 22 3 13 2 20 5 18 7 8 7 -3 6Z',skin,'#241a1c',1.1)+P('M1 -6q3 -8 9 -9q1 3 -3 5l-1 4',skin,'#241a1c',1)}
  else{s+=P('M-3 -7L6 -8 12 -6 13 5 8 8 -3 6Z',skin,'#241a1c',1.2)+P('M7 -7l1 13M10 -6l1 10M-1 -3q6 1 5 7','none','#5a3a36',.8)}
  return s+'</g>'}
-function boot(k,a,color,trim){const air=a[1]<150;const ang=air?Math.atan2(a[1]-k[1],a[0]-k[0])*180/Math.PI-90:0;
+function boot(k,a,color,trim){const air=a[1]<150;const ang=air?Math.atan2(a[1]-k[1],a[0]-k[0])*180/Math.PI-90+35:0;
  return `<g transform="translate(${a[0]} ${a[1]}) rotate(${f(ang)})">`+P('M-7 -17L7 -17 9 -3 19 0Q24 2 22 6L-7 7Q-11 2 -9 -5Z',color,'#06080e',1.6)+P('M-8 -11L8 -8','none',trim,1.8)+'</g>'}
 
 // Tapered hair lock: root, curve control, tip.
@@ -148,7 +148,7 @@ export function sideHead(a,r){const skin=okColor(a.skin,'#d2a88e'),hair=okColor(
  let s=styled?styled.behind:'';if(long){let m=P('M-4 -30Q-30 -26 -26 12L-8 10Z',hair);for(let i=0;i<7;i++)m+=lock(-16,-16,-34-r()*8,4+i*3,-34-r()*18+i*2,(fem?40:20)+r()*20+i*2,6,hair);s+=merge(m)}
  const jy=brute?30:K.chin-1;
  s+=P(fem?'M-14 -24Q3 -34 16 -21Q20 -14 18.5 -6Q19 -1 23 5Q23.5 7.5 19.5 8Q19 10 20 13Q22 15 19 16.5Q21 19 18 20Q17 25 11 24Q1 22 -6 15L-12 12Z':`M-14 -24Q4 -34 17 -21Q21 -13 19.5 -6Q21 0 24 6Q24 8.5 20.5 9L20 14L20.5 16.5L19 18.5Q20 ${jy} 12 ${jy}Q2 ${jy-1} -6 18L-12 14Z`,skin,'#3a2226',1.1);
- s+=P(`M-6 18Q2 ${jy} 13 ${jy}L18 ${jy-4}Q8 ${jy-6} -2 12Z`,mix(skin,'#4a2430',.45),'none',0,`opacity="${fem?0:.28}"`);
+ s+=P(`M-6 18Q2 ${jy} 13 ${jy}L18 ${jy-4}Q8 ${jy-6} -2 12Z`,mix(skin,'#4a2430',.45),'none',0,`opacity="0"`);
  s+=P('M-4 -2q-8 -5 -8 5q1 8 8 6',skin,'#241a1c',1.1);
  const bi=mad?-9:wide?-13:heavy?-10:-8.5,bo=mad?-4.5:wide?-13.5:ex==='tears'?-12:-9.5;
  s+=P(`M8 ${bi}L19.5 ${bo}`,'none',elder?'#e9e9ee':'#0b0d15',fem?1.2:brute?3.6:2.4);
@@ -156,8 +156,8 @@ export function sideHead(a,r){const skin=okColor(a.skin,'#d2a88e'),hair=okColor(
  else{const top=wide?-9:mad?-4.5:heavy?-4:fem?-8:-6.5,low=wide?2.5:fem?2:1.2;s+=P(`M10 -3Q15 ${top} 19.5 -3Q15 ${low} 10 -3Z`,'#f4efe9','#090a11',.9)+`<circle cx="16" cy="-3" r="${wide?1.3:1.9}" fill="${elder?'#e4483c':'#3a221c'}"/><circle cx="15.4" cy="-3.7" r=".6" fill="#fff"/>`+P(`M9 -3Q14 ${top-.5} 20 -3.5`,'none','#090a11',1.5)}
  if(fem)s+=P('M11 -6q-2 -2 -4 -2M13 -7q-1 -3 -3 -4','none','#0b0810',1.1)+'<ellipse cx="12" cy="8" rx="4.5" ry="2.6" fill="#d9606a" opacity=".3"/>';
  if(ex==='tears')s+=P('M15 1q-1 9 -5 14q-1 4 1 8','none','#dff2ff',1.8,'opacity=".9"');
- s+=ex==='shout'?P('M20 14.5L14 16.5 19.5 19.5Z','#4a1a1e','#2a1015',.8)
-  :ex==='grit'||ex==='tears'?P('M20 15L15 16.5 19.5 18Z','#f3eee3','#2a1015',.8)
+ s+=ex==='shout'?P('M19.5 16.5Q16 17 16.5 19.5L19 19Z','#8c3a40','none',0)
+  :ex==='grit'||ex==='tears'?P('M19.8 16.6L16 17.2','none','#6a3436',1.2)
   :wide?P('M20 15q-3 .5 -3 2t3 2Z','#4a1a1e','#2a1015',.8)
   :ex==='smirk'?P('M21 16Q15 18 10 13.5','none','#2a1015',1.4)
   :ex==='angry'?P('M20 16.5L12 17.5','none','#2a1015',1.5)
