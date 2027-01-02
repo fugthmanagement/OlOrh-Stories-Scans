@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'workspace-update.json');
 const dirs=['adaptation','adaptation-long','beginning','worlds_after','constellations_daily_life','cheonmah','assets'];
-const rootFile=/^(?!package(?:-lock)?\.json$|workspace-update\.json$)[A-Za-z0-9._-]+\.(?:js|css|html|json|png|jpe?g|webp|svg)$/i;
+const rootFile=/^(?!package(?:-lock)?\.json$|workspace-update\.json$|pocket-stories\.json$)[A-Za-z0-9._-]+\.(?:js|css|html|json|png|jpe?g|webp|svg)$/i;
 const assetFile=/^[A-Za-z0-9._-]+\.(?:json|png|jpe?g|webp|svg|txt)$/i;
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const files=[];
